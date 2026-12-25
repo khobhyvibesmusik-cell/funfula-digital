@@ -864,13 +864,42 @@ async function toggleOpportunityVerification(item){
  showOppAdminMessage(next?'Opportunity marked as verified.':'Opportunity verification removed.');
  await loadAdminOpportunities();await loadMemberOpportunities();
 }
+
 async function toggleOpportunity(item){
- if(!isAdmin)return;const next=!item.is_published;if(!confirm(next?'Publish this opportunity for members?':'Unpublish this opportunity?'))return;
- const {error}=await supabase.from('opportunities').update({is_published:next,updated_at:new Date().toISOString()}).eq('id',item.id);
- if(error){showOppAdminMessage(error.message,true);return}
- await logActivity(next?'opportunity_published':'opportunity_unpublished',(next?'You published an opportunity: ':'You unpublished an opportunity: ')+item.title);
- showOppAdminMessage(next?'Opportunity published.':'Opportunity unpublished.');await loadAdminOpportunities();await loadMemberOpportunities();await loadOverviewStats();
+ if(!isAdmin)return;
+
+ const next=!item.is_published;
+
+ if(!confirm(next?'Publish this opportunity for members?':'Unpublish this opportunity?'))return;
+
+ const {error}=await supabase.from('opportunities')
+  .update({is_published:next,updated_at:new Date().toISOString()})
+  .eq('id',item.id);
+
+ if(error){
+  showOppAdminMessage(error.message,true);
+  return;
+ }
+
+ await logActivity(
+  next?'opportunity_published':'opportunity_unpublished',
+  (next?'You published an opportunity: ':'You unpublished an opportunity: ')+item.title
+ );
+
+ if(next){
+  await broadcastOpportunityNotification(
+   'New Opportunity Published',
+   item.title+' is now available. Visit FUNFULA DIGITAL to view it.'
+  );
+ }
+
+ showOppAdminMessage(next?'Opportunity published.':'Opportunity unpublished.');
+
+ await loadAdminOpportunities();
+ await loadMemberOpportunities();
+ await loadOverviewStats();
 }
+
 async function deleteOpportunity(item){
  if(!isAdmin||!confirm('Delete this opportunity permanently?'))return;
  const {error}=await supabase.from('opportunities').delete().eq('id',item.id);if(error){showOppAdminMessage(error.message,true);return}
