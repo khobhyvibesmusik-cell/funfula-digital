@@ -503,7 +503,8 @@ function updateProfileProgress(name,username,email){
 }
 function updateNotificationCount(count){$('notificationUnreadCount').textContent=String(count);$('notificationUnreadCount').classList.toggle('hidden',count===0)}
 async function refreshNotificationReadIds(){
- if(!currentUser)return;const {data,error}=await supabase.from('announcement_reads').select('announcement_id').eq('user_id',currentUser.id);
+ if(!currentUser)return; console.log('Current user:', currentUser);
+console.log('User ID:', currentUser.id); const {data,error}=await supabase.from('announcement_reads').select('announcement_id').eq('user_id',currentUser.id);
  if(error){console.error(error);return}notificationReadIds=new Set((data||[]).map(r=>String(r.announcement_id)));
 }
 async function refreshNotificationCount(){
