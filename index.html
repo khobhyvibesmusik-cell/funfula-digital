@@ -1025,7 +1025,11 @@ async function toggleSavedOpportunity(opportunityId,button){
  }
 
  button.disabled=false;
- if(result.error){alert('Could not update saved opportunities.');return}
+ if(result.error){
+ alert(result.error.message);
+ console.error(result.error);
+ return;
+}
  button.textContent=data?'☆ Save':'★ Saved';
  await loadMemberExtras();
 }
@@ -1119,7 +1123,11 @@ async function reportOpportunity(item){
   reason:reasons[index],
   details:details.trim()
  });
- if(error){alert('Your report could not be submitted. Please try again.');console.error(error);return}
+ if(error){
+ alert(error.message);
+ console.error(error);
+ return;
+}
  await logActivity('opportunity_reported','You reported an opportunity: '+item.title);
  alert('Thank you. Your report has been submitted for review.');
 }
