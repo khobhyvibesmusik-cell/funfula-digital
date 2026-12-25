@@ -755,10 +755,20 @@ $('opportunityForm').addEventListener('submit',async e=>{
    await logActivity('opportunity_updated','You updated an opportunity: '+title);
    if(verified!==Boolean(previousVerifiedAt))await logActivity(verified?'opportunity_verified':'opportunity_unverified',(verified?'You verified an opportunity: ':'You removed verification from an opportunity: ')+title);
   }else{
-   await logActivity('opportunity_created','You created an opportunity: '+title);
-if(published)await logActivity('opportunity_published','You published an opportunity: '+title);
-if(verified)await logActivity('opportunity_verified','You verified an opportunity: '+title); 
- } 
+   await logActivity('opportunity_created','await logActivity('opportunity_created','You created an opportunity: '+title);
+
+if(published){
+ await logActivity('opportunity_published','You published an opportunity: '+title);
+
+ await broadcastOpportunityNotification(
+  'New Opportunity Published',
+  title+' is now available. Visit FUNFULA DIGITAL to view it.'
+ );
+}
+
+if(verified){
+ await logActivity('opportunity_verified','You verified an opportunity: '+title);
+}
 clearOpportunityForm();showOppAdminMessage(editing?'Opportunity updated successfully!':'Opportunity added successfully!');
   await loadAdminOpportunities();await loadMemberOpportunities();await loadOverviewStats();
  }catch(err){console.error(err);showOppAdminMessage(err.message||'Could not save opportunity.',true)}
