@@ -1009,7 +1009,8 @@ async function toggleSavedOpportunity(opportunityId,button){
   .maybeSingle();
 
  if(error){
-  alert('Could not check saved status.');
+  alert(error.message);
+console.error(error);
   button.disabled=false;
   return;
  }
