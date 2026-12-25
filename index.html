@@ -577,14 +577,26 @@ async function loadAccount(user){
  showView('account');
  if(pendingPanel){const dest=pendingPanel;pendingPanel=null;setActivePanel(dest)}else showDashboardMenu();
 }
+
 function setActivePanel(name){
- const allowed=['overview','profile','announcements','tools','opportunities','notifications','activity','admin','announcement-manager','opportunity-manager','members','admin-activity'];
+ const allowed=['overview','profile','announcements','tools','opportunities','notifications','activity','admin','announcement-manager','opportunity-manager','members','admin-activity','member-extras','reports-manager','analytics'];
+
  if(!allowed.includes(name))name='overview';
+
  const adminPanels=['admin','announcement-manager','opportunity-manager','members','admin-activity','reports-manager','analytics'];
+
  if(adminPanels.includes(name)&&!isAdmin)name='overview';
+
  document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));
- const target=$('panel-'+name);if(!target)return;target.classList.remove('hidden');
- $('dashboardMenu').classList.add('hidden');$('dashboardContent').classList.remove('hidden');window.scrollTo({top:0,behavior:'auto'});
+
+ const target=$('panel-'+name);
+ if(!target)return;
+
+ target.classList.remove('hidden');
+ $('dashboardMenu').classList.add('hidden');
+ $('dashboardContent').classList.remove('hidden');
+ window.scrollTo({top:0,behavior:'auto'});
+
  if(name==='announcements')loadMemberAnnouncements();
  if(name==='announcement-manager')loadAdminAnnouncements();
  if(name==='opportunity-manager')loadAdminOpportunities();
