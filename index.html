@@ -269,13 +269,15 @@ footer .logo{margin-bottom:8px}
 </div>
 
 <div id="dashboard" class="hidden">
+
+<!-- DASHBOARD MENU SCREEN -->
+<div id="dashboardMenu" class="menu-screen">
+
 <div class="dash-top">
 <p class="muted" id="accountAreaLabel">FUNFULA MEMBER AREA</p>
 <h2 id="dashGreeting">Welcome!</h2>
 </div>
 
-<!-- DASHBOARD MENU SCREEN -->
-<div id="dashboardMenu" class="menu-screen">
 <h2>Dashboard Menu</h2>
 <p class="menu-description">Choose a section below to continue.</p>
 
@@ -424,7 +426,6 @@ function showView(name){
  const allowed=['home','explore','about','account'];
  if(!allowed.includes(name))name='home';
 
- // Signed-in members stay inside the member area.
  if(currentUser&&name!=='account')name='account';
 
  document.querySelectorAll('.page-view').forEach(view=>{
@@ -509,8 +510,6 @@ function setMode(value){
  showMessage('');
 }
 
-$('switchMode').addEventListener('click',()=>setMode(!signupMode));
-
 /* DASHBOARD MENU AND CONTENT */
 function showDashboardMenu(){
  $('dashboardMenu').classList.remove('hidden');
@@ -587,7 +586,6 @@ async function loadAccount(user){
  await checkAdmin();
  showView('account');
 
- // If the visitor selected a feature before registering, open it after login.
  if(pendingPanel){
   const destination=pendingPanel;
   pendingPanel=null;
