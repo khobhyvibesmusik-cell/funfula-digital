@@ -21,7 +21,6 @@ button,input,textarea{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 .hidden{display:none!important}
-
 .page-view{display:none!important}
 .page-view.active-view{display:block!important}
 
@@ -184,47 +183,46 @@ input:disabled{opacity:.65}
 .back-home{display:inline-block;margin-bottom:20px;color:#c5adff;font-size:13px}
 .back-home:hover{color:white}
 
-/* NOTIFICATION SYSTEM */
+/* NOTIFICATIONS */
 .notification-count{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- min-width:21px;
- height:21px;
- padding:0 6px;
- margin-left:7px;
- border-radius:20px;
- background:#ff536b;
- color:white;
- font-size:11px;
- font-weight:bold;
+ display:inline-flex;align-items:center;justify-content:center;
+ min-width:21px;height:21px;padding:0 6px;margin-left:7px;
+ border-radius:20px;background:#ff536b;color:white;font-size:11px;font-weight:bold;
 }
 .notification-count.hidden{display:none!important}
 .notification-item{
- background:var(--surface2);
- border:1px solid #344768;
- border-radius:13px;
- padding:17px;
- margin:12px 0;
+ background:var(--surface2);border:1px solid #344768;
+ border-radius:13px;padding:17px;margin:12px 0;
 }
-.notification-item.unread{
- border-color:#9476ed;
- background:linear-gradient(120deg,#25234c,#172442);
-}
+.notification-item.unread{border-color:#9476ed;background:linear-gradient(120deg,#25234c,#172442)}
 .notification-item h3{font-size:16px;margin:5px 0}
 .notification-item p{font-size:13px;color:#bdc8df;white-space:pre-wrap;overflow-wrap:anywhere}
 .notification-item .date{font-size:11px;color:#b39aff}
 .notification-status{
- display:inline-block;
- font-size:10px;
- padding:3px 8px;
- border-radius:20px;
- background:#493b77;
- color:#e5d9ff;
- margin-bottom:5px;
+ display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;
+ background:#493b77;color:#e5d9ff;margin-bottom:5px;
 }
 .notification-item.unread .notification-status{background:#7052c6}
 .notification-item button{margin-top:12px}
+
+/* ACTIVITY HISTORY */
+.activity-item{
+ background:var(--surface2);border:1px solid #344768;
+ border-radius:13px;padding:16px;margin:12px 0;
+ display:flex;gap:13px;align-items:flex-start;
+}
+.activity-icon{
+ width:39px;height:39px;flex:0 0 39px;border-radius:12px;
+ display:flex;align-items:center;justify-content:center;
+ background:#493b77;font-size:19px;
+}
+.activity-details{min-width:0;flex:1}
+.activity-details h3{font-size:14px;margin-bottom:3px}
+.activity-details p{font-size:12px;color:#bdc8df;overflow-wrap:anywhere}
+.activity-details .date{font-size:11px;color:#b39aff;margin-top:5px}
+.activity-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.activity-type{font-size:10px;color:#d4c5ff;background:#493b77;padding:3px 8px;border-radius:20px}
+.activity-note{font-size:12px;color:var(--muted);margin-bottom:15px}
 
 footer{text-align:center;background:#060a16;padding:35px 15px;color:#aab5cc;font-size:12px;border-top:1px solid #202b45}
 footer .logo{margin-bottom:8px}
@@ -280,35 +278,16 @@ footer .logo{margin-bottom:8px}
 <p>Discover something useful, interesting or inspiring. You can browse these sections without creating an account.</p>
 </div>
 <div class="cards">
-<div class="card">
- <div class="emoji">🎬</div><h3>Entertainment</h3>
- <p>Discover interesting content, videos and digital entertainment.</p>
- <button class="btn small-btn" type="button" data-member-action="tools">Explore Content →</button>
-</div>
-<div class="card">
- <div class="emoji">🛠️</div><h3>Digital Tools</h3>
- <p>Explore useful online tools for everyday tasks.</p>
- <button class="btn small-btn" type="button" data-member-action="tools">Open Digital Tools →</button>
-</div>
-<div class="card">
- <div class="emoji">🌍</div><h3>Discover</h3>
- <p>Find interesting websites, services and new ideas.</p>
- <button class="btn small-btn" type="button" data-member-action="opportunities">Discover More →</button>
-</div>
-<div class="card">
- <div class="emoji">💡</div><h3>Opportunities</h3>
- <p>Explore genuine opportunities and useful resources.</p>
- <button class="btn small-btn" type="button" data-member-action="opportunities">View Opportunities →</button>
-</div>
+<div class="card"><div class="emoji">🎬</div><h3>Entertainment</h3><p>Discover interesting content, videos and digital entertainment.</p><button class="btn small-btn" type="button" data-member-action="tools">Explore Content →</button></div>
+<div class="card"><div class="emoji">🛠️</div><h3>Digital Tools</h3><p>Explore useful online tools for everyday tasks.</p><button class="btn small-btn" type="button" data-member-action="tools">Open Digital Tools →</button></div>
+<div class="card"><div class="emoji">🌍</div><h3>Discover</h3><p>Find interesting websites, services and new ideas.</p><button class="btn small-btn" type="button" data-member-action="opportunities">Discover More →</button></div>
+<div class="card"><div class="emoji">💡</div><h3>Opportunities</h3><p>Explore genuine opportunities and useful resources.</p><button class="btn small-btn" type="button" data-member-action="opportunities">View Opportunities →</button></div>
 </div>
 </section>
 
 <section class="feature page-view" id="about">
 <a href="#home" class="back-home" data-view="home">← Back to Home</a>
-<div class="heading">
-<h2>More Than Just a Website</h2>
-<p>FUNFULA DIGITAL brings useful digital experiences together in one place. Discover, learn and explore the online world.</p>
-</div>
+<div class="heading"><h2>More Than Just a Website</h2><p>FUNFULA DIGITAL brings useful digital experiences together in one place. Discover, learn and explore the online world.</p></div>
 <div class="steps">
 <div class="step"><strong>01. Discover</strong><p>Explore content and resources.</p></div>
 <div class="step"><strong>02. Explore</strong><p>Find things that interest you.</p></div>
@@ -318,10 +297,7 @@ footer .logo{margin-bottom:8px}
 
 <section class="account-section page-view" id="account">
 <div id="authForms">
-<div class="heading">
-<h2>Join FUNFULA</h2>
-<p>Create an account or sign in to access member features.</p>
-</div>
+<div class="heading"><h2>Join FUNFULA</h2><p>Create an account or sign in to access member features.</p></div>
 <div class="authbox">
 <h2 id="formTitle">Welcome Back</h2>
 <p class="intro" id="formDescription">Sign in to your FUNFULA account.</p>
@@ -345,7 +321,6 @@ footer .logo{margin-bottom:8px}
 </div>
 
 <div id="dashboard" class="hidden">
-
 <div id="dashboardMenu" class="menu-screen">
 <div class="dash-top">
 <p class="muted" id="accountAreaLabel">FUNFULA MEMBER AREA</p>
@@ -360,17 +335,14 @@ footer .logo{margin-bottom:8px}
 <button type="button" data-panel="tools">🛠️ Digital Tools</button>
 <button type="button" data-panel="opportunities">💡 Opportunities</button>
 <button type="button" data-panel="notifications">🔔 Notifications <span id="notificationUnreadCount" class="notification-count hidden">0</span></button>
+<button type="button" data-panel="activity">📜 Activity History</button>
 <button type="button" id="adminNav" data-panel="admin" class="hidden">⚙️ Admin Dashboard</button>
 </div>
-<div class="menu-footer">
-<button id="logoutButton" class="btn danger" type="button">Sign Out</button>
-</div>
+<div class="menu-footer"><button id="logoutButton" class="btn danger" type="button">Sign Out</button></div>
 </div>
 
 <div id="dashboardContent" class="hidden">
-<div class="content-top">
-<button id="backToMenu" class="back-menu" type="button">← Back to Dashboard Menu</button>
-</div>
+<div class="content-top"><button id="backToMenu" class="back-menu" type="button">← Back to Dashboard Menu</button></div>
 <div class="content-area">
 
 <div class="panel hidden" id="panel-overview">
@@ -380,91 +352,52 @@ footer .logo{margin-bottom:8px}
 <p>Your personal dashboard is ready. Discover tools, updates and useful resources.</p>
 <span class="member-badge" id="overviewBadge">✓ FUNFULA MEMBER</span>
 </div>
-
 <h2 id="overviewHeading">Member Overview</h2>
 <p class="panel-intro">A quick look at your account.</p>
-
 <div class="stat-grid">
 <div class="stat"><span>Account status</span><strong>Active</strong></div>
 <div class="stat"><span>Account type</span><strong id="membershipValue">Member</strong></div>
 <div class="stat"><span>Joined FUNFULA</span><strong id="joinedValue">—</strong></div>
 </div>
-
 <div class="dash-card">
-<h3>Profile completion</h3>
-<p>Keep your account information up to date.</p>
+<h3>Profile completion</h3><p>Keep your account information up to date.</p>
 <div class="profile-progress">
-<div class="progress-label">
-<span id="profileProgressText">Profile completion</span>
-<strong id="profileProgressPercent">0%</strong>
-</div>
-<div class="progress-track">
-<div class="progress-fill" id="profileProgressBar"></div>
-</div>
+<div class="progress-label"><span id="profileProgressText">Profile completion</span><strong id="profileProgressPercent">0%</strong></div>
+<div class="progress-track"><div class="progress-fill" id="profileProgressBar"></div></div>
 </div>
 <button class="btn small-btn" type="button" data-quick-panel="profile">Complete My Profile →</button>
 </div>
-
 <div class="section-heading"><h3>Quick Actions</h3></div>
 <div class="quick-grid">
-<button class="quick-action" type="button" data-quick-panel="profile">
-<span class="quick-icon">👤</span>
-<strong>My Profile</strong>
-<span>Manage your account details →</span>
-</button>
-<button class="quick-action" type="button" data-quick-panel="announcements">
-<span class="quick-icon">📢</span>
-<strong>Announcements</strong>
-<span>Read platform updates →</span>
-</button>
-<button class="quick-action" type="button" data-quick-panel="tools">
-<span class="quick-icon">🛠️</span>
-<strong>Digital Tools</strong>
-<span>Use helpful online tools →</span>
-</button>
-<button class="quick-action" type="button" data-quick-panel="opportunities">
-<span class="quick-icon">💡</span>
-<strong>Opportunities</strong>
-<span>Discover useful resources →</span>
-</button>
+<button class="quick-action" type="button" data-quick-panel="profile"><span class="quick-icon">👤</span><strong>My Profile</strong><span>Manage your account details →</span></button>
+<button class="quick-action" type="button" data-quick-panel="announcements"><span class="quick-icon">📢</span><strong>Announcements</strong><span>Read platform updates →</span></button>
+<button class="quick-action" type="button" data-quick-panel="tools"><span class="quick-icon">🛠️</span><strong>Digital Tools</strong><span>Use helpful online tools →</span></button>
+<button class="quick-action" type="button" data-quick-panel="activity"><span class="quick-icon">📜</span><strong>Activity History</strong><span>Review account activity →</span></button>
 </div>
-
-<div class="section-heading">
-<h3>Latest Announcements</h3>
-<button class="text-link" type="button" data-quick-panel="announcements">View All →</button>
-</div>
-<div id="overviewAnnouncements">
-<p class="empty-state">Loading recent updates...</p>
-</div>
+<div class="section-heading"><h3>Latest Announcements</h3><button class="text-link" type="button" data-quick-panel="announcements">View All →</button></div>
+<div id="overviewAnnouncements"><p class="empty-state">Loading recent updates...</p></div>
 </div>
 
 <div class="panel hidden" id="panel-profile">
-<h2>My Profile</h2>
-<p class="panel-intro">View and update your account information.</p>
+<h2>My Profile</h2><p class="panel-intro">View and update your account information.</p>
 <form class="profile-form" id="profileForm">
-<label for="profileName">Full name</label>
-<input id="profileName" type="text" maxlength="80" required>
-<label for="profileUsername">Username</label>
-<input id="profileUsername" type="text" minlength="3" maxlength="30" required>
-<label for="profileEmail">Email address</label>
-<input id="profileEmail" type="email" disabled>
+<label for="profileName">Full name</label><input id="profileName" type="text" maxlength="80" required>
+<label for="profileUsername">Username</label><input id="profileUsername" type="text" minlength="3" maxlength="30" required>
+<label for="profileEmail">Email address</label><input id="profileEmail" type="email" disabled>
 <button class="btn" type="submit" id="saveProfile">Save Changes</button>
 <p id="profileMessage" class="message"></p>
 </form>
 </div>
 
 <div class="panel hidden" id="panel-announcements">
-<h2>Announcements</h2>
-<p class="panel-intro">Updates from FUNFULA DIGITAL.</p>
+<h2>Announcements</h2><p class="panel-intro">Updates from FUNFULA DIGITAL.</p>
 <div id="memberAnnouncements"><p class="empty-state">Loading announcements...</p></div>
 </div>
 
 <div class="panel hidden" id="panel-tools">
-<h2>Digital Tools</h2>
-<p class="panel-intro">Simple tools to help with everyday writing tasks.</p>
+<h2>Digital Tools</h2><p class="panel-intro">Simple tools to help with everyday writing tasks.</p>
 <div class="dash-card tool-area">
-<h3>Text Converter</h3>
-<p>Enter text below and choose what you want to do.</p>
+<h3>Text Converter</h3><p>Enter text below and choose what you want to do.</p>
 <textarea id="toolText" placeholder="Type or paste your text here..."></textarea>
 <div class="tool-actions">
 <button class="btn" id="upperBtn" type="button">UPPERCASE</button>
@@ -479,8 +412,7 @@ footer .logo{margin-bottom:8px}
 </div>
 
 <div class="panel hidden" id="panel-opportunities">
-<h2>Opportunities</h2>
-<p class="panel-intro">Discover useful information and legitimate opportunities.</p>
+<h2>Opportunities</h2><p class="panel-intro">Discover useful information and legitimate opportunities.</p>
 <div class="dash-card"><h3>Affiliate partnerships</h3><p>Learn how legitimate affiliate programmes work and how businesses reward referrals under their published terms.</p></div>
 <div class="dash-card"><h3>Sponsored content</h3><p>Discover how brands work with publishers and digital platforms through transparent sponsorship agreements.</p></div>
 <div class="dash-card"><h3>Digital skills</h3><p>Develop useful skills in writing, design, technology and online communication.</p></div>
@@ -488,35 +420,31 @@ footer .logo{margin-bottom:8px}
 </div>
 
 <div class="panel hidden" id="panel-notifications">
-<h2>Notifications</h2>
-<p class="panel-intro">Published announcements and important updates from FUNFULA DIGITAL.</p>
-<div id="memberNotifications">
-<p class="empty-state">Loading notifications...</p>
+<h2>Notifications</h2><p class="panel-intro">Published announcements and important updates from FUNFULA DIGITAL.</p>
+<div id="memberNotifications"><p class="empty-state">Loading notifications...</p></div>
 </div>
+
+<div class="panel hidden" id="panel-activity">
+<h2>Activity History</h2>
+<p class="panel-intro">A record of important actions on your FUNFULA account.</p>
+<div class="notice">Your activity history is private. Only you can view the activity recorded for your account.</div>
+<p class="activity-note">Showing your latest 100 recorded activities.</p>
+<div id="memberActivity"><p class="empty-state">Loading your activity...</p></div>
 </div>
 
 <div class="panel hidden" id="panel-admin">
-<h2>Administrator Dashboard</h2>
-<p class="panel-intro">Create and manage FUNFULA DIGITAL announcements.</p>
+<h2>Administrator Dashboard</h2><p class="panel-intro">Create and manage FUNFULA DIGITAL announcements.</p>
 <div class="notice">Administrator access is restricted to your authorized account.</div>
 <form id="announcementForm" class="admin-form">
-<label for="announcementTitle">Announcement title</label>
-<input id="announcementTitle" type="text" maxlength="150" placeholder="Enter announcement title" required>
-<label for="announcementMessage">Announcement message</label>
-<textarea id="announcementMessage" maxlength="10000" placeholder="Write your announcement here..." required></textarea>
-<label style="display:flex;align-items:center;gap:10px;margin-top:12px">
-<input type="checkbox" id="announcementPublished" style="width:auto;margin:0">
-Publish immediately
-</label>
+<label for="announcementTitle">Announcement title</label><input id="announcementTitle" type="text" maxlength="150" placeholder="Enter announcement title" required>
+<label for="announcementMessage">Announcement message</label><textarea id="announcementMessage" maxlength="10000" placeholder="Write your announcement here..." required></textarea>
+<label style="display:flex;align-items:center;gap:10px;margin-top:12px"><input type="checkbox" id="announcementPublished" style="width:auto;margin:0">Publish immediately</label>
 <button class="btn" type="submit" id="announcementSubmit">Create Announcement</button>
 <button class="btn outline hidden" type="button" id="cancelEdit">Cancel Editing</button>
 <p id="adminMessage" class="message"></p>
 </form>
-<div style="margin-top:30px">
-<h3>Manage Announcements</h3>
-<p class="muted">View, edit, publish or delete announcements.</p>
-<div id="adminAnnouncements"><p class="empty-state">Loading announcements...</p></div>
-</div>
+<div style="margin-top:30px"><h3>Manage Announcements</h3><p class="muted">View, edit, publish or delete announcements.</p>
+<div id="adminAnnouncements"><p class="empty-state">Loading announcements...</p></div></div>
 </div>
 
 </div>
@@ -547,21 +475,17 @@ let pendingPanel=null;
 let notificationReadIds=new Set();
 let notificationRefreshTimer=null;
 
+function safeText(value){return String(value??'');}
+
 function showView(name){
  const allowed=['home','explore','about','account'];
  if(!allowed.includes(name))name='home';
  if(currentUser&&name!=='account')name='account';
-
- document.querySelectorAll('.page-view').forEach(view=>{
-  view.classList.toggle('active-view',view.id===name);
- });
+ document.querySelectorAll('.page-view').forEach(view=>view.classList.toggle('active-view',view.id===name));
  $('nav').classList.toggle('hidden',Boolean(currentUser));
  $('menuBtn').classList.toggle('hidden',Boolean(currentUser));
  $('nav').classList.remove('open');
-
- document.querySelectorAll('#nav a').forEach(link=>{
-  link.classList.toggle('nav-active',link.dataset.view===name);
- });
+ document.querySelectorAll('#nav a').forEach(link=>link.classList.toggle('nav-active',link.dataset.view===name));
  window.scrollTo({top:0,behavior:'auto'});
  history.replaceState(null,'','#'+name);
 }
@@ -570,13 +494,10 @@ document.querySelectorAll('[data-view]').forEach(link=>{
  link.addEventListener('click',event=>{
   event.preventDefault();
   const destination=link.dataset.view;
-  if(destination==='account'&&currentUser){
-   showView('account');showDashboardMenu();return;
-  }
+  if(destination==='account'&&currentUser){showView('account');showDashboardMenu();return;}
   showView(destination);
  });
 });
-
 $('brandLink').addEventListener('click',event=>{
  event.preventDefault();
  if(currentUser){showView('account');showDashboardMenu();}
@@ -587,7 +508,7 @@ $('menuBtn').addEventListener('click',()=>$('nav').classList.toggle('open'));
 document.querySelectorAll('[data-member-action]').forEach(button=>{
  button.addEventListener('click',()=>{
   const destination=button.dataset.memberAction;
-  if(!['overview','profile','announcements','tools','opportunities','notifications','admin'].includes(destination))return;
+  if(!['overview','profile','announcements','tools','opportunities','notifications','activity','admin'].includes(destination))return;
   if(currentUser){showView('account');setActivePanel(destination);return;}
   pendingPanel=destination;
   showView('account');
@@ -615,7 +536,6 @@ function setMode(value){
  $('switchMode').textContent=value?'Already registered? Sign in':'New here? Create an account';
  showMessage('');
 }
-
 $('switchMode').addEventListener('click',()=>setMode(!signupMode));
 
 function showDashboardMenu(){
@@ -623,7 +543,6 @@ function showDashboardMenu(){
  $('dashboardContent').classList.add('hidden');
  window.scrollTo({top:0,behavior:'auto'});
 }
-
 $('backToMenu').addEventListener('click',showDashboardMenu);
 
 document.querySelectorAll('[data-panel]').forEach(button=>{
@@ -633,11 +552,8 @@ document.querySelectorAll('[data-panel]').forEach(button=>{
   setActivePanel(name);
  });
 });
-
 document.querySelectorAll('[data-quick-panel]').forEach(button=>{
- button.addEventListener('click',()=>{
-  setActivePanel(button.dataset.quickPanel);
- });
+ button.addEventListener('click',()=>setActivePanel(button.dataset.quickPanel));
 });
 
 function formatDate(dateValue){
@@ -645,6 +561,121 @@ function formatDate(dateValue){
  const date=new Date(dateValue);
  if(Number.isNaN(date.getTime()))return '—';
  return date.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+}
+
+/* ACTIVITY LOGGER */
+async function logActivity(type,description){
+ if(!currentUser)return;
+ try{
+  const {error}=await supabase.from('member_activity').insert({
+   user_id:currentUser.id,
+   activity_type:type,
+   description:description
+  });
+  if(error)console.error('Activity logging:',error.message);
+ }catch(error){
+  console.error('Activity logging failed:',error);
+ }
+}
+
+function activityIcon(type){
+ const icons={
+  registration:'🎉',
+  login:'🔐',
+  profile_update:'👤',
+  notification_read:'🔔',
+  announcement_created:'📢',
+  announcement_updated:'✏️',
+  announcement_published:'📣',
+  announcement_unpublished:'📭',
+  announcement_deleted:'🗑️'
+ };
+ return icons[type]||'📌';
+}
+
+function activityLabel(type){
+ const labels={
+  registration:'Account registration',
+  login:'Account sign-in',
+  profile_update:'Profile update',
+  notification_read:'Notification read',
+  announcement_created:'Announcement created',
+  announcement_updated:'Announcement updated',
+  announcement_published:'Announcement published',
+  announcement_unpublished:'Announcement unpublished',
+  announcement_deleted:'Announcement deleted'
+ };
+ return labels[type]||'Account activity';
+}
+
+async function loadActivityHistory(){
+ const area=$('memberActivity');
+ if(!area||!currentUser)return;
+
+ area.replaceChildren();
+ const loading=document.createElement('p');
+ loading.className='empty-state';
+ loading.textContent='Loading your activity...';
+ area.appendChild(loading);
+
+ const {data,error}=await supabase.from('member_activity')
+  .select('id,activity_type,description,created_at')
+  .eq('user_id',currentUser.id)
+  .order('created_at',{ascending:false})
+  .limit(100);
+
+ area.replaceChildren();
+
+ if(error){
+  const problem=document.createElement('p');
+  problem.className='error-state';
+  problem.textContent='Your activity history could not be loaded. Please refresh and try again.';
+  area.appendChild(problem);
+  console.error('Activity history:',error.message);
+  return;
+ }
+
+ if(!data||data.length===0){
+  const empty=document.createElement('p');
+  empty.className='empty-state';
+  empty.textContent='No activity has been recorded yet. Your important account actions will appear here.';
+  area.appendChild(empty);
+  return;
+ }
+
+ data.forEach(item=>{
+  const card=document.createElement('div');
+  card.className='activity-item';
+
+  const icon=document.createElement('div');
+  icon.className='activity-icon';
+  icon.textContent=activityIcon(item.activity_type);
+
+  const details=document.createElement('div');
+  details.className='activity-details';
+
+  const heading=document.createElement('div');
+  heading.className='activity-heading';
+
+  const title=document.createElement('h3');
+  title.textContent=activityLabel(item.activity_type);
+
+  const type=document.createElement('span');
+  type.className='activity-type';
+  type.textContent=item.activity_type.replaceAll('_',' ').toUpperCase();
+
+  const description=document.createElement('p');
+  description.textContent=safeText(item.description);
+
+  const date=document.createElement('p');
+  date.className='date';
+  date.textContent=new Date(item.created_at).toLocaleString();
+
+  heading.append(title,type);
+  details.append(heading,description,date);
+  card.append(icon,details);
+  area.appendChild(card);
+ });
 }
 
 function updateProfileProgress(fullName,username,email){
@@ -665,42 +696,24 @@ function updateNotificationCount(count){
 async function refreshNotificationReadIds(){
  if(!currentUser)return;
  const {data,error}=await supabase.from('announcement_reads')
-  .select('announcement_id')
-  .eq('user_id',currentUser.id);
-
- if(error){
-  console.error('Notification read records:',error.message);
-  return;
- }
-
+  .select('announcement_id').eq('user_id',currentUser.id);
+ if(error){console.error('Notification read records:',error.message);return;}
  notificationReadIds=new Set((data||[]).map(row=>String(row.announcement_id)));
 }
 
 async function refreshNotificationCount(){
  if(!currentUser)return;
-
  const {data:announcements,error}=await supabase.from('announcements')
-  .select('id')
-  .eq('published',true);
-
- if(error){
-  console.error('Notification count announcements:',error.message);
-  return;
- }
-
+  .select('id').eq('published',true);
+ if(error){console.error('Notification count announcements:',error.message);return;}
  await refreshNotificationReadIds();
-
- const unread=(announcements||[]).filter(item=>
-  !notificationReadIds.has(String(item.id))
- ).length;
-
+ const unread=(announcements||[]).filter(item=>!notificationReadIds.has(String(item.id))).length;
  updateNotificationCount(unread);
 }
 
 async function loadNotifications(){
  const area=$('memberNotifications');
  if(!area||!currentUser)return;
-
  area.replaceChildren();
  const loading=document.createElement('p');
  loading.className='empty-state';
@@ -708,8 +721,7 @@ async function loadNotifications(){
  area.appendChild(loading);
 
  const {data:announcements,error}=await supabase.from('announcements')
-  .select('id,title,message,created_at')
-  .eq('published',true)
+  .select('id,title,message,created_at').eq('published',true)
   .order('created_at',{ascending:false});
 
  if(error){
@@ -723,7 +735,6 @@ async function loadNotifications(){
  }
 
  await refreshNotificationReadIds();
-
  area.replaceChildren();
 
  if(!announcements||announcements.length===0){
@@ -736,7 +747,6 @@ async function loadNotifications(){
  }
 
  let unreadCount=0;
-
  announcements.forEach(item=>{
   const isRead=notificationReadIds.has(String(item.id));
   if(!isRead)unreadCount++;
@@ -757,7 +767,6 @@ async function loadNotifications(){
 
   const message=document.createElement('p');
   message.textContent=safeText(item.message);
-
   card.append(status,date,title,message);
 
   if(!isRead){
@@ -774,40 +783,30 @@ async function loadNotifications(){
    readLabel.textContent='You have read this notification.';
    card.appendChild(readLabel);
   }
-
   area.appendChild(card);
  });
-
  updateNotificationCount(unreadCount);
 }
 
 async function markNotificationRead(announcementId,button){
  if(!currentUser)return;
-
  const id=String(announcementId);
  if(notificationReadIds.has(id))return;
-
- if(button){
-  button.disabled=true;
-  button.textContent='Saving...';
- }
+ if(button){button.disabled=true;button.textContent='Saving...';}
 
  const {error}=await supabase.from('announcement_reads').insert({
-  user_id:currentUser.id,
-  announcement_id:announcementId
+  user_id:currentUser.id,announcement_id:announcementId
  });
 
  if(error){
-  if(button){
-   button.disabled=false;
-   button.textContent='Mark as Read';
-  }
+  if(button){button.disabled=false;button.textContent='Mark as Read';}
   console.error('Mark notification read:',error.message);
   alert('Could not save your read status. Please try again.');
   return;
  }
 
  notificationReadIds.add(id);
+ await logActivity('notification_read','You marked an announcement as read.');
  await loadNotifications();
 }
 
@@ -815,12 +814,9 @@ async function loadOverviewAnnouncements(){
  const area=$('overviewAnnouncements');
  if(!area||!currentUser)return;
  area.textContent='Loading recent updates...';
-
  const {data,error}=await supabase.from('announcements')
-  .select('id,title,message,created_at')
-  .eq('published',true)
-  .order('created_at',{ascending:false})
-  .limit(3);
+  .select('id,title,message,created_at').eq('published',true)
+  .order('created_at',{ascending:false}).limit(3);
 
  area.replaceChildren();
  if(error){
@@ -855,12 +851,8 @@ async function loadOverviewAnnouncements(){
 
 async function checkAdmin(){
  const {data,error}=await supabase.rpc('is_funfula_admin');
- if(error){
-  console.error('Admin verification:',error);
-  isAdmin=false;
- }else{
-  isAdmin=data===true;
- }
+ if(error){console.error('Admin verification:',error);isAdmin=false;}
+ else isAdmin=data===true;
  $('adminNav').classList.toggle('hidden',!isAdmin);
  $('membershipValue').textContent=isAdmin?'Administrator':'Member';
  $('overviewHeading').textContent=isAdmin?'Administrator Overview':'Member Overview';
@@ -870,13 +862,13 @@ async function checkAdmin(){
 
 async function loadAccount(user){
  if(!user){
-  currentUser=null;isAdmin=false;
-  notificationReadIds=new Set();
+  currentUser=null;isAdmin=false;notificationReadIds=new Set();
   updateNotificationCount(0);
   $('dashboard').classList.add('hidden');
   $('authForms').classList.remove('hidden');
   $('adminNav').classList.add('hidden');
-  showView('home');return;
+  showView('home');
+  return;
  }
 
  currentUser=user;
@@ -886,7 +878,6 @@ async function loadAccount(user){
 
  const {data:profile,error}=await supabase.from('profiles')
   .select('username,full_name').eq('id',user.id).maybeSingle();
-
  if(error)console.error('Profile load:',error.message);
 
  const fullName=profile?.full_name||user.user_metadata?.full_name||'Member';
@@ -897,7 +888,6 @@ async function loadAccount(user){
  $('overviewWelcome').textContent='Welcome, '+fullName+'!';
  $('profileName').value=profile?.full_name||user.user_metadata?.full_name||'';
  $('profileUsername').value=username;
-
  $('joinedValue').textContent=formatDate(user.created_at);
  updateProfileProgress(fullName,username,email);
 
@@ -921,7 +911,7 @@ async function loadAccount(user){
 }
 
 function setActivePanel(name){
- const allowed=['overview','profile','announcements','tools','opportunities','notifications','admin'];
+ const allowed=['overview','profile','announcements','tools','opportunities','notifications','activity','admin'];
  if(!allowed.includes(name))name='overview';
  if(name==='admin'&&!isAdmin)name='overview';
 
@@ -935,6 +925,7 @@ function setActivePanel(name){
  if(name==='admin'&&isAdmin)loadAdminAnnouncements();
  if(name==='overview')loadOverviewAnnouncements();
  if(name==='notifications')loadNotifications();
+ if(name==='activity')loadActivityHistory();
 }
 
 /* SIGN UP */
@@ -942,6 +933,7 @@ $('signupForm').addEventListener('submit',async event=>{
  event.preventDefault();
  const button=$('signupForm').querySelector('button[type="submit"]');
  button.disabled=true;button.textContent='Please wait...';
+
  const fullName=$('fullName').value.trim();
  const username=$('username').value.trim();
  const email=$('signupEmail').value.trim();
@@ -961,6 +953,7 @@ $('signupForm').addEventListener('submit',async event=>{
   if(data.session){
    showMessage('Account created successfully!');
    await loadAccount(data.user);
+   await logActivity('registration','You created your FUNFULA DIGITAL account.');
   }else{
    showMessage('Check your email to confirm your registration. After confirmation, sign in to continue.');
    $('signupForm').reset();
@@ -981,6 +974,7 @@ $('loginForm').addEventListener('submit',async event=>{
   });
   if(error)throw error;
   await loadAccount(data.user);
+  await logActivity('login','You signed in to your FUNFULA DIGITAL account.');
  }catch(error){showMessage(error.message,true);}
  finally{button.disabled=false;button.textContent='Sign In';}
 });
@@ -1039,6 +1033,7 @@ $('profileForm').addEventListener('submit',async event=>{
   const {error:profileError}=await supabase.from('profiles')
    .update({full_name:fullName,username}).eq('id',currentUser.id);
   if(profileError)throw profileError;
+
   const {data,error:authError}=await supabase.auth.updateUser({data:{full_name:fullName,username}});
   if(authError)throw authError;
   if(data.user)currentUser=data.user;
@@ -1047,15 +1042,13 @@ $('profileForm').addEventListener('submit',async event=>{
   $('overviewWelcome').textContent='Welcome, '+fullName+'!';
   updateProfileProgress(fullName,username,currentUser.email);
 
+  await logActivity('profile_update','You updated your profile information.');
   output.textContent='Your profile has been updated successfully.';
   output.style.color='#83e6b4';
  }catch(error){
   output.textContent=error.message;output.style.color='#ff9999';
  }finally{button.disabled=false;button.textContent='Save Changes';}
 });
-
-/* SAFE TEXT */
-function safeText(value){return String(value??'');}
 
 /* MEMBER ANNOUNCEMENTS */
 async function loadMemberAnnouncements(){
@@ -1066,13 +1059,10 @@ async function loadMemberAnnouncements(){
  loading.textContent='Loading announcements...';
  area.appendChild(loading);
 
- if(!currentUser){
-  area.textContent='Please sign in to view announcements.';return;
- }
+ if(!currentUser){area.textContent='Please sign in to view announcements.';return;}
 
  const {data,error}=await supabase.from('announcements')
-  .select('id,title,message,created_at')
-  .eq('published',true)
+  .select('id,title,message,created_at').eq('published',true)
   .order('created_at',{ascending:false});
 
  if(error){
@@ -1136,10 +1126,17 @@ $('announcementForm').addEventListener('submit',async event=>{
    result=await supabase.from('announcements')
     .update({title,message,published}).eq('id',editingAnnouncementId);
   }else{
-   result=await supabase.from('announcements')
-    .insert({title,message,published});
+   result=await supabase.from('announcements').insert({title,message,published});
   }
   if(result.error)throw result.error;
+
+  if(wasEditing){
+   await logActivity('announcement_updated','You updated an announcement: '+title);
+  }else{
+   await logActivity('announcement_created','You created an announcement: '+title);
+   if(published)await logActivity('announcement_published','You published an announcement: '+title);
+  }
+
   resetAnnouncementForm();
   showAdminMessage(wasEditing?'Announcement updated successfully!':'Announcement created successfully!');
   await loadAdminAnnouncements();
@@ -1161,10 +1158,12 @@ async function loadAdminAnnouncements(){
  const {data,error}=await supabase.from('announcements')
   .select('id,title,message,created_at,published')
   .order('created_at',{ascending:false});
+
  if(error){
   area.textContent='Unable to load announcements: '+error.message;
   console.error('Admin announcements error:',error);return;
  }
+
  area.replaceChildren();
  if(!data||data.length===0){
   const empty=document.createElement('p');
@@ -1172,6 +1171,7 @@ async function loadAdminAnnouncements(){
   empty.textContent='You have not created any announcements yet.';
   area.appendChild(empty);return;
  }
+
  data.forEach(item=>{
   const card=document.createElement('div');
   card.className='dash-card';
@@ -1223,9 +1223,16 @@ async function toggleAnnouncement(item){
  if(!isAdmin)return;
  const nextStatus=!item.published;
  if(!confirm(nextStatus?'Publish this announcement?':'Unpublish this announcement?'))return;
+
  const {error}=await supabase.from('announcements')
   .update({published:nextStatus}).eq('id',item.id);
  if(error){showAdminMessage(error.message,true);return;}
+
+ await logActivity(
+  nextStatus?'announcement_published':'announcement_unpublished',
+  (nextStatus?'You published an announcement: ':'You unpublished an announcement: ')+item.title
+ );
+
  showAdminMessage(nextStatus?'Announcement published.':'Announcement unpublished.');
  await loadAdminAnnouncements();
  await loadMemberAnnouncements();
@@ -1237,8 +1244,11 @@ async function toggleAnnouncement(item){
 async function deleteAnnouncement(item){
  if(!isAdmin)return;
  if(!confirm('Are you sure you want to delete this announcement?'))return;
+
  const {error}=await supabase.from('announcements').delete().eq('id',item.id);
  if(error){showAdminMessage(error.message,true);return;}
+
+ await logActivity('announcement_deleted','You deleted an announcement: '+item.title);
  showAdminMessage('Announcement deleted successfully.');
  await loadAdminAnnouncements();
  await loadMemberAnnouncements();
