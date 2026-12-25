@@ -918,6 +918,431 @@ $('copyBtn').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(toolText.value);toolOutput.textContent='Text copied successfully!'}catch{toolOutput.textContent='Copy unavailable. Select the text and copy manually.'}
 });
 
+/* FUNFULA DIGITAL — FOUR FEATURE UPGRADE */
+
+/* Add dashboard menu entries */
+const extraMenu = document.createElement('button');
+extraMenu.type = 'button';
+extraMenu.dataset.panel = 'member-extras';
+extraMenu.textContent = '⭐ Saved Opportunities & My Reports';
+$('dashboardMenu').querySelector('.dashboard-menu').append(extraMenu);
+extraMenu.addEventListener('click', () => setActivePanel('member-extras'));
+
+const adminGrid = document.querySelector('#panel-admin .admin-section-grid');
+
+[
+ ['📊','Platform Analytics','View platform statistics.','analytics'],
+ ['🚩','Opportunity Reports','Review reports submitted by members.','reports-manager']
+].forEach(([icon,title,description,panel]) => {
+ const button = document.createElement('button');
+ button.type = 'button';
+ button.className = 'admin-section-card';
+ button.innerHTML = `<span class="admin-icon">${icon}</span><strong>${title}</strong><small>${description}</small>`;
+ button.addEventListener('click', () => setActivePanel(panel));
+ adminGrid.append(button);
+});
+
+function createExtraPanel(id,title,description){
+ const panel=document.createElement('div');
+ panel.className='panel hidden';
+ panel.id='panel-'+id;
+ const heading=document.createElement('h2');
+ heading.textContent=title;
+ const intro=document.createElement('p');
+ intro.className='panel-intro';
+ intro.textContent=description;
+ panel.append(heading,intro);
+ $('dashboardContent').querySelector('.content-area').append(panel);
+ return panel;
+}
+
+const memberExtras=createExtraPanel(
+ 'member-extras',
+ 'My Saved Opportunities & Reports',
+ 'Manage your saved listings and review reports you have submitted.'
+);
+const savedArea=document.createElement('div');
+savedArea.id='savedOpportunityList';
+const reportArea=document.createElement('div');
+reportArea.id='myOpportunityReports';
+memberExtras.append(
+ Object.assign(document.createElement('h3'),{textContent:'⭐ Saved Opportunities'}),
+ savedArea,
+ Object.assign(document.createElement('hr'),{className:'admin-divider'}),
+ Object.assign(document.createElement('h3'),{textContent:'🚩 My Submitted Reports'}),
+ reportArea
+);
+
+const reportsPanel=createExtraPanel(
+ 'reports-manager','Opportunity Reports Manager',
+ 'Review and manage reports submitted by members.'
+);
+const reportsArea=document.createElement('div');
+reportsArea.id='adminReportsList';
+reportsPanel.append(reportsArea);
+
+const analyticsPanel=createExtraPanel(
+ 'analytics','Platform Analytics',
+ 'An overview of FUNFULA DIGITAL platform activity.'
+);
+const analyticsArea=document.createElement('div');
+analyticsArea.id='adminAnalyticsArea';
+analyticsPanel.append(analyticsArea);
+
+/* Make the new panels accessible */
+const originalSetActivePanel=setActivePanel;
+setActivePanel=function(name){
+ originalSetActivePanel(name);
+ if(name==='member-extras')loadMemberExtras();
+ if(name==='reports-manager'&&isAdmin)loadAdminReports();
+ if(name==='analytics'&&isAdmin)loadAdminAnalytics();
+};
+
+/* Save and unsave opportunities */
+async function toggleSavedOpportunity(opportunityId,button){
+ if(!currentUser)return;
+ button.disabled=true;
+ const {data,error}=await supabase.from('saved_opportunities')
+  .select('id')
+  .eq('user_id',currentUser.id)
+  .eq('opportunity_id',opportunityId)
+  .maybeSingle();
+
+ if(error){
+  alert('Could not check saved status.');
+  button.disabled=false;
+  return;
+ }
+
+ let result;
+ if(data){
+  result=await supabase.from('saved_opportunities').delete().eq('id',data.id);
+ }else{
+  result=await supabase.from('saved_opportunities').insert({
+   user_id:currentUser.id,
+   opportunity_id:opportunityId
+  });
+ }
+
+ button.disabled=false;
+ if(result.error){alert('Could not update saved opportunities.');return}
+ button.textContent=data?'☆ Save':'★ Saved';
+ await loadMemberExtras();
+}
+
+async function loadMemberExtras(){
+ if(!currentUser)return;
+ savedArea.textContent='Loading saved opportunities...';
+ reportArea.textContent='Loading your reports...';
+
+ const saved=await supabase.from('saved_opportunities')
+  .select('id,opportunity_id,created_at')
+  .eq('user_id',currentUser.id)
+  .order('created_at',{ascending:false});
+
+ savedArea.replaceChildren();
+ if(saved.error){
+  savedArea.textContent='Could not load saved opportunities.';
+ }else if(!saved.data.length){
+  savedArea.textContent='You have not saved any opportunities yet.';
+ }else{
+  for(const item of saved.data){
+   const opportunity=allOpportunities.find(o=>o.id===item.opportunity_id);
+   const card=document.createElement('div');
+   card.className='dash-card';
+   const title=document.createElement('h3');
+   title.textContent=opportunity?.title||'Saved opportunity';
+   const remove=document.createElement('button');
+   remove.className='btn small-btn danger';
+   remove.textContent='Remove';
+   remove.addEventListener('click',async()=>{
+    const {error}=await supabase.from('saved_opportunities').delete().eq('id',item.id);
+    if(error){alert('Could not remove this saved item.');return}
+    loadMemberExtras();
+   });
+   card.append(title,remove);
+   savedArea.append(card);
+  }
+ }
+
+ const reports=await supabase.from('opportunity_reports')
+  .select('id,reason,details,status,created_at')
+  .eq('user_id',currentUser.id)
+  .order('created_at',{ascending:false});
+
+ reportArea.replaceChildren();
+ if(reports.error){
+  reportArea.textContent='Could not load your reports.';
+ }else if(!reports.data.length){
+  reportArea.textContent='You have not submitted any reports.';
+ }else{
+  reports.data.forEach(item=>{
+   const card=document.createElement('div');
+   card.className='dash-card';
+   const title=document.createElement('h3');
+   title.textContent=item.reason;
+   const details=document.createElement('p');
+   details.textContent=item.details||'No additional details.';
+   const status=document.createElement('p');
+   status.className='opportunity-meta';
+   status.textContent='Status: '+item.status.toUpperCase();
+   card.append(title,details,status);
+   reportArea.append(card);
+  });
+ }
+}
+
+/* Submit an opportunity report */
+async function reportOpportunity(item){
+ if(!currentUser)return;
+ const reasons=[
+  'Suspicious link',
+  'Incorrect information',
+  'Expired or closed',
+  'Eligibility issue',
+  'Other'
+ ];
+ const reason=prompt('Choose a reason:\n'+reasons.map((r,i)=>(i+1)+'. '+r).join('\n')+'\n\nEnter a number from 1 to 5:');
+ if(reason===null)return;
+ const index=Number(reason)-1;
+ if(!Number.isInteger(index)||!reasons[index]){
+  alert('Please enter a valid number from 1 to 5.');
+  return;
+ }
+ const details=prompt('Optional: Explain the issue.');
+ if(details===null)return;
+ if(details.length>2000){alert('Please keep the explanation under 2,000 characters.');return}
+
+ const {error}=await supabase.from('opportunity_reports').insert({
+  user_id:currentUser.id,
+  opportunity_id:item.id,
+  reason:reasons[index],
+  details:details.trim()
+ });
+ if(error){alert('Your report could not be submitted. Please try again.');console.error(error);return}
+ await logActivity('opportunity_reported','You reported an opportunity: '+item.title);
+ alert('Thank you. Your report has been submitted for review.');
+}
+
+/* Add Save and Report buttons to opportunity cards */
+const originalRenderMemberOpportunities=renderMemberOpportunities;
+renderMemberOpportunities=function(){
+ originalRenderMemberOpportunities();
+ const cards=$('memberOpportunities').querySelectorAll('.opportunity-card');
+ cards.forEach((card,index)=>{
+  const item=allOpportunities.filter(i=>{
+   const search=($('opportunitySearch').value||'').trim().toLowerCase();
+   const category=$('opportunityFilter').value;
+   return (!category||i.category===category)&&
+    [i.title,i.category,i.description,i.eligibility].join(' ').toLowerCase().includes(search);
+  })[index];
+  if(!item)return;
+  const actions=card.querySelector('.opportunity-actions');
+  if(!actions)return;
+
+  const save=document.createElement('button');
+  save.type='button';
+  save.className='btn small-btn outline';
+  save.textContent='☆ Save';
+  save.addEventListener('click',()=>toggleSavedOpportunity(item.id,save));
+
+  const report=document.createElement('button');
+  report.type='button';
+  report.className='btn small-btn danger';
+  report.textContent='🚩 Report';
+  report.addEventListener('click',()=>reportOpportunity(item));
+
+  actions.append(save,report);
+
+  supabase.from('saved_opportunities')
+   .select('id')
+   .eq('user_id',currentUser.id)
+   .eq('opportunity_id',item.id)
+   .maybeSingle()
+   .then(({data})=>{if(data)save.textContent='★ Saved'});
+ });
+};
+
+/* Admin: review reports */
+async function loadAdminReports(){
+ if(!isAdmin)return;
+ reportsArea.textContent='Loading reports...';
+
+ const {data,error}=await supabase.from('opportunity_reports')
+  .select('id,user_id,opportunity_id,reason,details,status,admin_note,created_at')
+  .order('created_at',{ascending:false});
+
+ reportsArea.replaceChildren();
+ if(error){reportsArea.textContent='Reports could not be loaded.';console.error(error);return}
+ if(!data.length){reportsArea.textContent='No reports have been submitted.';return}
+
+ data.forEach(item=>{
+  const card=document.createElement('div');
+  card.className='admin-record-card';
+
+  const title=document.createElement('h3');
+  title.textContent='🚩 '+item.reason;
+
+  const details=document.createElement('p');
+  details.textContent=item.details||'No explanation provided.';
+
+  const user=document.createElement('p');
+  user.textContent='Member ID: '+item.user_id;
+
+  const date=document.createElement('p');
+  date.className='date';
+  date.textContent=formatDate(item.created_at);
+
+  const select=document.createElement('select');
+  ['new','reviewing','resolved','dismissed'].forEach(status=>{
+   const option=document.createElement('option');
+   option.value=status;
+   option.textContent=status.toUpperCase();
+   option.selected=item.status===status;
+   select.append(option);
+  });
+
+  const note=document.createElement('textarea');
+  note.placeholder='Optional administrator note';
+  note.value=item.admin_note||'';
+
+  const save=document.createElement('button');
+  save.className='btn small-btn';
+  save.textContent='Update Report';
+  save.addEventListener('click',async()=>{
+   save.disabled=true;
+   const {error}=await supabase.from('opportunity_reports')
+    .update({
+     status:select.value,
+     admin_note:note.value.trim(),
+     updated_at:new Date().toISOString()
+    }).eq('id',item.id);
+   save.disabled=false;
+   if(error){alert('Could not update report.');console.error(error);return}
+   alert('Report updated.');
+   loadAdminReports();
+  });
+
+  card.append(title,details,user,date,select,note,save);
+  reportsArea.append(card);
+ });
+}
+
+/* Admin: platform analytics */
+async function loadAdminAnalytics(){
+ if(!isAdmin)return;
+ analyticsArea.textContent='Loading platform statistics...';
+
+ const tables=[
+  ['Registered members','profiles'],
+  ['Published opportunities','opportunities'],
+  ['Verified opportunities','opportunities'],
+  ['Total reports','opportunity_reports'],
+  ['Pending reports','opportunity_reports'],
+  ['Announcements','announcements'],
+  ['Recorded activities','member_activity'],
+  ['Saved opportunities','saved_opportunities']
+ ];
+
+ const results=await Promise.all(tables.map(async([label,table])=>{
+  let query=supabase.from(table).select('*',{count:'exact',head:true});
+  if(label==='Published opportunities')query=query.eq('is_published',true);
+  if(label==='Verified opportunities')query=query.eq('is_verified',true);
+  if(label==='Pending reports')query=query.in('status',['new','reviewing']);
+  if(label==='Announcements')query=query.eq('published',true);
+  const result=await query;
+  return {label,count:result.count,error:result.error};
+ }));
+
+ analyticsArea.replaceChildren();
+ const grid=document.createElement('div');
+ grid.className='stat-grid';
+
+ results.forEach(item=>{
+  const stat=document.createElement('div');
+  stat.className='stat';
+  const label=document.createElement('span');
+  label.textContent=item.label;
+  const value=document.createElement('strong');
+  value.textContent=item.error?'Unavailable':String(item.count??0);
+  stat.append(label,value);
+  grid.append(stat);
+ });
+ analyticsArea.append(grid);
+}
+
+/* Add new member notifications to the notification centre */
+async function loadPersonalNotifications(){
+ if(!currentUser)return;
+ const {data,error}=await supabase.from('member_notifications')
+  .select('id,title,message,notification_type,is_read,created_at')
+  .eq('user_id',currentUser.id)
+  .order('created_at',{ascending:false});
+
+ if(error){console.error('Personal notifications:',error);return}
+ const area=$('memberNotifications');
+ data.forEach(item=>{
+  const card=document.createElement('div');
+  card.className='notification-item'+(item.is_read?'':' unread');
+
+  const status=document.createElement('span');
+  status.className='notification-status';
+  status.textContent=item.is_read?'READ':'UNREAD';
+
+  const date=document.createElement('p');
+  date.className='date';
+  date.textContent=new Date(item.created_at).toLocaleString();
+
+  const title=document.createElement('h3');
+  title.textContent=item.title;
+
+  const message=document.createElement('p');
+  message.textContent=item.message;
+
+  card.append(status,date,title,message);
+
+  if(!item.is_read){
+   const button=document.createElement('button');
+   button.className='btn small-btn';
+   button.textContent='Mark as Read';
+   button.addEventListener('click',async()=>{
+    const {error}=await supabase.from('member_notifications')
+     .update({is_read:true}).eq('id',item.id).eq('user_id',currentUser.id);
+    if(error){alert('Could not update notification.');return}
+    await loadNotifications();
+   });
+   card.append(button);
+  }
+  area.prepend(card);
+ });
+}
+
+const originalLoadNotifications=loadNotifications;
+loadNotifications=async function(){
+ await originalLoadNotifications();
+ await loadPersonalNotifications();
+};
+
+/* Admin: send a notification to all registered members */
+async function broadcastOpportunityNotification(title,message){
+ if(!currentUser||!isAdmin)return;
+ const {data,error}=await supabase.from('profiles').select('id');
+ if(error){console.error('Could not retrieve members for notifications:',error);return}
+ if(!data?.length)return;
+
+ const rows=data.map(member=>({
+  user_id:member.id,
+  title,
+  message,
+  notification_type:'opportunity'
+ }));
+ const {error:insertError}=await supabase.from('member_notifications').insert(rows);
+ if(insertError)console.error('Notification broadcast failed:',insertError);
+}
+
+/* Refresh saved items and notifications when opening their panels */
+const originalLoadAccount=loadAccount;
+
 /* AUTH STATE */
 supabase.auth.onAuthStateChange((event,session)=>{
  if(event==='SIGNED_OUT'){
