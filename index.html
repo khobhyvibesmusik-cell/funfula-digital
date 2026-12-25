@@ -184,6 +184,48 @@ input:disabled{opacity:.65}
 .back-home{display:inline-block;margin-bottom:20px;color:#c5adff;font-size:13px}
 .back-home:hover{color:white}
 
+/* NOTIFICATION SYSTEM */
+.notification-count{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-width:21px;
+ height:21px;
+ padding:0 6px;
+ margin-left:7px;
+ border-radius:20px;
+ background:#ff536b;
+ color:white;
+ font-size:11px;
+ font-weight:bold;
+}
+.notification-count.hidden{display:none!important}
+.notification-item{
+ background:var(--surface2);
+ border:1px solid #344768;
+ border-radius:13px;
+ padding:17px;
+ margin:12px 0;
+}
+.notification-item.unread{
+ border-color:#9476ed;
+ background:linear-gradient(120deg,#25234c,#172442);
+}
+.notification-item h3{font-size:16px;margin:5px 0}
+.notification-item p{font-size:13px;color:#bdc8df;white-space:pre-wrap;overflow-wrap:anywhere}
+.notification-item .date{font-size:11px;color:#b39aff}
+.notification-status{
+ display:inline-block;
+ font-size:10px;
+ padding:3px 8px;
+ border-radius:20px;
+ background:#493b77;
+ color:#e5d9ff;
+ margin-bottom:5px;
+}
+.notification-item.unread .notification-status{background:#7052c6}
+.notification-item button{margin-top:12px}
+
 footer{text-align:center;background:#060a16;padding:35px 15px;color:#aab5cc;font-size:12px;border-top:1px solid #202b45}
 footer .logo{margin-bottom:8px}
 
@@ -317,7 +359,7 @@ footer .logo{margin-bottom:8px}
 <button type="button" data-panel="announcements">📢 Announcements</button>
 <button type="button" data-panel="tools">🛠️ Digital Tools</button>
 <button type="button" data-panel="opportunities">💡 Opportunities</button>
-<button type="button" data-panel="notifications">🔔 Notifications</button>
+<button type="button" data-panel="notifications">🔔 Notifications <span id="notificationUnreadCount" class="notification-count hidden">0</span></button>
 <button type="button" id="adminNav" data-panel="admin" class="hidden">⚙️ Admin Dashboard</button>
 </div>
 <div class="menu-footer">
@@ -447,10 +489,10 @@ footer .logo{margin-bottom:8px}
 
 <div class="panel hidden" id="panel-notifications">
 <h2>Notifications</h2>
-<p class="panel-intro">Important information for members.</p>
-<div class="dash-card"><p class="date">ACCOUNT NOTICE</p><h3>Your account is connected</h3><p>You can access your dashboard after signing in.</p></div>
-<div class="dash-card"><p class="date">PLATFORM NOTICE</p><h3>More features are coming</h3><p>Additional platform features will be introduced as FUNFULA develops.</p></div>
-<div class="notice">These are introductory notices, not live push notifications.</div>
+<p class="panel-intro">Published announcements and important updates from FUNFULA DIGITAL.</p>
+<div id="memberNotifications">
+<p class="empty-state">Loading notifications...</p>
+</div>
 </div>
 
 <div class="panel hidden" id="panel-admin">
@@ -502,6 +544,8 @@ let isAdmin=false;
 let editingAnnouncementId=null;
 let signupMode=false;
 let pendingPanel=null;
+let notificationReadIds=new Set();
+let notificationRefreshTimer=null;
 
 function showView(name){
  const allowed=['home','explore','about','account'];
@@ -571,6 +615,7 @@ function setMode(value){
  $('switchMode').textContent=value?'Already registered? Sign in':'New here? Create an account';
  showMessage('');
 }
+
 $('switchMode').addEventListener('click',()=>setMode(!signupMode));
 
 function showDashboardMenu(){
@@ -578,23 +623,8 @@ function showDashboardMenu(){
  $('dashboardContent').classList.add('hidden');
  window.scrollTo({top:0,behavior:'auto'});
 }
+
 $('backToMenu').addEventListener('click',showDashboardMenu);
-
-function setActivePanel(name){
- const allowed=['overview','profile','announcements','tools','opportunities','notifications','admin'];
- if(!allowed.includes(name))name='overview';
- if(name==='admin'&&!isAdmin)name='overview';
-
- document.querySelectorAll('.panel').forEach(panel=>panel.classList.add('hidden'));
- $('panel-'+name).classList.remove('hidden');
- $('dashboardMenu').classList.add('hidden');
- $('dashboardContent').classList.remove('hidden');
- window.scrollTo({top:0,behavior:'auto'});
-
- if(name==='announcements')loadMemberAnnouncements();
- if(name==='admin'&&isAdmin)loadAdminAnnouncements();
- if(name==='overview')loadOverviewAnnouncements();
-}
 
 document.querySelectorAll('[data-panel]').forEach(button=>{
  button.addEventListener('click',()=>{
@@ -624,6 +654,161 @@ function updateProfileProgress(fullName,username,email){
  $('profileProgressBar').style.width=percentage+'%';
  $('profileProgressPercent').textContent=percentage+'%';
  $('profileProgressText').textContent=percentage===100?'Your basic profile is complete.':'Complete your basic profile information.';
+}
+
+function updateNotificationCount(count){
+ const badge=$('notificationUnreadCount');
+ badge.textContent=String(count);
+ badge.classList.toggle('hidden',count===0);
+}
+
+async function refreshNotificationReadIds(){
+ if(!currentUser)return;
+ const {data,error}=await supabase.from('announcement_reads')
+  .select('announcement_id')
+  .eq('user_id',currentUser.id);
+
+ if(error){
+  console.error('Notification read records:',error.message);
+  return;
+ }
+
+ notificationReadIds=new Set((data||[]).map(row=>String(row.announcement_id)));
+}
+
+async function refreshNotificationCount(){
+ if(!currentUser)return;
+
+ const {data:announcements,error}=await supabase.from('announcements')
+  .select('id')
+  .eq('published',true);
+
+ if(error){
+  console.error('Notification count announcements:',error.message);
+  return;
+ }
+
+ await refreshNotificationReadIds();
+
+ const unread=(announcements||[]).filter(item=>
+  !notificationReadIds.has(String(item.id))
+ ).length;
+
+ updateNotificationCount(unread);
+}
+
+async function loadNotifications(){
+ const area=$('memberNotifications');
+ if(!area||!currentUser)return;
+
+ area.replaceChildren();
+ const loading=document.createElement('p');
+ loading.className='empty-state';
+ loading.textContent='Loading notifications...';
+ area.appendChild(loading);
+
+ const {data:announcements,error}=await supabase.from('announcements')
+  .select('id,title,message,created_at')
+  .eq('published',true)
+  .order('created_at',{ascending:false});
+
+ if(error){
+  area.replaceChildren();
+  const problem=document.createElement('p');
+  problem.className='error-state';
+  problem.textContent='Notifications could not be loaded. Please try again.';
+  area.appendChild(problem);
+  console.error('Notifications:',error.message);
+  return;
+ }
+
+ await refreshNotificationReadIds();
+
+ area.replaceChildren();
+
+ if(!announcements||announcements.length===0){
+  const empty=document.createElement('p');
+  empty.className='empty-state';
+  empty.textContent='You have no notifications yet. New published announcements will appear here.';
+  area.appendChild(empty);
+  updateNotificationCount(0);
+  return;
+ }
+
+ let unreadCount=0;
+
+ announcements.forEach(item=>{
+  const isRead=notificationReadIds.has(String(item.id));
+  if(!isRead)unreadCount++;
+
+  const card=document.createElement('div');
+  card.className='notification-item'+(isRead?'':' unread');
+
+  const status=document.createElement('span');
+  status.className='notification-status';
+  status.textContent=isRead?'READ':'UNREAD';
+
+  const date=document.createElement('p');
+  date.className='date';
+  date.textContent=new Date(item.created_at).toLocaleString();
+
+  const title=document.createElement('h3');
+  title.textContent=safeText(item.title);
+
+  const message=document.createElement('p');
+  message.textContent=safeText(item.message);
+
+  card.append(status,date,title,message);
+
+  if(!isRead){
+   const markButton=document.createElement('button');
+   markButton.type='button';
+   markButton.className='btn small-btn';
+   markButton.textContent='Mark as Read';
+   markButton.addEventListener('click',()=>markNotificationRead(item.id,markButton));
+   card.appendChild(markButton);
+  }else{
+   const readLabel=document.createElement('p');
+   readLabel.className='muted';
+   readLabel.style.marginTop='10px';
+   readLabel.textContent='You have read this notification.';
+   card.appendChild(readLabel);
+  }
+
+  area.appendChild(card);
+ });
+
+ updateNotificationCount(unreadCount);
+}
+
+async function markNotificationRead(announcementId,button){
+ if(!currentUser)return;
+
+ const id=String(announcementId);
+ if(notificationReadIds.has(id))return;
+
+ if(button){
+  button.disabled=true;
+  button.textContent='Saving...';
+ }
+
+ const {error}=await supabase.from('announcement_reads').insert({
+  user_id:currentUser.id,
+  announcement_id:announcementId
+ });
+
+ if(error){
+  if(button){
+   button.disabled=false;
+   button.textContent='Mark as Read';
+  }
+  console.error('Mark notification read:',error.message);
+  alert('Could not save your read status. Please try again.');
+  return;
+ }
+
+ notificationReadIds.add(id);
+ await loadNotifications();
 }
 
 async function loadOverviewAnnouncements(){
@@ -686,6 +871,8 @@ async function checkAdmin(){
 async function loadAccount(user){
  if(!user){
   currentUser=null;isAdmin=false;
+  notificationReadIds=new Set();
+  updateNotificationCount(0);
   $('dashboard').classList.add('hidden');
   $('authForms').classList.remove('hidden');
   $('adminNav').classList.add('hidden');
@@ -715,6 +902,13 @@ async function loadAccount(user){
  updateProfileProgress(fullName,username,email);
 
  await checkAdmin();
+ await refreshNotificationCount();
+
+ if(notificationRefreshTimer)clearInterval(notificationRefreshTimer);
+ notificationRefreshTimer=setInterval(()=>{
+  if(currentUser&&currentUser.id===user.id)refreshNotificationCount();
+ },60000);
+
  showView('account');
 
  if(pendingPanel){
@@ -724,6 +918,23 @@ async function loadAccount(user){
  }else{
   showDashboardMenu();
  }
+}
+
+function setActivePanel(name){
+ const allowed=['overview','profile','announcements','tools','opportunities','notifications','admin'];
+ if(!allowed.includes(name))name='overview';
+ if(name==='admin'&&!isAdmin)name='overview';
+
+ document.querySelectorAll('.panel').forEach(panel=>panel.classList.add('hidden'));
+ $('panel-'+name).classList.remove('hidden');
+ $('dashboardMenu').classList.add('hidden');
+ $('dashboardContent').classList.remove('hidden');
+ window.scrollTo({top:0,behavior:'auto'});
+
+ if(name==='announcements')loadMemberAnnouncements();
+ if(name==='admin'&&isAdmin)loadAdminAnnouncements();
+ if(name==='overview')loadOverviewAnnouncements();
+ if(name==='notifications')loadNotifications();
 }
 
 /* SIGN UP */
@@ -795,6 +1006,10 @@ $('logoutButton').addEventListener('click',async()=>{
   const {error}=await supabase.auth.signOut();
   if(error)throw error;
   currentUser=null;isAdmin=false;pendingPanel=null;
+  notificationReadIds=new Set();
+  if(notificationRefreshTimer)clearInterval(notificationRefreshTimer);
+  notificationRefreshTimer=null;
+  updateNotificationCount(0);
   $('dashboard').classList.add('hidden');
   $('authForms').classList.remove('hidden');
   $('adminNav').classList.add('hidden');
@@ -930,6 +1145,8 @@ $('announcementForm').addEventListener('submit',async event=>{
   await loadAdminAnnouncements();
   await loadMemberAnnouncements();
   await loadOverviewAnnouncements();
+  await refreshNotificationCount();
+  if(!$('panel-notifications').classList.contains('hidden'))await loadNotifications();
  }catch(error){showAdminMessage(error.message,true);}
  finally{
   button.disabled=false;
@@ -1013,6 +1230,8 @@ async function toggleAnnouncement(item){
  await loadAdminAnnouncements();
  await loadMemberAnnouncements();
  await loadOverviewAnnouncements();
+ await refreshNotificationCount();
+ if(!$('panel-notifications').classList.contains('hidden'))await loadNotifications();
 }
 
 async function deleteAnnouncement(item){
@@ -1024,6 +1243,8 @@ async function deleteAnnouncement(item){
  await loadAdminAnnouncements();
  await loadMemberAnnouncements();
  await loadOverviewAnnouncements();
+ await refreshNotificationCount();
+ if(!$('panel-notifications').classList.contains('hidden'))await loadNotifications();
 }
 
 /* TEXT CONVERTER */
@@ -1061,6 +1282,10 @@ $('copyBtn').addEventListener('click',async()=>{
 supabase.auth.onAuthStateChange((event,session)=>{
  if(event==='SIGNED_OUT'){
   currentUser=null;isAdmin=false;pendingPanel=null;
+  notificationReadIds=new Set();
+  if(notificationRefreshTimer)clearInterval(notificationRefreshTimer);
+  notificationRefreshTimer=null;
+  updateNotificationCount(0);
   $('dashboard').classList.add('hidden');
   $('authForms').classList.remove('hidden');
   $('adminNav').classList.add('hidden');
