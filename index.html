@@ -17,7 +17,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 .hidden{display:none!important}
@@ -91,12 +91,13 @@ section{padding:65px 7%}
 }
 .authbox h2{text-align:center}
 .intro{text-align:center;color:var(--muted);font-size:13px;margin-bottom:18px}
-input,textarea{
+input,textarea,select{
  width:100%;padding:13px;margin:7px 0;background:#091329;
  border:1px solid #354568;border-radius:10px;color:white;font-size:15px;
 }
+select option{background:#111b33;color:white}
 textarea{min-height:120px;resize:vertical}
-input:focus,textarea:focus{outline:none;border-color:#a88aff}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#a88aff}
 input::placeholder,textarea::placeholder{color:#8794ae}
 input:disabled{opacity:.65}
 .authbox button[type=submit]{width:100%;margin-top:12px}
@@ -224,6 +225,26 @@ input:disabled{opacity:.65}
 .activity-type{font-size:10px;color:#d4c5ff;background:#493b77;padding:3px 8px;border-radius:20px}
 .activity-note{font-size:12px;color:var(--muted);margin-bottom:15px}
 
+/* OPPORTUNITIES */
+.opportunity-toolbar{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:15px 0}
+.opportunity-card{
+ background:linear-gradient(145deg,#192747,#111b33);
+ border:1px solid #344768;border-radius:14px;padding:19px;margin:13px 0;
+}
+.opportunity-card h3{font-size:17px;margin:7px 0}
+.opportunity-card p{font-size:13px;color:#bdc8df;white-space:pre-wrap;overflow-wrap:anywhere}
+.opportunity-category{
+ display:inline-block;padding:4px 9px;border-radius:20px;
+ background:#493b77;color:#e5d9ff;font-size:10px;
+}
+.opportunity-meta{font-size:12px;color:#b39aff;margin:8px 0}
+.opportunity-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.opportunity-actions a{display:inline-block}
+.opportunity-card .eligibility{margin-top:9px}
+.admin-divider{border:0;border-top:1px solid var(--border);margin:28px 0}
+.admin-form select{margin:7px 0}
+.form-help{font-size:11px;color:var(--muted);margin:5px 0 10px}
+
 footer{text-align:center;background:#060a16;padding:35px 15px;color:#aab5cc;font-size:12px;border-top:1px solid #202b45}
 footer .logo{margin-bottom:8px}
 
@@ -241,6 +262,7 @@ footer .logo{margin-bottom:8px}
  .quick-grid{grid-template-columns:1fr 1fr}
  .overview-hero{padding:19px}
  .overview-hero h2{font-size:23px}
+ .opportunity-toolbar{grid-template-columns:1fr}
 }
 @media(max-width:380px){
  .quick-grid{grid-template-columns:1fr}
@@ -411,12 +433,25 @@ footer .logo{margin-bottom:8px}
 <div class="dash-card"><h3>More tools coming soon</h3><p>We'll gradually add more useful tools to the FUNFULA collection.</p></div>
 </div>
 
+<!-- LIVE OPPORTUNITIES -->
 <div class="panel hidden" id="panel-opportunities">
-<h2>Opportunities</h2><p class="panel-intro">Discover useful information and legitimate opportunities.</p>
-<div class="dash-card"><h3>Affiliate partnerships</h3><p>Learn how legitimate affiliate programmes work and how businesses reward referrals under their published terms.</p></div>
-<div class="dash-card"><h3>Sponsored content</h3><p>Discover how brands work with publishers and digital platforms through transparent sponsorship agreements.</p></div>
-<div class="dash-card"><h3>Digital skills</h3><p>Develop useful skills in writing, design, technology and online communication.</p></div>
-<div class="notice">FUNFULA does not guarantee earnings. Always review the rules, eligibility requirements and terms of any opportunity before participating.</div>
+<h2>Opportunities</h2>
+<p class="panel-intro">Discover useful learning resources, educational programmes and legitimate opportunities.</p>
+<div class="notice">Review eligibility, age requirements, deadlines and official terms before applying. FUNFULA does not guarantee acceptance, jobs or earnings.</div>
+<div class="opportunity-toolbar">
+<input id="opportunitySearch" type="search" placeholder="Search opportunities...">
+<select id="opportunityFilter">
+<option value="">All categories</option>
+<option value="Free Online Courses">Free Online Courses</option>
+<option value="Digital Skills">Digital Skills</option>
+<option value="Scholarships and Education">Scholarships and Education</option>
+<option value="Youth Programmes">Youth Programmes</option>
+<option value="Volunteering">Volunteering</option>
+<option value="Other">Other</option>
+</select>
+</div>
+<p id="opportunityResultsLabel" class="muted"></p>
+<div id="memberOpportunities"><p class="empty-state">Loading opportunities...</p></div>
 </div>
 
 <div class="panel hidden" id="panel-notifications">
@@ -433,9 +468,12 @@ footer .logo{margin-bottom:8px}
 </div>
 
 <div class="panel hidden" id="panel-admin">
-<h2>Administrator Dashboard</h2><p class="panel-intro">Create and manage FUNFULA DIGITAL announcements.</p>
+<h2>Administrator Dashboard</h2>
+<p class="panel-intro">Manage announcements and opportunities on FUNFULA DIGITAL.</p>
 <div class="notice">Administrator access is restricted to your authorized account.</div>
+
 <form id="announcementForm" class="admin-form">
+<h3>Announcements</h3>
 <label for="announcementTitle">Announcement title</label><input id="announcementTitle" type="text" maxlength="150" placeholder="Enter announcement title" required>
 <label for="announcementMessage">Announcement message</label><textarea id="announcementMessage" maxlength="10000" placeholder="Write your announcement here..." required></textarea>
 <label style="display:flex;align-items:center;gap:10px;margin-top:12px"><input type="checkbox" id="announcementPublished" style="width:auto;margin:0">Publish immediately</label>
@@ -445,6 +483,55 @@ footer .logo{margin-bottom:8px}
 </form>
 <div style="margin-top:30px"><h3>Manage Announcements</h3><p class="muted">View, edit, publish or delete announcements.</p>
 <div id="adminAnnouncements"><p class="empty-state">Loading announcements...</p></div></div>
+
+<hr class="admin-divider">
+
+<h2>Opportunity Manager</h2>
+<p class="panel-intro">Add verified opportunities for members to discover.</p>
+<div class="notice">Only publish opportunities you have checked. Use the official website of the organisation. Do not promise guaranteed income or acceptance.</div>
+
+<form id="opportunityForm" class="admin-form">
+<label for="oppTitle">Opportunity title</label>
+<input id="oppTitle" type="text" maxlength="180" placeholder="Example: Free Introduction to Web Development" required>
+
+<label for="oppCategory">Category</label>
+<select id="oppCategory" required>
+<option value="">Choose a category</option>
+<option>Free Online Courses</option>
+<option>Digital Skills</option>
+<option>Scholarships and Education</option>
+<option>Youth Programmes</option>
+<option>Volunteering</option>
+<option>Other</option>
+</select>
+
+<label for="oppDescription">Description</label>
+<textarea id="oppDescription" maxlength="8000" placeholder="Explain what this opportunity offers and who it is for..." required></textarea>
+
+<label for="oppEligibility">Eligibility and requirements</label>
+<textarea id="oppEligibility" maxlength="3000" placeholder="Include age requirements, location, qualifications and other conditions. If unknown, say that applicants should check the official website."></textarea>
+
+<label for="oppUrl">Official website or application link</label>
+<input id="oppUrl" type="url" placeholder="https://example.org/apply" required>
+<p class="form-help">Use a secure HTTPS link to the organisation's official website or application page.</p>
+
+<label for="oppDeadline">Application deadline (optional)</label>
+<input id="oppDeadline" type="date">
+
+<label style="display:flex;align-items:center;gap:10px;margin-top:12px">
+<input type="checkbox" id="oppPublished" style="width:auto;margin:0">Publish immediately
+</label>
+
+<button class="btn" type="submit" id="oppSubmit">Add Opportunity</button>
+<button class="btn outline hidden" type="button" id="oppCancelEdit">Cancel Editing</button>
+<p id="oppAdminMessage" class="message"></p>
+</form>
+
+<div style="margin-top:30px">
+<h3>Manage Opportunities</h3>
+<p class="muted">Edit, publish, unpublish or remove listings.</p>
+<div id="adminOpportunities"><p class="empty-state">Loading opportunities...</p></div>
+</div>
 </div>
 
 </div>
@@ -470,10 +557,12 @@ const $=id=>document.getElementById(id);
 let currentUser=null;
 let isAdmin=false;
 let editingAnnouncementId=null;
+let editingOpportunityId=null;
 let signupMode=false;
 let pendingPanel=null;
 let notificationReadIds=new Set();
 let notificationRefreshTimer=null;
+let allOpportunities=[];
 
 function safeText(value){return String(value??'');}
 
@@ -526,6 +615,11 @@ function showAdminMessage(text,error=false){
  $('adminMessage').textContent=text;
  $('adminMessage').style.color=error?'#ff9999':'#83e6b4';
 }
+function showOppAdminMessage(text,error=false){
+ $('oppAdminMessage').textContent=text;
+ $('oppAdminMessage').style.color=error?'#ff9999':'#83e6b4';
+}
+
 function setMode(value){
  signupMode=value;
  $('signupForm').classList.toggle('hidden',!value);
@@ -573,37 +667,36 @@ async function logActivity(type,description){
    description:description
   });
   if(error)console.error('Activity logging:',error.message);
- }catch(error){
-  console.error('Activity logging failed:',error);
- }
+ }catch(error){console.error('Activity logging failed:',error);}
 }
 
 function activityIcon(type){
  const icons={
-  registration:'🎉',
-  login:'🔐',
-  profile_update:'👤',
-  notification_read:'🔔',
-  announcement_created:'📢',
-  announcement_updated:'✏️',
-  announcement_published:'📣',
-  announcement_unpublished:'📭',
-  announcement_deleted:'🗑️'
+  registration:'🎉',login:'🔐',profile_update:'👤',
+  notification_read:'🔔',announcement_created:'📢',
+  announcement_updated:'✏️',announcement_published:'📣',
+  announcement_unpublished:'📭',announcement_deleted:'🗑️',
+  opportunity_created:'💡',opportunity_updated:'✏️',
+  opportunity_published:'🌍',opportunity_unpublished:'📭',
+  opportunity_deleted:'🗑️'
  };
  return icons[type]||'📌';
 }
 
 function activityLabel(type){
  const labels={
-  registration:'Account registration',
-  login:'Account sign-in',
-  profile_update:'Profile update',
-  notification_read:'Notification read',
+  registration:'Account registration',login:'Account sign-in',
+  profile_update:'Profile update',notification_read:'Notification read',
   announcement_created:'Announcement created',
   announcement_updated:'Announcement updated',
   announcement_published:'Announcement published',
   announcement_unpublished:'Announcement unpublished',
-  announcement_deleted:'Announcement deleted'
+  announcement_deleted:'Announcement deleted',
+  opportunity_created:'Opportunity created',
+  opportunity_updated:'Opportunity updated',
+  opportunity_published:'Opportunity published',
+  opportunity_unpublished:'Opportunity unpublished',
+  opportunity_deleted:'Opportunity deleted'
  };
  return labels[type]||'Account activity';
 }
@@ -611,7 +704,6 @@ function activityLabel(type){
 async function loadActivityHistory(){
  const area=$('memberActivity');
  if(!area||!currentUser)return;
-
  area.replaceChildren();
  const loading=document.createElement('p');
  loading.className='empty-state';
@@ -625,7 +717,6 @@ async function loadActivityHistory(){
   .limit(100);
 
  area.replaceChildren();
-
  if(error){
   const problem=document.createElement('p');
   problem.className='error-state';
@@ -634,7 +725,6 @@ async function loadActivityHistory(){
   console.error('Activity history:',error.message);
   return;
  }
-
  if(!data||data.length===0){
   const empty=document.createElement('p');
   empty.className='empty-state';
@@ -642,35 +732,26 @@ async function loadActivityHistory(){
   area.appendChild(empty);
   return;
  }
-
  data.forEach(item=>{
   const card=document.createElement('div');
   card.className='activity-item';
-
   const icon=document.createElement('div');
   icon.className='activity-icon';
   icon.textContent=activityIcon(item.activity_type);
-
   const details=document.createElement('div');
   details.className='activity-details';
-
   const heading=document.createElement('div');
   heading.className='activity-heading';
-
   const title=document.createElement('h3');
   title.textContent=activityLabel(item.activity_type);
-
   const type=document.createElement('span');
   type.className='activity-type';
   type.textContent=item.activity_type.replaceAll('_',' ').toUpperCase();
-
   const description=document.createElement('p');
   description.textContent=safeText(item.description);
-
   const date=document.createElement('p');
   date.className='date';
   date.textContent=new Date(item.created_at).toLocaleString();
-
   heading.append(title,type);
   details.append(heading,description,date);
   card.append(icon,details);
@@ -750,25 +831,19 @@ async function loadNotifications(){
  announcements.forEach(item=>{
   const isRead=notificationReadIds.has(String(item.id));
   if(!isRead)unreadCount++;
-
   const card=document.createElement('div');
   card.className='notification-item'+(isRead?'':' unread');
-
   const status=document.createElement('span');
   status.className='notification-status';
   status.textContent=isRead?'READ':'UNREAD';
-
   const date=document.createElement('p');
   date.className='date';
   date.textContent=new Date(item.created_at).toLocaleString();
-
   const title=document.createElement('h3');
   title.textContent=safeText(item.title);
-
   const message=document.createElement('p');
   message.textContent=safeText(item.message);
   card.append(status,date,title,message);
-
   if(!isRead){
    const markButton=document.createElement('button');
    markButton.type='button';
@@ -793,18 +868,15 @@ async function markNotificationRead(announcementId,button){
  const id=String(announcementId);
  if(notificationReadIds.has(id))return;
  if(button){button.disabled=true;button.textContent='Saving...';}
-
  const {error}=await supabase.from('announcement_reads').insert({
   user_id:currentUser.id,announcement_id:announcementId
  });
-
  if(error){
   if(button){button.disabled=false;button.textContent='Mark as Read';}
   console.error('Mark notification read:',error.message);
   alert('Could not save your read status. Please try again.');
   return;
  }
-
  notificationReadIds.add(id);
  await logActivity('notification_read','You marked an announcement as read.');
  await loadNotifications();
@@ -817,7 +889,6 @@ async function loadOverviewAnnouncements(){
  const {data,error}=await supabase.from('announcements')
   .select('id,title,message,created_at').eq('published',true)
   .order('created_at',{ascending:false}).limit(3);
-
  area.replaceChildren();
  if(error){
   const problem=document.createElement('p');
@@ -870,62 +941,54 @@ async function loadAccount(user){
   showView('home');
   return;
  }
-
  currentUser=user;
  $('authForms').classList.add('hidden');
  $('dashboard').classList.remove('hidden');
  $('profileEmail').value=user.email||'';
-
  const {data:profile,error}=await supabase.from('profiles')
   .select('username,full_name').eq('id',user.id).maybeSingle();
  if(error)console.error('Profile load:',error.message);
-
  const fullName=profile?.full_name||user.user_metadata?.full_name||'Member';
  const username=profile?.username||user.user_metadata?.username||'';
  const email=user.email||'';
-
  $('dashGreeting').textContent='Welcome, '+fullName+'!';
  $('overviewWelcome').textContent='Welcome, '+fullName+'!';
  $('profileName').value=profile?.full_name||user.user_metadata?.full_name||'';
  $('profileUsername').value=username;
  $('joinedValue').textContent=formatDate(user.created_at);
  updateProfileProgress(fullName,username,email);
-
  await checkAdmin();
  await refreshNotificationCount();
-
  if(notificationRefreshTimer)clearInterval(notificationRefreshTimer);
  notificationRefreshTimer=setInterval(()=>{
   if(currentUser&&currentUser.id===user.id)refreshNotificationCount();
  },60000);
-
  showView('account');
-
  if(pendingPanel){
   const destination=pendingPanel;
   pendingPanel=null;
   setActivePanel(destination);
- }else{
-  showDashboardMenu();
- }
+ }else showDashboardMenu();
 }
 
 function setActivePanel(name){
  const allowed=['overview','profile','announcements','tools','opportunities','notifications','activity','admin'];
  if(!allowed.includes(name))name='overview';
  if(name==='admin'&&!isAdmin)name='overview';
-
  document.querySelectorAll('.panel').forEach(panel=>panel.classList.add('hidden'));
  $('panel-'+name).classList.remove('hidden');
  $('dashboardMenu').classList.add('hidden');
  $('dashboardContent').classList.remove('hidden');
  window.scrollTo({top:0,behavior:'auto'});
-
  if(name==='announcements')loadMemberAnnouncements();
- if(name==='admin'&&isAdmin)loadAdminAnnouncements();
+ if(name==='admin'&&isAdmin){
+  loadAdminAnnouncements();
+  loadAdminOpportunities();
+ }
  if(name==='overview')loadOverviewAnnouncements();
  if(name==='notifications')loadNotifications();
  if(name==='activity')loadActivityHistory();
+ if(name==='opportunities')loadMemberOpportunities();
 }
 
 /* SIGN UP */
@@ -933,17 +996,14 @@ $('signupForm').addEventListener('submit',async event=>{
  event.preventDefault();
  const button=$('signupForm').querySelector('button[type="submit"]');
  button.disabled=true;button.textContent='Please wait...';
-
  const fullName=$('fullName').value.trim();
  const username=$('username').value.trim();
  const email=$('signupEmail').value.trim();
  const password=$('signupPassword').value;
-
  if(!/^[a-zA-Z0-9_]{3,30}$/.test(username)){
   showMessage('Username must use 3–30 letters, numbers or underscores.',true);
   button.disabled=false;button.textContent='Create Free Account';return;
  }
-
  try{
   const {data,error}=await supabase.auth.signUp({
    email,password,
@@ -1022,26 +1082,21 @@ $('profileForm').addEventListener('submit',async event=>{
  const fullName=$('profileName').value.trim();
  const username=$('profileUsername').value.trim();
  button.disabled=true;button.textContent='Saving...';output.textContent='';
-
  if(!fullName||!/^[a-zA-Z0-9_]{3,30}$/.test(username)){
   output.textContent='Enter a name and a valid username.';
   output.style.color='#ff9999';
   button.disabled=false;button.textContent='Save Changes';return;
  }
-
  try{
   const {error:profileError}=await supabase.from('profiles')
    .update({full_name:fullName,username}).eq('id',currentUser.id);
   if(profileError)throw profileError;
-
   const {data,error:authError}=await supabase.auth.updateUser({data:{full_name:fullName,username}});
   if(authError)throw authError;
   if(data.user)currentUser=data.user;
-
   $('dashGreeting').textContent='Welcome, '+fullName+'!';
   $('overviewWelcome').textContent='Welcome, '+fullName+'!';
   updateProfileProgress(fullName,username,currentUser.email);
-
   await logActivity('profile_update','You updated your profile information.');
   output.textContent='Your profile has been updated successfully.';
   output.style.color='#83e6b4';
@@ -1055,16 +1110,12 @@ async function loadMemberAnnouncements(){
  const area=$('memberAnnouncements');
  area.replaceChildren();
  const loading=document.createElement('p');
- loading.className='empty-state';
- loading.textContent='Loading announcements...';
+ loading.className='empty-state';loading.textContent='Loading announcements...';
  area.appendChild(loading);
-
  if(!currentUser){area.textContent='Please sign in to view announcements.';return;}
-
  const {data,error}=await supabase.from('announcements')
   .select('id,title,message,created_at').eq('published',true)
   .order('created_at',{ascending:false});
-
  if(error){
   console.error('Member announcements error:',error);
   area.replaceChildren();
@@ -1073,28 +1124,20 @@ async function loadMemberAnnouncements(){
   problem.textContent='Announcements could not be loaded: '+error.message;
   area.appendChild(problem);return;
  }
-
  area.replaceChildren();
  if(!data||data.length===0){
   const empty=document.createElement('p');
-  empty.className='empty-state';
-  empty.textContent='There are no published announcements yet.';
+  empty.className='empty-state';empty.textContent='There are no published announcements yet.';
   area.appendChild(empty);return;
  }
-
  data.forEach(item=>{
-  const card=document.createElement('div');
-  card.className='dash-card';
-  const date=document.createElement('p');
-  date.className='date';
+  const card=document.createElement('div');card.className='dash-card';
+  const date=document.createElement('p');date.className='date';
   date.textContent=new Date(item.created_at).toLocaleString();
-  const title=document.createElement('h3');
-  title.textContent=safeText(item.title);
-  const message=document.createElement('p');
-  message.style.whiteSpace='pre-wrap';
+  const title=document.createElement('h3');title.textContent=safeText(item.title);
+  const message=document.createElement('p');message.style.whiteSpace='pre-wrap';
   message.textContent=safeText(item.message);
-  card.append(date,title,message);
-  area.appendChild(card);
+  card.append(date,title,message);area.appendChild(card);
  });
 }
 
@@ -1111,13 +1154,11 @@ $('cancelEdit').addEventListener('click',resetAnnouncementForm);
 $('announcementForm').addEventListener('submit',async event=>{
  event.preventDefault();
  if(!currentUser||!isAdmin){showAdminMessage('Administrator access required.',true);return;}
-
  const button=$('announcementSubmit');
  const title=$('announcementTitle').value.trim();
  const message=$('announcementMessage').value.trim();
  const published=$('announcementPublished').checked;
  if(!title||!message){showAdminMessage('Enter a title and message.',true);return;}
-
  button.disabled=true;button.textContent='Saving...';
  const wasEditing=Boolean(editingAnnouncementId);
  try{
@@ -1125,18 +1166,13 @@ $('announcementForm').addEventListener('submit',async event=>{
   if(wasEditing){
    result=await supabase.from('announcements')
     .update({title,message,published}).eq('id',editingAnnouncementId);
-  }else{
-   result=await supabase.from('announcements').insert({title,message,published});
-  }
+  }else result=await supabase.from('announcements').insert({title,message,published});
   if(result.error)throw result.error;
-
-  if(wasEditing){
-   await logActivity('announcement_updated','You updated an announcement: '+title);
-  }else{
+  if(wasEditing)await logActivity('announcement_updated','You updated an announcement: '+title);
+  else{
    await logActivity('announcement_created','You created an announcement: '+title);
    if(published)await logActivity('announcement_published','You published an announcement: '+title);
   }
-
   resetAnnouncementForm();
   showAdminMessage(wasEditing?'Announcement updated successfully!':'Announcement created successfully!');
   await loadAdminAnnouncements();
@@ -1158,40 +1194,24 @@ async function loadAdminAnnouncements(){
  const {data,error}=await supabase.from('announcements')
   .select('id,title,message,created_at,published')
   .order('created_at',{ascending:false});
-
- if(error){
-  area.textContent='Unable to load announcements: '+error.message;
-  console.error('Admin announcements error:',error);return;
- }
-
+ if(error){area.textContent='Unable to load announcements: '+error.message;console.error(error);return;}
  area.replaceChildren();
  if(!data||data.length===0){
-  const empty=document.createElement('p');
-  empty.className='empty-state';
+  const empty=document.createElement('p');empty.className='empty-state';
   empty.textContent='You have not created any announcements yet.';
   area.appendChild(empty);return;
  }
-
  data.forEach(item=>{
-  const card=document.createElement('div');
-  card.className='dash-card';
-  const status=document.createElement('p');
-  status.className='date';
+  const card=document.createElement('div');card.className='dash-card';
+  const status=document.createElement('p');status.className='date';
   status.textContent=item.published?'PUBLISHED':'DRAFT';
-  const title=document.createElement('h3');
-  title.textContent=safeText(item.title);
-  const message=document.createElement('p');
-  message.style.whiteSpace='pre-wrap';
+  const title=document.createElement('h3');title.textContent=safeText(item.title);
+  const message=document.createElement('p');message.style.whiteSpace='pre-wrap';
   message.textContent=safeText(item.message);
-  const date=document.createElement('p');
-  date.className='muted';
+  const date=document.createElement('p');date.className='muted';
   date.textContent=new Date(item.created_at).toLocaleString();
-  const actions=document.createElement('div');
-  actions.className='admin-actions';
-
-  const edit=document.createElement('button');
-  edit.className='btn small-btn';
-  edit.textContent='Edit';
+  const actions=document.createElement('div');actions.className='admin-actions';
+  const edit=document.createElement('button');edit.className='btn small-btn';edit.textContent='Edit';
   edit.addEventListener('click',()=>{
    editingAnnouncementId=item.id;
    $('announcementTitle').value=item.title;
@@ -1202,20 +1222,13 @@ async function loadAdminAnnouncements(){
    showAdminMessage('Editing selected announcement.');
    $('announcementForm').scrollIntoView({behavior:'smooth'});
   });
-
-  const toggle=document.createElement('button');
-  toggle.className='btn small-btn outline';
+  const toggle=document.createElement('button');toggle.className='btn small-btn outline';
   toggle.textContent=item.published?'Unpublish':'Publish';
   toggle.addEventListener('click',()=>toggleAnnouncement(item));
-
-  const remove=document.createElement('button');
-  remove.className='btn small-btn danger';
-  remove.textContent='Delete';
-  remove.addEventListener('click',()=>deleteAnnouncement(item));
-
+  const remove=document.createElement('button');remove.className='btn small-btn danger';
+  remove.textContent='Delete';remove.addEventListener('click',()=>deleteAnnouncement(item));
   actions.append(edit,toggle,remove);
-  card.append(status,title,message,date,actions);
-  area.appendChild(card);
+  card.append(status,title,message,date,actions);area.appendChild(card);
  });
 }
 
@@ -1223,38 +1236,305 @@ async function toggleAnnouncement(item){
  if(!isAdmin)return;
  const nextStatus=!item.published;
  if(!confirm(nextStatus?'Publish this announcement?':'Unpublish this announcement?'))return;
-
  const {error}=await supabase.from('announcements')
   .update({published:nextStatus}).eq('id',item.id);
  if(error){showAdminMessage(error.message,true);return;}
-
- await logActivity(
-  nextStatus?'announcement_published':'announcement_unpublished',
-  (nextStatus?'You published an announcement: ':'You unpublished an announcement: ')+item.title
- );
-
+ await logActivity(nextStatus?'announcement_published':'announcement_unpublished',
+  (nextStatus?'You published an announcement: ':'You unpublished an announcement: ')+item.title);
  showAdminMessage(nextStatus?'Announcement published.':'Announcement unpublished.');
- await loadAdminAnnouncements();
- await loadMemberAnnouncements();
- await loadOverviewAnnouncements();
- await refreshNotificationCount();
+ await loadAdminAnnouncements();await loadMemberAnnouncements();
+ await loadOverviewAnnouncements();await refreshNotificationCount();
  if(!$('panel-notifications').classList.contains('hidden'))await loadNotifications();
 }
 
 async function deleteAnnouncement(item){
  if(!isAdmin)return;
  if(!confirm('Are you sure you want to delete this announcement?'))return;
-
  const {error}=await supabase.from('announcements').delete().eq('id',item.id);
  if(error){showAdminMessage(error.message,true);return;}
-
  await logActivity('announcement_deleted','You deleted an announcement: '+item.title);
  showAdminMessage('Announcement deleted successfully.');
- await loadAdminAnnouncements();
- await loadMemberAnnouncements();
- await loadOverviewAnnouncements();
- await refreshNotificationCount();
+ await loadAdminAnnouncements();await loadMemberAnnouncements();
+ await loadOverviewAnnouncements();await refreshNotificationCount();
  if(!$('panel-notifications').classList.contains('hidden'))await loadNotifications();
+}
+
+/* OPPORTUNITIES: SAFE LINK VALIDATION */
+function validOfficialUrl(value){
+ try{
+  const url=new URL(value);
+  return url.protocol==='https:' && Boolean(url.hostname) && !url.username && !url.password;
+ }catch{return false;}
+}
+
+function clearOpportunityForm(){
+ editingOpportunityId=null;
+ $('opportunityForm').reset();
+ $('oppSubmit').textContent='Add Opportunity';
+ $('oppCancelEdit').classList.add('hidden');
+ showOppAdminMessage('');
+}
+$('oppCancelEdit').addEventListener('click',clearOpportunityForm);
+
+/* CREATE OR UPDATE OPPORTUNITY */
+$('opportunityForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!currentUser||!isAdmin){showOppAdminMessage('Administrator access required.',true);return;}
+
+ const title=$('oppTitle').value.trim();
+ const category=$('oppCategory').value;
+ const description=$('oppDescription').value.trim();
+ const eligibility=$('oppEligibility').value.trim();
+ const officialUrl=$('oppUrl').value.trim();
+ const deadline=$('oppDeadline').value||null;
+ const published=$('oppPublished').checked;
+
+ if(!title||!category||!description||!officialUrl){
+  showOppAdminMessage('Complete all required fields.',true);return;
+ }
+ if(!validOfficialUrl(officialUrl)){
+  showOppAdminMessage('Please enter a valid HTTPS official website link.',true);return;
+ }
+
+ const button=$('oppSubmit');
+ button.disabled=true;button.textContent='Saving...';
+ const wasEditing=Boolean(editingOpportunityId);
+ try{
+  const record={
+   title,category,description,eligibility:eligibility||null,
+   official_url:officialUrl,deadline,is_published:published,
+   updated_at:new Date().toISOString()
+  };
+  let result;
+  if(wasEditing){
+   result=await supabase.from('opportunities').update(record).eq('id',editingOpportunityId);
+  }else{
+   result=await supabase.from('opportunities').insert(record);
+  }
+  if(result.error)throw result.error;
+
+  if(wasEditing){
+   await logActivity('opportunity_updated','You updated an opportunity: '+title);
+  }else{
+   await logActivity('opportunity_created','You created an opportunity: '+title);
+   if(published)await logActivity('opportunity_published','You published an opportunity: '+title);
+  }
+  clearOpportunityForm();
+  showOppAdminMessage(wasEditing?'Opportunity updated successfully!':'Opportunity added successfully!');
+  await loadAdminOpportunities();
+  await loadMemberOpportunities();
+ }catch(error){
+  console.error('Opportunity save:',error);
+  showOppAdminMessage(error.message||'Could not save opportunity.',true);
+ }finally{
+  button.disabled=false;
+  button.textContent=editingOpportunityId?'Update Opportunity':'Add Opportunity';
+ }
+});
+
+/* LOAD OPPORTUNITIES FOR MEMBERS */
+async function loadMemberOpportunities(){
+ const area=$('memberOpportunities');
+ if(!area||!currentUser)return;
+ area.replaceChildren();
+ const loading=document.createElement('p');
+ loading.className='empty-state';loading.textContent='Loading opportunities...';
+ area.appendChild(loading);
+
+ const {data,error}=await supabase.from('opportunities')
+  .select('id,title,category,description,eligibility,official_url,deadline,created_at')
+  .eq('is_published',true).order('created_at',{ascending:false});
+
+ area.replaceChildren();
+ if(error){
+  const problem=document.createElement('p');problem.className='error-state';
+  problem.textContent='Opportunities could not be loaded. Please try again.';
+  area.appendChild(problem);console.error('Member opportunities:',error.message);return;
+ }
+ allOpportunities=data||[];
+ renderMemberOpportunities();
+}
+
+function renderMemberOpportunities(){
+ const area=$('memberOpportunities');
+ if(!area)return;
+ area.replaceChildren();
+
+ const search=($('opportunitySearch').value||'').trim().toLowerCase();
+ const category=$('opportunityFilter').value;
+
+ const filtered=allOpportunities.filter(item=>{
+  const matchesCategory=!category||item.category===category;
+  const searchable=[item.title,item.category,item.description,item.eligibility].join(' ').toLowerCase();
+  return matchesCategory&&searchable.includes(search);
+ });
+
+ $('opportunityResultsLabel').textContent=filtered.length+' opportunity listing(s) found.';
+
+ if(filtered.length===0){
+  const empty=document.createElement('p');empty.className='empty-state';
+  empty.textContent=allOpportunities.length?'No matching opportunities found. Try another search or category.':'No opportunities have been published yet. Please check again later.';
+  area.appendChild(empty);return;
+ }
+
+ filtered.forEach(item=>{
+  const card=document.createElement('article');
+  card.className='opportunity-card';
+
+  const categoryLabel=document.createElement('span');
+  categoryLabel.className='opportunity-category';
+  categoryLabel.textContent=item.category;
+
+  const title=document.createElement('h3');
+  title.textContent=safeText(item.title);
+
+  const description=document.createElement('p');
+  description.textContent=safeText(item.description);
+
+  const eligibility=document.createElement('p');
+  eligibility.className='eligibility';
+  eligibility.textContent='Eligibility: '+(item.eligibility||'Check the official website for eligibility and requirements.');
+
+  const deadline=document.createElement('p');
+  deadline.className='opportunity-meta';
+  deadline.textContent=item.deadline?'Application deadline: '+formatDate(item.deadline):'Deadline: Check the official website.';
+
+  const actions=document.createElement('div');
+  actions.className='opportunity-actions';
+
+  const link=document.createElement('a');
+  link.className='btn small-btn';
+  link.textContent='Visit Official Website →';
+  if(validOfficialUrl(item.official_url)){
+   link.href=item.official_url;
+   link.target='_blank';
+   link.rel='noopener noreferrer';
+  }else{
+   link.textContent='Link unavailable';
+   link.style.pointerEvents='none';
+   link.style.opacity='.5';
+  }
+
+  actions.appendChild(link);
+  card.append(categoryLabel,title,description,eligibility,deadline,actions);
+  area.appendChild(card);
+ });
+}
+
+$('opportunitySearch').addEventListener('input',renderMemberOpportunities);
+$('opportunityFilter').addEventListener('change',renderMemberOpportunities);
+
+/* ADMIN OPPORTUNITY MANAGER */
+async function loadAdminOpportunities(){
+ if(!isAdmin)return;
+ const area=$('adminOpportunities');
+ area.textContent='Loading opportunities...';
+
+ const {data,error}=await supabase.from('opportunities')
+  .select('id,title,category,description,eligibility,official_url,deadline,is_published,created_at')
+  .order('created_at',{ascending:false});
+
+ if(error){
+  area.textContent='Unable to load opportunities: '+error.message;
+  console.error('Admin opportunities:',error);return;
+ }
+
+ area.replaceChildren();
+ if(!data||data.length===0){
+  const empty=document.createElement('p');empty.className='empty-state';
+  empty.textContent='No opportunities have been added yet. Use the form above to create your first listing.';
+  area.appendChild(empty);return;
+ }
+
+ data.forEach(item=>{
+  const card=document.createElement('div');card.className='opportunity-card';
+
+  const status=document.createElement('p');
+  status.className='opportunity-meta';
+  status.textContent=item.is_published?'PUBLISHED':'DRAFT / UNPUBLISHED';
+
+  const category=document.createElement('span');
+  category.className='opportunity-category';
+  category.textContent=item.category;
+
+  const title=document.createElement('h3');
+  title.textContent=safeText(item.title);
+
+  const description=document.createElement('p');
+  description.textContent=safeText(item.description);
+
+  const linkText=document.createElement('p');
+  linkText.className='opportunity-meta';
+  linkText.textContent='Official link: '+safeText(item.official_url);
+
+  const actions=document.createElement('div');
+  actions.className='admin-actions';
+
+  const edit=document.createElement('button');
+  edit.type='button';edit.className='btn small-btn';edit.textContent='Edit';
+  edit.addEventListener('click',()=>{
+   editingOpportunityId=item.id;
+   $('oppTitle').value=item.title;
+   $('oppCategory').value=item.category;
+   $('oppDescription').value=item.description;
+   $('oppEligibility').value=item.eligibility||'';
+   $('oppUrl').value=item.official_url;
+   $('oppDeadline').value=item.deadline||'';
+   $('oppPublished').checked=item.is_published;
+   $('oppSubmit').textContent='Update Opportunity';
+   $('oppCancelEdit').classList.remove('hidden');
+   showOppAdminMessage('Editing selected opportunity.');
+   $('opportunityForm').scrollIntoView({behavior:'smooth'});
+  });
+
+  const toggle=document.createElement('button');
+  toggle.type='button';toggle.className='btn small-btn outline';
+  toggle.textContent=item.is_published?'Unpublish':'Publish';
+  toggle.addEventListener('click',()=>toggleOpportunity(item));
+
+  const remove=document.createElement('button');
+  remove.type='button';remove.className='btn small-btn danger';
+  remove.textContent='Delete';
+  remove.addEventListener('click',()=>deleteOpportunity(item));
+
+  actions.append(edit,toggle,remove);
+  card.append(status,category,title,description,linkText,actions);
+  area.appendChild(card);
+ });
+}
+
+async function toggleOpportunity(item){
+ if(!isAdmin)return;
+ const nextStatus=!item.is_published;
+ if(!confirm(nextStatus?'Publish this opportunity for members?':'Unpublish this opportunity?'))return;
+
+ const {error}=await supabase.from('opportunities')
+  .update({is_published:nextStatus,updated_at:new Date().toISOString()})
+  .eq('id',item.id);
+
+ if(error){showOppAdminMessage(error.message,true);return;}
+
+ await logActivity(
+  nextStatus?'opportunity_published':'opportunity_unpublished',
+  (nextStatus?'You published an opportunity: ':'You unpublished an opportunity: ')+item.title
+ );
+
+ showOppAdminMessage(nextStatus?'Opportunity published.':'Opportunity unpublished.');
+ await loadAdminOpportunities();
+ await loadMemberOpportunities();
+}
+
+async function deleteOpportunity(item){
+ if(!isAdmin)return;
+ if(!confirm('Delete this opportunity permanently?'))return;
+
+ const {error}=await supabase.from('opportunities').delete().eq('id',item.id);
+ if(error){showOppAdminMessage(error.message,true);return;}
+
+ await logActivity('opportunity_deleted','You deleted an opportunity: '+item.title);
+ showOppAdminMessage('Opportunity deleted successfully.');
+ await loadAdminOpportunities();
+ await loadMemberOpportunities();
 }
 
 /* TEXT CONVERTER */
