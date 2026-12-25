@@ -771,7 +771,7 @@ if(verified){
   title+' has been verified on FUNFULA DIGITAL.'
  );
 }
-  clearOpportunityForm();showOppAdminMessage(editing?'Opportunity updated successfully!':'Opportunity added successfully!');
+  } clearOpportunityForm();showOppAdminMessage(editing?'Opportunity updated successfully!':'Opportunity added successfully!');
   await loadAdminOpportunities();await loadMemberOpportunities();await loadOverviewStats();
  }catch(err){console.error(err);showOppAdminMessage(err.message||'Could not save opportunity.',true)}
  finally{button.disabled=false;button.textContent=editingOpportunityId?'Update Opportunity':'Add Opportunity'}
