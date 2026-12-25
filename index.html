@@ -22,7 +22,6 @@ button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 .hidden{display:none!important}
 
-/* PAGE NAVIGATION */
 .page-view{display:none!important}
 .page-view.active-view{display:block!important}
 
@@ -76,6 +75,7 @@ section{padding:65px 7%}
 }
 .card:hover{transform:translateY(-4px);border-color:#8068d1}
 .card h3{margin:12px 0 7px}
+.card .btn{margin-top:17px}
 .emoji{font-size:35px}
 
 .feature{background:linear-gradient(135deg,#111a34,#15183b);text-align:center}
@@ -104,18 +104,31 @@ input:disabled{opacity:.65}
 .switch{display:block;margin:14px auto 0;background:none;border:0;color:#c2aaff;font-size:13px}
 .message{text-align:center;font-size:13px;margin-top:13px;overflow-wrap:anywhere}
 
-#dashboard{max-width:1200px;margin:auto}
-.dash-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:25px}
-.dash-top h2{font-size:25px}
+#dashboard{max-width:1100px;margin:auto}
+.dash-top{margin-bottom:25px}
+.dash-top h2{font-size:27px}
 .muted{color:var(--muted);font-size:13px}
-.dash-layout{display:grid;grid-template-columns:225px 1fr;gap:20px}
-.sidebar{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:13px;height:fit-content}
-.sidebar button{
- width:100%;text-align:left;padding:13px 12px;background:transparent;
- color:#d7def0;border:0;border-radius:9px;margin:3px 0;font-size:14px;
+
+.menu-screen{
+ max-width:800px;margin:25px auto;background:var(--surface);
+ border:1px solid var(--border);border-radius:17px;padding:25px;
 }
-.sidebar button:hover,.sidebar button.active{background:#30285d;color:#d3c0ff}
+.menu-screen h2{font-size:25px;margin-bottom:5px}
+.menu-screen .menu-description{color:var(--muted);font-size:13px;margin-bottom:22px}
+.dashboard-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dashboard-menu button{
+ text-align:left;background:var(--surface2);color:#e7e4ff;
+ border:1px solid #344768;border-radius:12px;padding:17px;
+ font-size:14px;transition:.2s;
+}
+.dashboard-menu button:hover{border-color:#a78bfa;background:#252b50}
+.menu-footer{border-top:1px solid var(--border);margin-top:24px;padding-top:20px}
+.menu-footer button{width:100%;max-width:200px}
+
 .content-area{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:25px}
+.content-top{margin-bottom:20px}
+.back-menu{background:transparent;color:#c5adff;border:1px solid #6656a6;border-radius:9px;padding:9px 13px;font-size:13px}
+.back-menu:hover{background:#29234f}
 .panel h2{font-size:25px;margin-bottom:5px}
 .panel-intro{color:var(--muted);font-size:13px;margin-bottom:22px}
 
@@ -140,7 +153,6 @@ input:disabled{opacity:.65}
 .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .empty-state{color:var(--muted);font-size:13px;padding:15px 0}
 .error-state{color:var(--red);font-size:13px;padding:15px 0;overflow-wrap:anywhere}
-
 .back-home{display:inline-block;margin-bottom:20px;color:#c5adff;font-size:13px}
 .back-home:hover{color:white}
 
@@ -154,18 +166,17 @@ footer .logo{margin-bottom:8px}
  nav.open{display:flex}
  .hero{padding:65px 6%;min-height:calc(100vh - 60px)}
  section{padding:45px 6%}
- .dash-layout{grid-template-columns:1fr}
- .sidebar{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
- .sidebar button{font-size:12px;padding:11px 8px}
  .content-area{padding:17px}
  .authbox{padding:21px}
+ .menu-screen{padding:19px}
+ .dashboard-menu{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 <header>
-<a href="#home" class="logo" data-view="home">FUNFULA DIGITAL</a>
+<a href="#account" class="logo" id="brandLink">FUNFULA DIGITAL</a>
 <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
 <nav id="nav">
 <a href="#home" data-view="home">Home</a>
@@ -190,13 +201,29 @@ footer .logo{margin-bottom:8px}
 <a href="#home" class="back-home" data-view="home">← Back to Home</a>
 <div class="heading">
 <h2>Explore Our World</h2>
-<p>Discover something useful, interesting or inspiring.</p>
+<p>Discover something useful, interesting or inspiring. You can browse these sections without creating an account.</p>
 </div>
 <div class="cards">
-<div class="card"><div class="emoji">🎬</div><h3>Entertainment</h3><p>Discover interesting content, videos and digital entertainment.</p></div>
-<div class="card"><div class="emoji">🛠️</div><h3>Digital Tools</h3><p>Explore useful online tools for everyday tasks.</p></div>
-<div class="card"><div class="emoji">🌍</div><h3>Discover</h3><p>Find interesting websites, services and new ideas.</p></div>
-<div class="card"><div class="emoji">💡</div><h3>Opportunities</h3><p>Explore genuine opportunities and useful resources.</p></div>
+<div class="card">
+ <div class="emoji">🎬</div><h3>Entertainment</h3>
+ <p>Discover interesting content, videos and digital entertainment.</p>
+ <button class="btn small-btn" type="button" data-member-action="tools">Explore Content →</button>
+</div>
+<div class="card">
+ <div class="emoji">🛠️</div><h3>Digital Tools</h3>
+ <p>Explore useful online tools for everyday tasks.</p>
+ <button class="btn small-btn" type="button" data-member-action="tools">Open Digital Tools →</button>
+</div>
+<div class="card">
+ <div class="emoji">🌍</div><h3>Discover</h3>
+ <p>Find interesting websites, services and new ideas.</p>
+ <button class="btn small-btn" type="button" data-member-action="opportunities">Discover More →</button>
+</div>
+<div class="card">
+ <div class="emoji">💡</div><h3>Opportunities</h3>
+ <p>Explore genuine opportunities and useful resources.</p>
+ <button class="btn small-btn" type="button" data-member-action="opportunities">View Opportunities →</button>
+</div>
 </div>
 </section>
 
@@ -214,7 +241,6 @@ footer .logo{margin-bottom:8px}
 </section>
 
 <section class="account-section page-view" id="account">
-<a href="#home" class="back-home" data-view="home" id="accountBack">← Back to Home</a>
 <div id="authForms">
 <div class="heading">
 <h2>Join FUNFULA</h2>
@@ -223,6 +249,7 @@ footer .logo{margin-bottom:8px}
 <div class="authbox">
 <h2 id="formTitle">Welcome Back</h2>
 <p class="intro" id="formDescription">Sign in to your FUNFULA account.</p>
+<p id="accessMessage" class="message"></p>
 <form id="signupForm" class="hidden">
 <input id="fullName" type="text" placeholder="Full name" required maxlength="80">
 <input id="username" type="text" placeholder="Choose a username" required minlength="3" maxlength="30">
@@ -243,23 +270,35 @@ footer .logo{margin-bottom:8px}
 
 <div id="dashboard" class="hidden">
 <div class="dash-top">
-<div>
 <p class="muted" id="accountAreaLabel">FUNFULA MEMBER AREA</p>
 <h2 id="dashGreeting">Welcome!</h2>
 </div>
-<button id="logoutButton" class="btn danger">Sign Out</button>
+
+<!-- DASHBOARD MENU SCREEN -->
+<div id="dashboardMenu" class="menu-screen">
+<h2>Dashboard Menu</h2>
+<p class="menu-description">Choose a section below to continue.</p>
+
+<div class="dashboard-menu">
+<button type="button" data-panel="overview">🏠 Overview</button>
+<button type="button" data-panel="profile">👤 My Profile</button>
+<button type="button" data-panel="announcements">📢 Announcements</button>
+<button type="button" data-panel="tools">🛠️ Digital Tools</button>
+<button type="button" data-panel="opportunities">💡 Opportunities</button>
+<button type="button" data-panel="notifications">🔔 Notifications</button>
+<button type="button" id="adminNav" data-panel="admin" class="hidden">⚙️ Admin Dashboard</button>
 </div>
 
-<div class="dash-layout">
-<aside class="sidebar">
-<button class="active" data-panel="overview">🏠 Overview</button>
-<button data-panel="profile">👤 My Profile</button>
-<button data-panel="announcements">📢 Announcements</button>
-<button data-panel="tools">🛠️ Digital Tools</button>
-<button data-panel="opportunities">💡 Opportunities</button>
-<button data-panel="notifications">🔔 Notifications</button>
-<button id="adminNav" data-panel="admin" class="hidden">⚙️ Admin Dashboard</button>
-</aside>
+<div class="menu-footer">
+<button id="logoutButton" class="btn danger" type="button">Sign Out</button>
+</div>
+</div>
+
+<!-- SELECTED CONTENT SCREEN -->
+<div id="dashboardContent" class="hidden">
+<div class="content-top">
+<button id="backToMenu" class="back-menu" type="button">← Back to Dashboard Menu</button>
+</div>
 
 <div class="content-area">
 <div class="panel" id="panel-overview">
@@ -356,6 +395,7 @@ Publish immediately
 </div>
 </div>
 </div>
+</div>
 </section>
 </main>
 
@@ -377,22 +417,29 @@ let currentUser=null;
 let isAdmin=false;
 let editingAnnouncementId=null;
 let signupMode=false;
+let pendingPanel=null;
 
 /* PAGE NAVIGATION */
 function showView(name){
  const allowed=['home','explore','about','account'];
  if(!allowed.includes(name))name='home';
 
+ // Signed-in members stay inside the member area.
+ if(currentUser&&name!=='account')name='account';
+
  document.querySelectorAll('.page-view').forEach(view=>{
   view.classList.toggle('active-view',view.id===name);
  });
+
+ $('nav').classList.toggle('hidden',Boolean(currentUser));
+ $('menuBtn').classList.toggle('hidden',Boolean(currentUser));
+ $('nav').classList.remove('open');
 
  document.querySelectorAll('#nav a').forEach(link=>{
   link.classList.toggle('nav-active',link.dataset.view===name);
  });
 
- $('nav').classList.remove('open');
- window.scrollTo({top:0,behavior:'instant'});
+ window.scrollTo({top:0,behavior:'auto'});
  history.replaceState(null,'','#'+name);
 }
 
@@ -403,7 +450,7 @@ document.querySelectorAll('[data-view]').forEach(link=>{
 
   if(destination==='account'&&currentUser){
    showView('account');
-   setActivePanel('overview');
+   showDashboardMenu();
    return;
   }
 
@@ -411,7 +458,37 @@ document.querySelectorAll('[data-view]').forEach(link=>{
  });
 });
 
+$('brandLink').addEventListener('click',event=>{
+ event.preventDefault();
+ if(currentUser){
+  showView('account');
+  showDashboardMenu();
+ }else{
+  showView('home');
+ }
+});
+
 $('menuBtn').addEventListener('click',()=>$('nav').classList.toggle('open'));
+
+/* PUBLIC EXPLORE ACCESS GATE */
+document.querySelectorAll('[data-member-action]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const destination=button.dataset.memberAction;
+  if(!['overview','profile','announcements','tools','opportunities','notifications','admin'].includes(destination))return;
+
+  if(currentUser){
+   showView('account');
+   setActivePanel(destination);
+   return;
+  }
+
+  pendingPanel=destination;
+  showView('account');
+  $('accessMessage').textContent='Create a free account or sign in to use this member feature.';
+  $('accessMessage').style.color='#c5adff';
+  setMode(true);
+ });
+});
 
 function showMessage(text,error=false){
  $('message').textContent=text;
@@ -434,17 +511,33 @@ function setMode(value){
 
 $('switchMode').addEventListener('click',()=>setMode(!signupMode));
 
+/* DASHBOARD MENU AND CONTENT */
+function showDashboardMenu(){
+ $('dashboardMenu').classList.remove('hidden');
+ $('dashboardContent').classList.add('hidden');
+ window.scrollTo({top:0,behavior:'auto'});
+}
+
+$('backToMenu').addEventListener('click',showDashboardMenu);
+
 function setActivePanel(name){
- document.querySelectorAll('.sidebar button').forEach(button=>{
-  button.classList.toggle('active',button.dataset.panel===name);
- });
+ const allowed=['overview','profile','announcements','tools','opportunities','notifications','admin'];
+ if(!allowed.includes(name))name='overview';
+ if(name==='admin'&&!isAdmin)name='overview';
+
  document.querySelectorAll('.panel').forEach(panel=>panel.classList.add('hidden'));
  $('panel-'+name).classList.remove('hidden');
+
+ $('dashboardMenu').classList.add('hidden');
+ $('dashboardContent').classList.remove('hidden');
+
+ window.scrollTo({top:0,behavior:'auto'});
+
  if(name==='announcements')loadMemberAnnouncements();
  if(name==='admin'&&isAdmin)loadAdminAnnouncements();
 }
 
-document.querySelectorAll('.sidebar button[data-panel]').forEach(button=>{
+document.querySelectorAll('[data-panel]').forEach(button=>{
  button.addEventListener('click',()=>{
   const name=button.dataset.panel;
   if(name==='admin'&&!isAdmin)return;
@@ -492,10 +585,19 @@ async function loadAccount(user){
  $('profileUsername').value=profile?.username||user.user_metadata?.username||'';
 
  await checkAdmin();
- setActivePanel('overview');
  showView('account');
+
+ // If the visitor selected a feature before registering, open it after login.
+ if(pendingPanel){
+  const destination=pendingPanel;
+  pendingPanel=null;
+  setActivePanel(destination);
+ }else{
+  showDashboardMenu();
+ }
 }
 
+/* SIGN UP */
 $('signupForm').addEventListener('submit',async event=>{
  event.preventDefault();
  const button=$('signupForm').querySelector('button[type="submit"]');
@@ -520,13 +622,14 @@ $('signupForm').addEventListener('submit',async event=>{
    showMessage('Account created successfully!');
    await loadAccount(data.user);
   }else{
-   showMessage('Check your email to confirm your registration.');
+   showMessage('Check your email to confirm your registration. After confirmation, sign in to continue.');
    $('signupForm').reset();
   }
  }catch(error){showMessage(error.message,true);}
  finally{button.disabled=false;button.textContent='Create Free Account';}
 });
 
+/* SIGN IN */
 $('loginForm').addEventListener('submit',async event=>{
  event.preventDefault();
  const button=$('loginForm').querySelector('button[type="submit"]');
@@ -542,6 +645,7 @@ $('loginForm').addEventListener('submit',async event=>{
  finally{button.disabled=false;button.textContent='Sign In';}
 });
 
+/* PASSWORD RESET */
 $('resetPassword').addEventListener('click',async()=>{
  const email=$('loginEmail').value.trim();
  if(!email){showMessage('Enter your email address first.',true);return;}
@@ -554,22 +658,24 @@ $('resetPassword').addEventListener('click',async()=>{
  }catch(error){showMessage(error.message,true);}
 });
 
+/* SIGN OUT */
 $('logoutButton').addEventListener('click',async()=>{
  const button=$('logoutButton');
- button.disabled=true;
+ button.disabled=true;button.textContent='Signing Out...';
  try{
   const {error}=await supabase.auth.signOut();
   if(error)throw error;
-  currentUser=null;isAdmin=false;
+  currentUser=null;isAdmin=false;pendingPanel=null;
   $('dashboard').classList.add('hidden');
   $('authForms').classList.remove('hidden');
   $('adminNav').classList.add('hidden');
   setMode(false);
   showView('home');
  }catch(error){alert(error.message);}
- finally{button.disabled=false;}
+ finally{button.disabled=false;button.textContent='Sign Out';}
 });
 
+/* PROFILE */
 $('profileForm').addEventListener('submit',async event=>{
  event.preventDefault();
  if(!currentUser)return;
@@ -808,10 +914,10 @@ $('copyBtn').addEventListener('click',async()=>{
  catch(error){toolOutput.textContent='Copy unavailable. Select the text and copy manually.';}
 });
 
-/* AUTHENTICATION */
+/* AUTHENTICATION STATE */
 supabase.auth.onAuthStateChange((event,session)=>{
  if(event==='SIGNED_OUT'){
-  currentUser=null;isAdmin=false;
+  currentUser=null;isAdmin=false;pendingPanel=null;
   $('dashboard').classList.add('hidden');
   $('authForms').classList.remove('hidden');
   $('adminNav').classList.add('hidden');
