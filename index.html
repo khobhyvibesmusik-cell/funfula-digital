@@ -151,6 +151,11 @@ input:disabled{opacity:.65}
 .opportunity-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .opportunity-actions a{display:inline-block}
 .opportunity-card .eligibility{margin-top:9px}
+.verified-badge,.unverified-badge,.expired-badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin:5px 5px 5px 0}
+.verified-badge{background:#123d36;border:1px solid #398c72;color:#8ff0c8}
+.unverified-badge{background:#44351d;border:1px solid #9b7839;color:#f4d28a}
+.expired-badge{background:#512735;border:1px solid #a34b62;color:#ffb0bd}
+.disabled-link{display:inline-block;opacity:.5;cursor:not-allowed;pointer-events:none}
 .admin-divider{border:0;border-top:1px solid var(--border);margin:28px 0}
 .admin-form select{margin:7px 0}
 .form-help{font-size:11px;color:var(--muted);margin:5px 0 10px}
@@ -316,7 +321,6 @@ footer .logo{margin-bottom:8px}
 <div class="notice">Your activity history is private. Only you can view the activity recorded for your account.</div>
 <p class="activity-note">Showing your latest 100 recorded activities.</p><div id="memberActivity"><p class="empty-state">Loading your activity...</p></div>
 </div>
-
 <div class="panel hidden" id="panel-admin">
 <h2>Administrator Dashboard</h2><p class="panel-intro">Choose an area to manage FUNFULA DIGITAL.</p>
 <div class="notice">Administrator access is restricted to your authorized account.</div>
@@ -327,7 +331,6 @@ footer .logo{margin-bottom:8px}
 <button type="button" class="admin-section-card" data-admin-panel="admin-activity"><span class="admin-icon">📜</span><strong>Activity Records</strong><small>Review recorded platform activity, including administrator actions.</small></button>
 </div>
 </div>
-
 <div class="panel hidden" id="panel-announcement-manager">
 <div class="admin-back-row"><div><h2>Announcement Manager</h2><p class="panel-intro">Create and manage platform announcements.</p></div><button type="button" class="back-menu" data-admin-back>← Back to Admin Dashboard</button></div>
 <form id="announcementForm" class="admin-form">
@@ -340,10 +343,9 @@ footer .logo{margin-bottom:8px}
 </form>
 <div style="margin-top:30px"><h3>Manage Announcements</h3><p class="muted">View, edit, publish or delete announcements.</p><div id="adminAnnouncements"><p class="empty-state">Loading announcements...</p></div></div>
 </div>
-
 <div class="panel hidden" id="panel-opportunity-manager">
-<div class="admin-back-row"><div><h2>Opportunity Manager</h2><p class="panel-intro">Add and manage verified opportunities.</p></div><button type="button" class="back-menu" data-admin-back>← Back to Admin Dashboard</button></div>
-<div class="notice">Only publish opportunities you have checked. Use official organisation websites. Do not promise guaranteed income or acceptance.</div>
+<div class="admin-back-row"><div><h2>Opportunity Manager</h2><p class="panel-intro">Add and manage opportunities and their verification status.</p></div><button type="button" class="back-menu" data-admin-back>← Back to Admin Dashboard</button></div>
+<div class="notice">Only publish opportunities you have checked. Use official organisation websites. Do not promise guaranteed income or acceptance. Mark an opportunity verified only after checking the organisation, eligibility, deadline and official application page. Verification is an administrator review by FUNFULA, not a guarantee of acceptance or earnings.</div>
 <form id="opportunityForm" class="admin-form">
 <label for="oppTitle">Opportunity title</label><input id="oppTitle" type="text" maxlength="180" placeholder="Example: Free Introduction to Web Development" required>
 <label for="oppCategory">Category</label>
@@ -353,12 +355,13 @@ footer .logo{margin-bottom:8px}
 <label for="oppUrl">Official website or application link</label><input id="oppUrl" type="url" placeholder="https://example.org/apply" required>
 <p class="form-help">Use a secure HTTPS link to the organisation's official website or application page.</p>
 <label for="oppDeadline">Application deadline (optional)</label><input id="oppDeadline" type="date">
+<label style="display:flex;align-items:center;gap:10px;margin-top:12px"><input type="checkbox" id="oppVerified" style="width:auto;margin:0"> Mark as verified</label>
+<p class="form-help">Only mark verified after checking the organisation and its official information.</p>
 <label style="display:flex;align-items:center;gap:10px;margin-top:12px"><input type="checkbox" id="oppPublished" style="width:auto;margin:0"> Publish immediately</label>
 <button class="btn" type="submit" id="oppSubmit">Add Opportunity</button><button class="btn outline hidden" type="button" id="oppCancelEdit">Cancel Editing</button><p id="oppAdminMessage" class="message"></p>
 </form>
-<div style="margin-top:30px"><h3>Manage Opportunities</h3><p class="muted">Edit, publish, unpublish or remove listings.</p><div id="adminOpportunities"><p class="empty-state">Loading opportunities...</p></div></div>
+<div style="margin-top:30px"><h3>Manage Opportunities</h3><p class="muted">Edit, publish, unpublish, verify or remove listings.</p><div id="adminOpportunities"><p class="empty-state">Loading opportunities...</p></div></div>
 </div>
-
 <div class="panel hidden" id="panel-members">
 <div class="admin-back-row"><div><h2>Members & Account Management</h2><p class="panel-intro">View and search registered FUNFULA member records.</p></div><button type="button" class="back-menu" data-admin-back>← Back to Admin Dashboard</button></div>
 <div class="notice">This section displays account information only. It does not expose passwords or provide account suspension or deletion controls.</div>
@@ -366,7 +369,6 @@ footer .logo{margin-bottom:8px}
 <p id="adminMemberCount" class="muted">Loading member accounts...</p>
 <div id="adminMembersList"><p class="empty-state">Loading members...</p></div>
 </div>
-
 <div class="panel hidden" id="panel-admin-activity">
 <div class="admin-back-row"><div><h2>Platform Activity Records</h2><p class="panel-intro">Review recorded member and administrator activity.</p></div><button type="button" class="back-menu" data-admin-back>← Back to Admin Dashboard</button></div>
 <div class="notice">Administrator-only view of the latest 200 recorded platform activities.</div>
@@ -384,11 +386,20 @@ const SUPABASE_URL='https://sinakrwlrsfvzzpbnysb.supabase.co';
 const SUPABASE_KEY='sb_publishable_s3aTtm8zSjCbd4fFPSiuIA_u4qE85S-';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let currentUser=null,isAdmin=false,editingAnnouncementId=null,editingOpportunityId=null,signupMode=false,pendingPanel=null;
+let currentUser=null,isAdmin=false,editingAnnouncementId=null,editingOpportunityId=null,editingOpportunityVerifiedAt=null,signupMode=false,pendingPanel=null;
 let notificationReadIds=new Set(),notificationRefreshTimer=null,allOpportunities=[],adminMemberRecords=[],adminActivityRecords=[];
 
 function safeText(value){return String(value??'')}
 function formatDate(value){if(!value)return'—';const d=new Date(value);return Number.isNaN(d.getTime())?'—':d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
+function isDeadlineExpired(value){
+ if(!value)return false;
+ const parts=String(value).slice(0,10).split('-').map(Number);
+ if(parts.length!==3||parts.some(n=>!n))return false;
+ const today=new Date();today.setHours(0,0,0,0);
+ const deadline=new Date(parts[0],parts[1]-1,parts[2]);deadline.setHours(0,0,0,0);
+ return deadline<today;
+}
+function verifiedTimestamp(value){return value?formatDate(value):'Date unavailable'}
 
 function showView(name){
  if(!['home','explore','about','account'].includes(name))name='home';
@@ -435,10 +446,10 @@ async function logActivity(type,description){
  try{const {error}=await supabase.from('member_activity').insert({user_id:currentUser.id,activity_type:type,description});if(error)console.error('Activity logging:',error.message)}catch(e){console.error(e)}
 }
 function activityIcon(type){
- return ({registration:'🎉',login:'🔐',profile_update:'👤',notification_read:'🔔',announcement_created:'📢',announcement_updated:'✏️',announcement_published:'📣',announcement_unpublished:'📭',announcement_deleted:'🗑️',opportunity_created:'💡',opportunity_updated:'✏️',opportunity_published:'🌍',opportunity_unpublished:'📭',opportunity_deleted:'🗑️'})[type]||'📌';
+ return ({registration:'🎉',login:'🔐',profile_update:'👤',notification_read:'🔔',announcement_created:'📢',announcement_updated:'✏️',announcement_published:'📣',announcement_unpublished:'📭',announcement_deleted:'🗑️',opportunity_created:'💡',opportunity_updated:'✏️',opportunity_published:'🌍',opportunity_unpublished:'📭',opportunity_deleted:'🗑️',opportunity_verified:'✅',opportunity_unverified:'⚠️'})[type]||'📌';
 }
 function activityLabel(type){
- return ({registration:'Account registration',login:'Account sign-in',profile_update:'Profile update',notification_read:'Notification read',announcement_created:'Announcement created',announcement_updated:'Announcement updated',announcement_published:'Announcement published',announcement_unpublished:'Announcement unpublished',announcement_deleted:'Announcement deleted',opportunity_created:'Opportunity created',opportunity_updated:'Opportunity updated',opportunity_published:'Opportunity published',opportunity_unpublished:'Opportunity unpublished',opportunity_deleted:'Opportunity deleted'})[type]||'Account activity';
+ return ({registration:'Account registration',login:'Account sign-in',profile_update:'Profile update',notification_read:'Notification read',announcement_created:'Announcement created',announcement_updated:'Announcement updated',announcement_published:'Announcement published',announcement_unpublished:'Announcement unpublished',announcement_deleted:'Announcement deleted',opportunity_created:'Opportunity created',opportunity_updated:'Opportunity updated',opportunity_published:'Opportunity published',opportunity_unpublished:'Opportunity unpublished',opportunity_deleted:'Opportunity deleted',opportunity_verified:'Opportunity verified',opportunity_unverified:'Opportunity verification removed'})[type]||'Account activity';
 }
 
 async function loadActivityHistory(){
@@ -460,59 +471,31 @@ async function loadActivityHistory(){
  });
 }
 
-/* NEW: OVERVIEW ACTIVITY PREVIEW */
 async function loadOverviewActivity(){
- const area=$('overviewActivity');
- if(!area||!currentUser)return;
- area.textContent='Loading recent activity...';
- const {data,error}=await supabase.from('member_activity')
-  .select('id,activity_type,description,created_at')
-  .eq('user_id',currentUser.id)
-  .order('created_at',{ascending:false})
-  .limit(4);
+ const area=$('overviewActivity');if(!area||!currentUser)return;area.textContent='Loading recent activity...';
+ const {data,error}=await supabase.from('member_activity').select('id,activity_type,description,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(4);
  area.replaceChildren();
- if(error){
-  const p=document.createElement('p');p.className='error-state';
-  p.textContent='Recent activity could not be loaded.';area.append(p);
-  console.error('Overview activity:',error);return;
- }
- if(!data?.length){
-  const p=document.createElement('p');p.className='empty-state';
-  p.textContent='Your recent account activity will appear here.';area.append(p);return;
- }
+ if(error){const p=document.createElement('p');p.className='error-state';p.textContent='Recent activity could not be loaded.';area.append(p);console.error('Overview activity:',error);return}
+ if(!data?.length){const p=document.createElement('p');p.className='empty-state';p.textContent='Your recent account activity will appear here.';area.append(p);return}
  data.forEach(item=>{
   const card=document.createElement('div');card.className='activity-item';
-  const icon=document.createElement('div');icon.className='activity-icon';
-  icon.textContent=activityIcon(item.activity_type);
+  const icon=document.createElement('div');icon.className='activity-icon';icon.textContent=activityIcon(item.activity_type);
   const details=document.createElement('div');details.className='activity-details';
   const heading=document.createElement('div');heading.className='activity-heading';
   const title=document.createElement('h3');title.textContent=activityLabel(item.activity_type);
-  const type=document.createElement('span');type.className='activity-type';
-  type.textContent=safeText(item.activity_type).replaceAll('_',' ').toUpperCase();
+  const type=document.createElement('span');type.className='activity-type';type.textContent=safeText(item.activity_type).replaceAll('_',' ').toUpperCase();
   const desc=document.createElement('p');desc.textContent=safeText(item.description);
-  const date=document.createElement('p');date.className='date';
-  date.textContent=item.created_at?new Date(item.created_at).toLocaleString():'Date unavailable';
-  heading.append(title,type);details.append(heading,desc,date);
-  card.append(icon,details);area.append(card);
+  const date=document.createElement('p');date.className='date';date.textContent=item.created_at?new Date(item.created_at).toLocaleString():'Date unavailable';
+  heading.append(title,type);details.append(heading,desc,date);card.append(icon,details);area.append(card);
  });
 }
 
-/* NEW: LIVE PUBLISHED OPPORTUNITY COUNT */
 async function loadOverviewStats(){
- const countElement=$('overviewOpportunityCount');
- if(!countElement||!currentUser)return;
- countElement.textContent='...';
- const {count,error}=await supabase.from('opportunities')
-  .select('id',{count:'exact',head:true})
-  .eq('is_published',true);
- if(error){
-  countElement.textContent='—';
-  console.error('Overview opportunity count:',error);
-  return;
- }
+ const countElement=$('overviewOpportunityCount');if(!countElement||!currentUser)return;countElement.textContent='...';
+ const {count,error}=await supabase.from('opportunities').select('id',{count:'exact',head:true}).eq('is_published',true);
+ if(error){countElement.textContent='—';console.error('Overview opportunity count:',error);return}
  countElement.textContent=String(count??0);
 }
-
 function updateProfileProgress(name,username,email){
  const percent=Math.round(([name,username,email].filter(v=>String(v||'').trim()).length/3)*100);
  $('profileProgressBar').style.width=percent+'%';$('profileProgressPercent').textContent=percent+'%';
@@ -541,8 +524,7 @@ async function loadNotifications(){
   const status=document.createElement('span');status.className='notification-status';status.textContent=read?'READ':'UNREAD';
   const date=document.createElement('p');date.className='date';date.textContent=new Date(item.created_at).toLocaleString();
   const title=document.createElement('h3');title.textContent=safeText(item.title);
-  const message=document.createElement('p');message.textContent=safeText(item.message);
-  card.append(status,date,title,message);
+  const message=document.createElement('p');message.textContent=safeText(item.message);card.append(status,date,title,message);
   if(!read){const b=document.createElement('button');b.className='btn small-btn';b.textContent='Mark as Read';b.addEventListener('click',()=>markNotificationRead(item.id,b));card.append(b)}
   else{const p=document.createElement('p');p.className='muted';p.style.marginTop='10px';p.textContent='You have read this notification.';card.append(p)}
   area.append(card);
@@ -607,11 +589,7 @@ function setActivePanel(name){
  if(name==='opportunity-manager')loadAdminOpportunities();
  if(name==='members')loadAdminMembers();
  if(name==='admin-activity')loadAdminActivityRecords();
- if(name==='overview'){
-  loadOverviewAnnouncements();
-  loadOverviewStats();
-  loadOverviewActivity();
- }
+ if(name==='overview'){loadOverviewAnnouncements();loadOverviewStats();loadOverviewActivity()}
  if(name==='notifications')loadNotifications();
  if(name==='activity')loadActivityHistory();
  if(name==='opportunities')loadMemberOpportunities();
@@ -733,27 +711,47 @@ async function deleteAnnouncement(item){
 
 /* OPPORTUNITIES */
 function validOfficialUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&Boolean(u.hostname)&&!u.username&&!u.password}catch{return false}}
-function clearOpportunityForm(){editingOpportunityId=null;$('opportunityForm').reset();$('oppSubmit').textContent='Add Opportunity';$('oppCancelEdit').classList.add('hidden');showOppAdminMessage('')}
+function clearOpportunityForm(){
+ editingOpportunityId=null;editingOpportunityVerifiedAt=null;$('opportunityForm').reset();
+ $('oppSubmit').textContent='Add Opportunity';$('oppCancelEdit').classList.add('hidden');showOppAdminMessage('');
+}
 $('oppCancelEdit').addEventListener('click',clearOpportunityForm);
+
 $('opportunityForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!currentUser||!isAdmin){showOppAdminMessage('Administrator access required.',true);return}
- const title=$('oppTitle').value.trim(),category=$('oppCategory').value,description=$('oppDescription').value.trim(),eligibility=$('oppEligibility').value.trim(),officialUrl=$('oppUrl').value.trim(),deadline=$('oppDeadline').value||null,published=$('oppPublished').checked;
+ const title=$('oppTitle').value.trim(),category=$('oppCategory').value,description=$('oppDescription').value.trim(),eligibility=$('oppEligibility').value.trim(),officialUrl=$('oppUrl').value.trim(),deadline=$('oppDeadline').value||null,published=$('oppPublished').checked,verified=$('oppVerified').checked;
  if(!title||!category||!description||!officialUrl){showOppAdminMessage('Complete all required fields.',true);return}
  if(!validOfficialUrl(officialUrl)){showOppAdminMessage('Please enter a valid HTTPS official website link.',true);return}
+ if(verified&&!confirm('Have you checked the organisation, eligibility, deadline and official application page? Confirm that you want to mark this opportunity as verified.'))return;
  const button=$('oppSubmit');button.disabled=true;button.textContent='Saving...';const editing=Boolean(editingOpportunityId);
  try{
-  const record={title,category,description,eligibility:eligibility||null,official_url:officialUrl,deadline,is_published:published,updated_at:new Date().toISOString()};
+  const previousVerifiedAt=editingOpportunityVerifiedAt;
+  const record={
+   title,category,description,eligibility:eligibility||null,
+   official_url:officialUrl,deadline,is_published:published,
+   is_verified:verified,
+   verified_at:verified?(previousVerifiedAt||new Date().toISOString()):null,
+   updated_at:new Date().toISOString()
+  };
   const result=editing?await supabase.from('opportunities').update(record).eq('id',editingOpportunityId):await supabase.from('opportunities').insert(record);
   if(result.error)throw result.error;
-  if(editing)await logActivity('opportunity_updated','You updated an opportunity: '+title);
-  else{await logActivity('opportunity_created','You created an opportunity: '+title);if(published)await logActivity('opportunity_published','You published an opportunity: '+title)}
-  clearOpportunityForm();showOppAdminMessage(editing?'Opportunity updated successfully!':'Opportunity added successfully!');await loadAdminOpportunities();await loadMemberOpportunities();await loadOverviewStats();
+  if(editing){
+   await logActivity('opportunity_updated','You updated an opportunity: '+title);
+   if(verified!==Boolean(previousVerifiedAt))await logActivity(verified?'opportunity_verified':'opportunity_unverified',(verified?'You verified an opportunity: ':'You removed verification from an opportunity: ')+title);
+  }else{
+   await logActivity('opportunity_created','You created an opportunity: '+title);
+   if(published)await logActivity('opportunity_published','You published an opportunity: '+title);
+   if(verified)await logActivity('opportunity_verified','You verified an opportunity: '+title);
+  }
+  clearOpportunityForm();showOppAdminMessage(editing?'Opportunity updated successfully!':'Opportunity added successfully!');
+  await loadAdminOpportunities();await loadMemberOpportunities();await loadOverviewStats();
  }catch(err){console.error(err);showOppAdminMessage(err.message||'Could not save opportunity.',true)}
  finally{button.disabled=false;button.textContent=editingOpportunityId?'Update Opportunity':'Add Opportunity'}
 });
+
 async function loadMemberOpportunities(){
  const area=$('memberOpportunities');if(!area||!currentUser)return;area.textContent='Loading opportunities...';
- const {data,error}=await supabase.from('opportunities').select('id,title,category,description,eligibility,official_url,deadline,created_at').eq('is_published',true).order('created_at',{ascending:false});
+ const {data,error}=await supabase.from('opportunities').select('id,title,category,description,eligibility,official_url,deadline,created_at,is_verified,verified_at').eq('is_published',true).order('created_at',{ascending:false});
  area.replaceChildren();if(error){area.textContent='Opportunities could not be loaded. Please try again.';console.error(error);return}
  allOpportunities=data||[];renderMemberOpportunities();
 }
@@ -764,35 +762,81 @@ function renderMemberOpportunities(){
  $('opportunityResultsLabel').textContent=filtered.length+' opportunity listing(s) found.';
  if(!filtered.length){area.textContent=allOpportunities.length?'No matching opportunities found. Try another search or category.':'No opportunities have been published yet. Please check again later.';return}
  filtered.forEach(item=>{
+  const expired=isDeadlineExpired(item.deadline);
   const card=document.createElement('article');card.className='opportunity-card';
   const cat=document.createElement('span');cat.className='opportunity-category';cat.textContent=item.category;
   const title=document.createElement('h3');title.textContent=safeText(item.title);
+  const status=document.createElement('div');
+  if(item.is_verified){
+   const badge=document.createElement('span');badge.className='verified-badge';badge.textContent='✓ Verified by FUNFULA';status.append(badge);
+  }else{
+   const badge=document.createElement('span');badge.className='unverified-badge';badge.textContent='Not verified';status.append(badge);
+  }
+  if(expired){
+   const badge=document.createElement('span');badge.className='expired-badge';badge.textContent='Deadline Passed';status.append(badge);
+  }
   const desc=document.createElement('p');desc.textContent=safeText(item.description);
   const elig=document.createElement('p');elig.className='eligibility';elig.textContent='Eligibility: '+(item.eligibility||'Check the official website for eligibility and requirements.');
   const deadline=document.createElement('p');deadline.className='opportunity-meta';deadline.textContent=item.deadline?'Application deadline: '+formatDate(item.deadline):'Deadline: Check the official website.';
-  const actions=document.createElement('div');actions.className='opportunity-actions';const link=document.createElement('a');link.className='btn small-btn';link.textContent='Visit Official Website →';
-  if(validOfficialUrl(item.official_url)){link.href=item.official_url;link.target='_blank';link.rel='noopener noreferrer'}else{link.textContent='Link unavailable';link.style.pointerEvents='none';link.style.opacity='.5'}
-  actions.append(link);card.append(cat,title,desc,elig,deadline,actions);area.append(card);
+  const actions=document.createElement('div');actions.className='opportunity-actions';const link=document.createElement('a');link.className='btn small-btn';
+  if(expired){link.textContent='Application Closed';link.classList.add('disabled-link');link.setAttribute('aria-disabled','true')}
+  else if(validOfficialUrl(item.official_url)){link.textContent='Visit Official Website →';link.href=item.official_url;link.target='_blank';link.rel='noopener noreferrer'}
+  else{link.textContent='Link unavailable';link.classList.add('disabled-link')}
+  actions.append(link);card.append(cat,title,status,desc,elig,deadline,actions);area.append(card);
  });
 }
 $('opportunitySearch').addEventListener('input',renderMemberOpportunities);$('opportunityFilter').addEventListener('change',renderMemberOpportunities);
+
 async function loadAdminOpportunities(){
  if(!isAdmin)return;const area=$('adminOpportunities');area.textContent='Loading opportunities...';
- const {data,error}=await supabase.from('opportunities').select('id,title,category,description,eligibility,official_url,deadline,is_published,created_at').order('created_at',{ascending:false});
+ const {data,error}=await supabase.from('opportunities').select('id,title,category,description,eligibility,official_url,deadline,is_published,created_at,is_verified,verified_at').order('created_at',{ascending:false});
  if(error){area.textContent='Unable to load opportunities: '+error.message;console.error(error);return}
  area.replaceChildren();if(!data?.length){area.textContent='No opportunities have been added yet. Use the form above to create your first listing.';return}
  data.forEach(item=>{
-  const card=document.createElement('div');card.className='opportunity-card';const status=document.createElement('p');status.className='opportunity-meta';status.textContent=item.is_published?'PUBLISHED':'DRAFT / UNPUBLISHED';
-  const cat=document.createElement('span');cat.className='opportunity-category';cat.textContent=item.category;const title=document.createElement('h3');title.textContent=safeText(item.title);
-  const desc=document.createElement('p');desc.textContent=safeText(item.description);const linkText=document.createElement('p');linkText.className='opportunity-meta';linkText.textContent='Official link: '+safeText(item.official_url);
+  const card=document.createElement('div');card.className='opportunity-card';
+  const status=document.createElement('p');status.className='opportunity-meta';status.textContent=item.is_published?'PUBLISHED':'DRAFT / UNPUBLISHED';
+  const verification=document.createElement('div');
+  const verificationBadge=document.createElement('span');
+  verificationBadge.className=item.is_verified?'verified-badge':'unverified-badge';
+  verificationBadge.textContent=item.is_verified?'✓ VERIFIED':'⚠ NOT VERIFIED';
+  verification.append(verificationBadge);
+  if(item.is_verified){
+   const verifiedDate=document.createElement('p');verifiedDate.className='muted';verifiedDate.textContent='Verified on: '+verifiedTimestamp(item.verified_at);verification.append(verifiedDate);
+  }
+  if(isDeadlineExpired(item.deadline)){
+   const expiredBadge=document.createElement('span');expiredBadge.className='expired-badge';expiredBadge.textContent='DEADLINE PASSED';verification.append(expiredBadge);
+  }
+  const cat=document.createElement('span');cat.className='opportunity-category';cat.textContent=item.category;
+  const title=document.createElement('h3');title.textContent=safeText(item.title);
+  const desc=document.createElement('p');desc.textContent=safeText(item.description);
+  const linkText=document.createElement('p');linkText.className='opportunity-meta';linkText.textContent='Official link: '+safeText(item.official_url);
   const actions=document.createElement('div');actions.className='admin-actions';
   const edit=document.createElement('button');edit.className='btn small-btn';edit.textContent='Edit';edit.addEventListener('click',()=>{
-   editingOpportunityId=item.id;$('oppTitle').value=item.title;$('oppCategory').value=item.category;$('oppDescription').value=item.description;$('oppEligibility').value=item.eligibility||'';$('oppUrl').value=item.official_url;$('oppDeadline').value=item.deadline||'';$('oppPublished').checked=item.is_published;$('oppSubmit').textContent='Update Opportunity';$('oppCancelEdit').classList.remove('hidden');showOppAdminMessage('Editing selected opportunity.');$('opportunityForm').scrollIntoView({behavior:'smooth'});
+   editingOpportunityId=item.id;editingOpportunityVerifiedAt=item.verified_at||null;
+   $('oppTitle').value=item.title;$('oppCategory').value=item.category;$('oppDescription').value=item.description;$('oppEligibility').value=item.eligibility||'';
+   $('oppUrl').value=item.official_url;$('oppDeadline').value=item.deadline||'';$('oppPublished').checked=item.is_published;$('oppVerified').checked=Boolean(item.is_verified);
+   $('oppSubmit').textContent='Update Opportunity';$('oppCancelEdit').classList.remove('hidden');
+   showOppAdminMessage('Editing selected opportunity.');$('opportunityForm').scrollIntoView({behavior:'smooth'});
   });
+  const verify=document.createElement('button');verify.className='btn small-btn '+(item.is_verified?'outline':'');
+  verify.textContent=item.is_verified?'Remove Verification':'Mark Verified';
+  verify.addEventListener('click',()=>toggleOpportunityVerification(item));
   const toggle=document.createElement('button');toggle.className='btn small-btn outline';toggle.textContent=item.is_published?'Unpublish':'Publish';toggle.addEventListener('click',()=>toggleOpportunity(item));
   const remove=document.createElement('button');remove.className='btn small-btn danger';remove.textContent='Delete';remove.addEventListener('click',()=>deleteOpportunity(item));
-  actions.append(edit,toggle,remove);card.append(status,cat,title,desc,linkText,actions);area.append(card);
+  actions.append(edit,verify,toggle,remove);card.append(status,verification,cat,title,desc,linkText,actions);area.append(card);
  });
+}
+async function toggleOpportunityVerification(item){
+ if(!isAdmin)return;
+ const next=!item.is_verified;
+ const question=next?'Have you checked the organisation, eligibility, deadline and official application page? Mark this opportunity as verified?':'Remove the verification badge from this opportunity?';
+ if(!confirm(question))return;
+ const timestamp=next?new Date().toISOString():null;
+ const {error}=await supabase.from('opportunities').update({is_verified:next,verified_at:timestamp,updated_at:new Date().toISOString()}).eq('id',item.id);
+ if(error){showOppAdminMessage('Could not update verification: '+error.message,true);return}
+ await logActivity(next?'opportunity_verified':'opportunity_unverified',(next?'You verified an opportunity: ':'You removed verification from an opportunity: ')+item.title);
+ showOppAdminMessage(next?'Opportunity marked as verified.':'Opportunity verification removed.');
+ await loadAdminOpportunities();await loadMemberOpportunities();
 }
 async function toggleOpportunity(item){
  if(!isAdmin)return;const next=!item.is_published;if(!confirm(next?'Publish this opportunity for members?':'Unpublish this opportunity?'))return;
