@@ -704,7 +704,10 @@ async function loadAdminAnnouncements(){
    editingAnnouncementId=item.id;$('announcementTitle').value=item.title;$('announcementMessage').value=item.message;$('announcementPublished').checked=item.published;$('announcementSubmit').textContent='Update Announcement';$('cancelEdit').classList.remove('hidden');showAdminMessage('Editing selected announcement.');$('announcementForm').scrollIntoView({behavior:'smooth'});
   });
   const toggle=document.createElement('button');toggle.className='btn small-btn outline';toggle.textContent=item.published?'Unpublish':'Publish';toggle.addEventListener('click',()=>toggleAnnouncement(item));
-  const const allowed=['overview','profile','announcements','tools','opportunities','notifications','activity','admin','announcement-manager','opportunity-manager','members','admin-activity','member-extras','reports-manager','analytics'];()=>deleteAnnouncement(item));
+ const remove=document.createElement('button');
+remove.className='btn small-btn danger';
+remove.textContent='Delete';
+remove.addEventListener('click',()=>deleteAnnouncement(item));
   actions.append(edit,toggle,remove);card.append(status,title,msg,date,actions);area.append(card);
  });
 }
