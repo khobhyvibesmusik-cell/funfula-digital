@@ -65,6 +65,111 @@ input:disabled{opacity:.65}
 .switch{display:block;margin:14px auto 0;background:none;border:0;color:#c2aaff;font-size:13px}
 .message{text-align:center;font-size:13px;margin-top:13px;overflow-wrap:anywhere}
 #dashboard{max-width:1100px;margin:auto}
+
+/* FUNFULA SLIDING MEMBER MENU */
+.member-dashboard-bar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px 16px;
+ margin:12px 0;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:12px;
+}
+.member-dashboard-bar span{
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:1px;
+ color:#c5adff;
+}
+#memberMenuToggle{
+ background:var(--surface2);
+ color:white;
+ border:1px solid #6656a6;
+ border-radius:9px;
+ padding:8px 13px;
+ font-size:23px;
+ cursor:pointer;
+}
+.member-menu-backdrop{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.65);
+ z-index:9998;
+ opacity:0;
+ visibility:hidden;
+ transition:.25s;
+}
+.member-slide-menu{
+ position:fixed;
+ top:0;
+ right:0;
+ width:min(340px,85vw);
+ height:100dvh;
+ overflow-y:auto;
+ background:#111b33;
+ border-left:1px solid #6656a6;
+ padding:22px 18px;
+ z-index:9999;
+ transform:translateX(105%);
+ transition:transform .3s ease;
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+}
+.member-slide-menu.open{
+ transform:translateX(0);
+}
+.member-menu-backdrop.open{
+ opacity:1;
+ visibility:visible;
+}
+.slide-menu-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:14px;
+}
+.slide-menu-header h3{
+ color:#c5adff;
+ font-size:16px;
+}
+.slide-menu-header button{
+ background:transparent;
+ color:white;
+ border:1px solid #6656a6;
+ border-radius:8px;
+ padding:8px 12px;
+}
+.member-slide-menu>button{
+ text-align:left;
+ padding:14px;
+ border:1px solid #344768;
+ border-radius:10px;
+ background:#172442;
+ color:#eeeaff;
+ font-size:14px;
+}
+.member-slide-menu>button:hover{
+ border-color:#a78bfa;
+ background:#252b50;
+}
+.slide-menu-footer{
+ margin-top:auto;
+ padding-top:18px;
+ border-top:1px solid #344768;
+}
+.slide-menu-footer button{
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:10px;
+ background:#8b3045;
+ color:white;
+ font-weight:700;
+}
+
 .dash-top{margin-bottom:25px}
 .dash-top h2{font-size:27px}
 .muted{color:var(--muted);font-size:13px}
@@ -445,6 +550,12 @@ action="opportunities">Discover More →</button></div>
 </div>
 </div>
 <div id="dashboard" class="hidden">
+
+<div class="member-dashboard-bar">
+  <span>FUNFULA MEMBER AREA</span>
+  <button type="button" id="memberMenuToggle" aria-label="Open dashboard menu">☰</button>
+</div>
+
 <div id="dashboardMenu" class="menu-screen">
 <div class="dash-top"><p class="muted" id="accountAreaLabel">FUNFULA MEMBER AREA</p><h2 id="dashGreeting">Welcome!</h2></div>
 <h2>Dashboard Menu</h2><p class="menu-description">Choose a section below to continue.</p>
@@ -463,6 +574,30 @@ action="opportunities">Discover More →</button></div>
 </div>
 <div class="menu-footer"><button id="logoutButton" class="btn danger" type="button">Sign Out</button></div>
 </div>
+
+<div id="memberSlideMenu" class="member-slide-menu">
+  <div class="slide-menu-header">
+    <h3>FUNFULA MENU</h3>
+    <button type="button" id="memberMenuClose" aria-label="Close dashboard menu">✕</button>
+  </div>
+
+  <button type="button" data-slide-panel="overview">🏠 Overview</button>
+  <button type="button" data-slide-panel="profile">👤 My Profile</button>
+  <button type="button" data-slide-panel="announcements">📢 Announcements</button>
+  <button type="button" data-slide-panel="tools">🛠️ Digital Tools</button>
+  <button type="button" data-slide-panel="services">💼 Digital Services</button>
+  <button type="button" data-slide-panel="opportunities">💡 Opportunities</button>
+  <button type="button" data-slide-panel="notifications">🔔 Notifications</button>
+  <button type="button" data-slide-panel="activity">📜 Activity History</button>
+  <button type="button" data-slide-panel="member-extras">⭐ My Saved Items & Reports</button>
+  <button type="button" data-slide-panel="admin" id="slideAdminNav" class="hidden">⚙️ Admin Dashboard</button>
+
+  <div class="slide-menu-footer">
+    <button type="button" id="memberSlideLogout">Sign Out</button>
+  </div>
+</div>
+<div id="memberMenuBackdrop" class="member-menu-backdrop"></div>
+
 <div id="dashboardContent" class="hidden">
 <div class="content-top"><button id="backToMenu" class="back-menu" type="button">← Back to Dashboard Menu</button></div>
 <div class="content-area">
@@ -666,18 +801,51 @@ function setMode(value){
  $('switchMode').textContent=value?'Already registered? Sign in':'New here? Create an account';showMessage('');
 }
 $('switchMode').addEventListener('click',()=>setMode(!signupMode));
-function showDashboardMenu(){$('dashboardMenu').classList.remove('hidden');$('dashboardContent').classList.add('hidden');window.scrollTo({top:0,behavior:'auto'})}
+
+/* FUNFULA DASHBOARD LOCATION */
+const FUNFULA_LOCATION_KEY='funfula_dashboard_location';
+
+function saveDashboardLocation(location){
+ try{
+  sessionStorage.setItem(FUNFULA_LOCATION_KEY,location);
+ }catch(err){
+  console.warn('Dashboard location could not be saved.');
+ }
+}
+
+function getDashboardLocation(){
+ try{
+  return sessionStorage.getItem(FUNFULA_LOCATION_KEY)||'overview';
+ }catch(err){
+  return 'overview';
+ }
+}
+
+function clearDashboardLocation(){
+ try{
+  sessionStorage.removeItem(FUNFULA_LOCATION_KEY);
+ }catch(err){}
+}
+
+function showDashboardMenu(){
+ saveDashboardLocation('menu');
+ $('dashboardMenu').classList.remove('hidden');
+ $('dashboardContent').classList.add('hidden');
+ window.scrollTo({top:0,behavior:'auto'});
+}
+
 $('backToMenu').addEventListener('click',showDashboardMenu);
 
 document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>{
  if(b.dataset.panel==='admin'&&!isAdmin)return;
 
- if(b.dataset.panel==='services'){
+if(b.dataset.panel==='services'){
+  saveDashboardLocation('services');
   $('dashboardContent').classList.add('hidden');
   $('dashboardMenu').classList.remove('hidden');
   showView('services');
   return;
- }
+}
 
  setActivePanel(b.dataset.panel);
 }));
@@ -827,17 +995,30 @@ if(pendingPanel){
  pendingPanel=null;
  setActivePanel(dest);
 }else{
- showDashboardMenu();
+ const freshLogin=sessionStorage.getItem('funfula_fresh_login')==='1';
+
+ if(freshLogin){
+  sessionStorage.removeItem('funfula_fresh_login');
+  clearDashboardLocation();
+  setActivePanel('overview');
+ }else{
+  const savedLocation=getDashboardLocation();
+
+  if(savedLocation==='menu'){
+   showDashboardMenu();
+  }else if(savedLocation==='services'){
+   showView('services');
+  }else{
+   setActivePanel(savedLocation);
+  }
+ }
 }
 }
 
 
 function setActivePanel(name){
 
-const allowed=['overview','profile','announcements','tools','opportunities','notifications','activity','admin','announcement-manager','opportunity-manager','members','admin-activity','member-extras','reports-manager','analytics','service-orders'];
-
- if(!allowed.includes(name))name='overview';
-
+const allowed=['overview','profile','announcements','tools','opportunities','notifications','activity','admin','announcement-manager','opportunity-manager','members','admin- 
 const adminPanels=['admin','announcement-manager','opportunity-manager','members','admin-activity','reports-manager','analytics','service-orders'];
 
  if(adminPanels.includes(name)&&!isAdmin)name='overview';
@@ -846,6 +1027,8 @@ const adminPanels=['admin','announcement-manager','opportunity-manager','members
 
  const target=$('panel-'+name);
  if(!target)return;
+
+saveDashboardLocation(name);
 
 target.classList.remove('hidden');
 $('dashboardMenu').classList.add('hidden');
@@ -867,6 +1050,55 @@ if(name==='overview'){loadOverviewAnnouncements();loadOverviewStats();loadOvervi
  if(name==='opportunities')loadMemberOpportunities();
 }
 
+/* FUNFULA SLIDING MENU CONTROLS */
+
+function openMemberMenu(){
+ if(isAdmin){
+  $('slideAdminNav').classList.remove('hidden');
+ }else{
+  $('slideAdminNav').classList.add('hidden');
+ }
+
+ $('memberSlideMenu').classList.add('open');
+ $('memberMenuBackdrop').classList.add('open');
+}
+
+function closeMemberMenu(){
+ $('memberSlideMenu').classList.remove('open');
+ $('memberMenuBackdrop').classList.remove('open');
+}
+
+$('memberMenuToggle').addEventListener('click',openMemberMenu);
+
+$('memberMenuClose').addEventListener('click',closeMemberMenu);
+
+$('memberMenuBackdrop').addEventListener('click',closeMemberMenu);
+
+$('memberSlideLogout').addEventListener('click',()=>{
+ closeMemberMenu();
+ $('logoutButton').click();
+});
+
+document.querySelectorAll('[data-slide-panel]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const name=button.dataset.slidePanel;
+
+  if(name==='admin'&&!isAdmin)return;
+
+  closeMemberMenu();
+
+  if(name==='services'){
+   saveDashboardLocation('services');
+   $('dashboardContent').classList.add('hidden');
+   $('dashboardMenu').classList.remove('hidden');
+   showView('services');
+   return;
+  }
+
+  setActivePanel(name);
+ });
+});
+
 /* SIGN UP */
 $('signupForm').addEventListener('submit',async e=>{
  e.preventDefault();const button=$('signupForm').querySelector('button[type="submit"]');button.disabled=true;button.textContent='Please wait...';
@@ -886,7 +1118,15 @@ $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();const button=$('loginForm').querySelector('button[type="submit"]');button.disabled=true;button.textContent='Please wait...';
  try{
   const {data,error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
-  if(error)throw error;await loadAccount(data.user);await logActivity('login','You signed in to your FUNFULA DIGITAL account.');
+
+if(error)throw error;
+
+sessionStorage.setItem('funfula_fresh_login','1');
+
+await loadAccount(data.user);
+
+await logActivity('login','You signed in to your FUNFULA DIGITAL account.');
+
  }catch(err){showMessage(err.message,true)}
  finally{button.disabled=false;button.textContent='Sign In'}
 });
@@ -1465,7 +1705,8 @@ const memberExtras=createExtraPanel(
 );
 const savedArea=document.createElement('div');
 savedArea.id='savedOpportunityList';
-const reportArea=document.createElement('div');
+const 
+reportArea=document.createElement('div');
 reportArea.id='myOpportunityReports';
 memberExtras.append(
  Object.assign(document.createElement('h3'),{textContent:'⭐ Saved Opportunities'}),
@@ -1946,7 +2187,8 @@ const originalLoadAccount=loadAccount;
 supabase.auth.onAuthStateChange((event,session)=>{
  if(event==='SIGNED_OUT'){
   currentUser=null;isAdmin=false;pendingPanel=null;notificationReadIds=new Set();
-  if(notificationRefreshTimer)clearInterval(notificationRefreshTimer);notificationRefreshTimer=null;updateNotificationCount(0);
+  clearDashboardLocation();
+sessionStorage.removeItem('funfula_fresh_login'); if(notificationRefreshTimer)clearInterval(notificationRefreshTimer);notificationRefreshTimer=null;updateNotificationCount(0);
   $('dashboard').classList.add('hidden');$('authForms').classList.remove('hidden');$('adminNav').classList.add('hidden');showView('home');
  }
 });
