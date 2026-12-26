@@ -1018,8 +1018,37 @@ if(pendingPanel){
 
 function setActivePanel(name){
 
-const allowed=['overview','profile','announcements','tools','opportunities','notifications','activity','admin','announcement-manager','opportunity-manager','members','admin- 
-const adminPanels=['admin','announcement-manager','opportunity-manager','members','admin-activity','reports-manager','analytics','service-orders'];
+ const allowed=[
+  'overview',
+  'profile',
+  'announcements',
+  'tools',
+  'opportunities',
+  'notifications',
+  'activity',
+  'admin',
+  'announcement-manager',
+  'opportunity-manager',
+  'members',
+  'admin-activity',
+  'member-extras',
+  'reports-manager',
+  'analytics',
+  'service-orders'
+ ];
+
+ if(!allowed.includes(name))name='overview';
+
+ const adminPanels=[
+  'admin',
+  'announcement-manager',
+  'opportunity-manager',
+  'members',
+  'admin-activity',
+  'reports-manager',
+  'analytics',
+  'service-orders'
+ ];
 
  if(adminPanels.includes(name)&&!isAdmin)name='overview';
 
@@ -1028,14 +1057,12 @@ const adminPanels=['admin','announcement-manager','opportunity-manager','members
  const target=$('panel-'+name);
  if(!target)return;
 
-saveDashboardLocation(name);
-
-target.classList.remove('hidden');
-$('dashboardMenu').classList.add('hidden');
+ saveDashboardLocation(name);
 
  target.classList.remove('hidden');
  $('dashboardMenu').classList.add('hidden');
  $('dashboardContent').classList.remove('hidden');
+
  window.scrollTo({top:0,behavior:'auto'});
 
  if(name==='announcements')loadMemberAnnouncements();
@@ -1044,7 +1071,13 @@ $('dashboardMenu').classList.add('hidden');
  if(name==='members')loadAdminMembers();
  if(name==='admin-activity')loadAdminActivityRecords();
  if(name==='service-orders')loadAdminServiceOrders();
-if(name==='overview'){loadOverviewAnnouncements();loadOverviewStats();loadOverviewActivity()}
+
+ if(name==='overview'){
+  loadOverviewAnnouncements();
+  loadOverviewStats();
+  loadOverviewActivity();
+ }
+
  if(name==='notifications')loadNotifications();
  if(name==='activity')loadActivityHistory();
  if(name==='opportunities')loadMemberOpportunities();
