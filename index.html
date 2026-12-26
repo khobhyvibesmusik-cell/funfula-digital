@@ -676,9 +676,24 @@ async function loadAccount(user){
  updateProfileProgress(name,username,email);await checkAdmin();await refreshNotificationCount();
  if(notificationRefreshTimer)clearInterval(notificationRefreshTimer);
  notificationRefreshTimer=setInterval(()=>{if(currentUser&&currentUser.id===user.id)refreshNotificationCount()},60000);
- showView('account');
- if(pendingPanel){const dest=pendingPanel;pendingPanel=null;setActivePanel(dest)}else showDashboardMenu();
+
+showView('account');
+
+if(pendingPanel){
+ const dest=pendingPanel;
+ pendingPanel=null;
+ setActivePanel(dest);
+}else{
+ const savedPanel=localStorage.getItem('funfula_last_panel_'+user.id);
+
+ if(savedPanel){
+  setActivePanel(savedPanel);
+ }else{
+  showDashboardMenu();
+ }
 }
+}
+
 
 function setActivePanel(name){
  const allowed=['overview','profile','announcements','tools','opportunities','notifications','activity','admin','announcement-manager','opportunity-manager','members','admin-activity','member-extras','reports-manager','analytics'];
@@ -693,6 +708,10 @@ function setActivePanel(name){
 
  const target=$('panel-'+name);
  if(!target)return;
+
+ if(currentUser){
+  localStorage.setItem('funfula_last_panel_'+currentUser.id,name);
+ }
 
  target.classList.remove('hidden');
  $('dashboardMenu').classList.add('hidden');
