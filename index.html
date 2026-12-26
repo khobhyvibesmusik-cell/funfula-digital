@@ -187,6 +187,87 @@ input:disabled{opacity:.65}
  }
 }
 
+/* FUNFULA PREMIUM PROFILE */
+
+.profile-account-summary,
+.profile-completion,
+.profile-edit-section{
+ background:#111b33;
+ border:1px solid #344768;
+ border-radius:16px;
+ padding:20px;
+ margin:18px 0;
+}
+
+.profile-account-summary h3,
+.profile-completion h3,
+.profile-edit-section h3{
+ color:#d6c5ff;
+ margin:0 0 18px;
+ font-size:17px;
+}
+
+.profile-info-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+.profile-info-item{
+ background:#172442;
+ border:1px solid #344768;
+ border-radius:11px;
+ padding:14px;
+ min-width:0;
+}
+
+.profile-info-item span{
+ display:block;
+ color:#aebbd2;
+ font-size:12px;
+ margin-bottom:8px;
+}
+
+.profile-info-item strong{
+ display:block;
+ color:#fff;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+
+.profile-progress-track{
+ height:10px;
+ background:#263653;
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+
+.profile-progress-fill{
+ height:100%;
+ width:0;
+ background:#a78bfa;
+ border-radius:20px;
+ transition:width .3s ease;
+}
+
+#profileProgressPercent{
+ color:#c4b5fd;
+ font-size:20px;
+}
+
+#profileProgressText{
+ color:#aebbd2;
+ font-size:13px;
+ margin-top:8px;
+}
+
+@media(max-width:480px){
+ .profile-info-grid{
+  grid-template-columns:1fr;
+ }
+}
+
 /* FUNFULA SLIDING MEMBER MENU */
 .member-dashboard-bar{
  display:flex;
@@ -702,6 +783,8 @@ action="opportunities">Discover More →</button></div>
     <button type="button" id="memberMenuClose" aria-label="Close dashboard menu">✕</button>
   </div>
 
+<button type="button" data-slide-panel="welcome">✨ Welcome</button>
+
   <button type="button" data-slide-panel="overview">🏠 Overview</button>
   <button type="button" data-slide-panel="profile">👤 My Profile</button>
   <button type="button" data-slide-panel="announcements">📢 Announcements</button>
@@ -723,9 +806,10 @@ action="opportunities">Discover More →</button></div>
 <div class="content-top"><button id="backToMenu" class="back-menu" type="button">← Back to Dashboard Menu</button></div>
 <div class="content-area">
 
-<div class="panel hidden" id="panel-overview">
+<div class="panel hidden" id="panel-welcome">
 
 <div class="premium-welcome">
+
   <div class="welcome-top">
     <span>FUNFULA DIGITAL</span>
     <span class="welcome-status">✓ MEMBER AREA</span>
@@ -733,35 +817,138 @@ action="opportunities">Discover More →</button></div>
 
   <div class="welcome-content">
     <p class="welcome-eyebrow">YOUR DIGITAL SPACE</p>
-    <h1 id="overviewWelcome">Welcome!</h1>
-    <p>Welcome to your personal space for entertainment, digital services, useful tools and genuine opportunities.</p>
+    <h1 id="welcomeScreenName">Welcome!</h1>
+    <p>Your personal space for entertainment, digital services, useful tools and genuine opportunities.</p>
   </div>
 
-<div class="welcome-highlight">
-  <strong>✦ Explore. Create. Grow.</strong>
-  <p>Everything you need, thoughtfully brought together.</p>
-  <button type="button" data-slide-panel="services" class="welcome-cta">
-    Explore Digital Services →
+  <div class="welcome-highlight">
+    <strong>✦ Explore. Create. Grow.</strong>
+    <p>Discover digital solutions and opportunities brought together in one place.</p>
+    <button type="button" data-slide-panel="services" class="welcome-cta">
+      Explore Digital Services →
+    </button>
+  </div>
+
+  <div class="welcome-footer">
+    <span>✓ FUNFULA DIGITAL</span>
+    <span>DIGITAL GROWTH</span>
+  </div>
+
+</div>
+
+<div class="profile-edit-section">
+  <h3>Discover Opportunities</h3>
+  <p>Explore learning programmes, digital skills and other genuine opportunities.</p>
+  <button type="button" class="btn" data-slide-panel="opportunities">
+    Explore Opportunities →
   </button>
 </div>
 
-  <div class="welcome-footer">
-    <span id="overviewBadge">✓ FUNFULA MEMBER</span>
-    <span>DIGITAL GROWTH</span>
+</div>
+
+<div class="panel hidden" id="panel-overview">
+
+<h2>Account Overview</h2>
+<p class="panel-intro">A quick summary of your FUNFULA DIGITAL membership.</p>
+
+<div class="profile-account-summary">
+  <h3>Your Membership</h3>
+
+  <div class="profile-info-grid">
+
+    <div class="profile-info-item">
+      <span>Account Status</span>
+      <strong id="overviewAccountStatus">Active</strong>
+    </div>
+
+    <div class="profile-info-item">
+      <span>Membership Type</span>
+      <strong id="overviewMembershipType">Member</strong>
+    </div>
+
   </div>
+</div>
+
+<div class="profile-completion">
+  <h3>Your Profile</h3>
+  <p>Keep your personal information accurate and up to date.</p>
+
+  <button type="button" class="btn" data-slide-panel="profile">
+    View and Update My Profile →
+  </button>
+</div>
+
+<div class="profile-edit-section">
+  <h3>Your FUNFULA Account</h3>
+  <p>Review your recent account activities and important updates.</p>
+
+  <button type="button" class="btn" data-slide-panel="activity">
+    View Activity History →
+  </button>
 </div>
 
 </div>
 
 <div class="panel hidden" id="panel-profile">
-<h2>My Profile</h2><p class="panel-intro">View and update your account information.</p>
-<form class="profile-form" id="profileForm">
-<label for="profileName">Full name</label><input id="profileName" type="text" maxlength="80" required>
-<label for="profileUsername">Username</label><input id="profileUsername" type="text" minlength="3" maxlength="30" required>
-<label for="profileEmail">Email address</label><input id="profileEmail" type="email" disabled>
-<button class="btn" type="submit" id="saveProfile">Save Changes</button><p id="profileMessage" class="message"></p>
-</form>
+
+<h2>My Profile</h2>
+<p class="panel-intro">Manage your personal information and monitor your FUNFULA account.</p>
+
+<div class="profile-account-summary">
+  <h3>Account Information</h3>
+
+  <div class="profile-info-grid">
+    <div class="profile-info-item">
+      <span>Account Status</span>
+      <strong id="profileAccountStatus">Active</strong>
+    </div>
+
+    <div class="profile-info-item">
+      <span>Membership Type</span>
+      <strong id="profileMembershipType">Member</strong>
+    </div>
+
+    <div class="profile-info-item">
+      <span>Account Created</span>
+      <strong id="joinedValue">Loading...</strong>
+    </div>
+
+    <div class="profile-info-item">
+      <span>Last Login</span>
+      <strong id="lastLoginValue">Loading...</strong>
+    </div>
+  </div>
 </div>
+
+<div class="profile-completion">
+  <h3>Profile Completion</h3>
+  <div class="profile-progress-track">
+    <div id="profileProgressBar" class="profile-progress-fill"></div>
+  </div>
+  <strong id="profileProgressPercent">0%</strong>
+  <p id="profileProgressText">Complete your basic profile information.</p>
+</div>
+
+<div class="profile-edit-section">
+  <h3>Personal Information</h3>
+
+  <form class="profile-form" id="profileForm">
+    <label for="profileName">Full name</label>
+    <input id="profileName" type="text" maxlength="80" required>
+
+    <label for="profileUsername">Username</label>
+    <input id="profileUsername" type="text" minlength="3" maxlength="30" required>
+
+    <label for="profileEmail">Email address</label>
+    <input id="profileEmail" type="email" disabled>
+
+    <button class="btn" type="submit" id="saveProfile">Save Changes</button>
+    <p id="profileMessage" class="message"></p>
+  </form>
+</div>
+
+</div>
+
 <div class="panel hidden" id="panel-announcements"><h2>Announcements</h2><p class="panel-intro">Updates from FUNFULA DIGITAL.</p><div id="memberAnnouncements"><p class="empty-state">Loading announcements...</p></div></div>
 <div class="panel hidden" id="panel-tools">
 <h2>Digital Tools</h2><p class="panel-intro">Simple tools to help with everyday writing tasks.</p>
@@ -1094,14 +1281,70 @@ async function loadOverviewAnnouncements(){
   const msg=document.createElement('p');msg.textContent=safeText(item.message);card.append(date,title,msg);area.append(card);
  });
 }
+
 async function checkAdmin(){
  const {data,error}=await supabase.rpc('is_funfula_admin');
- isAdmin=!error&&data===true;if(error)console.error('Admin verification:',error);
- $('adminNav').classList.toggle('hidden',!isAdmin);$('membershipValue').textContent=isAdmin?'Administrator':'Member';
- $('overviewHeading').textContent=isAdmin?'Administrator Overview':'Member Overview';
- $('accountAreaLabel').textContent=isAdmin?'FUNFULA ADMINISTRATOR AREA':'FUNFULA MEMBER AREA';
- $('overviewBadge').textContent=isAdmin?'✓ FUNFULA ADMINISTRATOR':'✓ FUNFULA MEMBER';
+
+ isAdmin=!error&&data===true;
+
+ if(error){
+  console.error('Admin verification:',error);
+ }
+
+ const adminNav=$('adminNav');
+ const membershipValue=$('membershipValue');
+ const overviewHeading=$('overviewHeading');
+ const accountAreaLabel=$('accountAreaLabel');
+ const overviewBadge=$('overviewBadge');
+ const slideAdminNav=$('slideAdminNav');
+
+const profileAccountStatus=$('profileAccountStatus');
+const profileMembershipType=$('profileMembershipType');
+
+if(profileAccountStatus){
+ profileAccountStatus.textContent='Active';
 }
+
+if(profileMembershipType){
+ profileMembershipType.textContent=isAdmin?'Administrator':'Member';
+}
+
+const overviewAccountStatus=$('overviewAccountStatus');
+const overviewMembershipType=$('overviewMembershipType');
+
+if(overviewAccountStatus){
+ overviewAccountStatus.textContent='Active';
+}
+
+if(overviewMembershipType){
+ overviewMembershipType.textContent=isAdmin?'Administrator':'Member';
+}
+
+ if(adminNav){
+  adminNav.classList.toggle('hidden',!isAdmin);
+ }
+
+ if(slideAdminNav){
+  slideAdminNav.classList.toggle('hidden',!isAdmin);
+ }
+
+ if(membershipValue){
+  membershipValue.textContent=isAdmin?'Administrator':'Member';
+ }
+
+ if(overviewHeading){
+  overviewHeading.textContent=isAdmin?'Administrator Overview':'Member Overview';
+ }
+
+ if(accountAreaLabel){
+  accountAreaLabel.textContent=isAdmin?'FUNFULA ADMINISTRATOR AREA':'FUNFULA MEMBER AREA';
+ }
+
+ if(overviewBadge){
+  overviewBadge.textContent=isAdmin?'✓ FUNFULA ADMINISTRATOR':'✓ FUNFULA MEMBER';
+ }
+}
+
 async function loadAccount(user){
  if(!user){
   currentUser=null;isAdmin=false;notificationReadIds=new Set();updateNotificationCount(0);
@@ -1111,9 +1354,25 @@ async function loadAccount(user){
  const {data:profile,error}=await supabase.from('profiles').select('username,full_name').eq('id',user.id).maybeSingle();
  if(error)console.error(error);
  const name=profile?.full_name||user.user_metadata?.full_name||'Member',username=profile?.username||user.user_metadata?.username||'',email=user.email||'';
- $('dashGreeting').textContent='Welcome, '+name+'!';$('overviewWelcome').textContent='Welcome, '+name+'!';
- $('profileName').value=profile?.full_name||user.user_metadata?.full_name||'';$('profileUsername').value=username;$('joinedValue').textContent=formatDate(user.created_at);
- updateProfileProgress(name,username,email);await checkAdmin();await refreshNotificationCount();
+
+$('dashGreeting').textContent='Welcome, '+name+'!';
+
+if($('welcomeScreenName')){
+ $('welcomeScreenName').textContent='Welcome, '+name+'!';
+}
+
+$('profileName').value=profile?.full_name||user.user_metadata?.full_name||'';
+$('profileUsername').value=username;
+
+if($('joinedValue')){
+ $('joinedValue').textContent=formatDate(user.created_at);
+}
+
+if($('lastLoginValue')){
+ $('lastLoginValue').textContent=user.last_sign_in_at?formatDate(user.last_sign_in_at):'Not available';
+}
+
+updateProfileProgress(name,username,email);await checkAdmin();await refreshNotificationCount();
  if(notificationRefreshTimer)clearInterval(notificationRefreshTimer);
  notificationRefreshTimer=setInterval(()=>{if(currentUser&&currentUser.id===user.id)refreshNotificationCount()},60000);
 
@@ -1129,7 +1388,7 @@ if(pendingPanel){
  if(freshLogin){
   sessionStorage.removeItem('funfula_fresh_login');
   clearDashboardLocation();
-  setActivePanel('overview');
+ setActivePanel('welcome');
  }else{
   const savedLocation=getDashboardLocation();
 
@@ -1147,7 +1406,8 @@ if(pendingPanel){
 
 function setActivePanel(name){
 
- const allowed=[
+const allowed=[
+  'welcome',
   'overview',
   'profile',
   'announcements',
