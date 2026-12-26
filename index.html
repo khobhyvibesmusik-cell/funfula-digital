@@ -1292,6 +1292,27 @@ async function loadAdminServiceOrders(){
   const phone=document.createElement('p');
   phone.textContent='WhatsApp: '+item.whatsapp;
 
+const whatsappLink=document.createElement('a');
+
+let whatsappNumber=String(item.whatsapp||'').replace(/\D/g,'');
+
+if(whatsappNumber.startsWith('0')){
+ whatsappNumber='233'+whatsappNumber.slice(1);
+}
+
+const whatsappMessage=
+ 'Hello '+item.customer_name+
+ ', thank you for contacting FUNFULA DIGITAL about '+item.service_type+
+ '. We have received your service request and will review it. We will update you shortly.';
+
+whatsappLink.href='https://wa.me/'+whatsappNumber+
+ '?text='+encodeURIComponent(whatsappMessage);
+
+whatsappLink.target='_blank';
+whatsappLink.rel='noopener noreferrer';
+whatsappLink.className='btn small-btn';
+whatsappLink.textContent='Contact on WhatsApp';
+
   const description=document.createElement('p');
   description.textContent='Request: '+item.description;
 
@@ -1359,8 +1380,8 @@ async function loadAdminServiceOrders(){
    }
   });
 
-  card.append(
-   title,customer,phone,description,budget,date,
+ card.append(
+   title,customer,phone,whatsappLink,description,budget,date,
    statusLabel,status,noteLabel,note,save,message
   );
 
