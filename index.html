@@ -527,6 +527,9 @@ action="opportunities">Discover More →</button></div>
 <button type="button" class="admin-section-card" data-admin-panel="opportunity-manager"><span class="admin-icon">💡</span><strong>Opportunity Manager</strong><small>Add, edit, publish and manage opportunity listings.</small></button>
 <button type="button" class="admin-section-card" data-admin-panel="members"><span class="admin-icon">👥</span><strong>Members & Account Management</strong><small>View registered member accounts and search member records.</small></button>
 <button type="button" class="admin-section-card" data-admin-panel="admin-activity"><span class="admin-icon">📜</span><strong>Activity Records</strong><small>Review recorded platform activity, including administrator actions.</small></button>
+
+<button type="button" class="admin-section-card" data-admin-panel="service-orders"><span class="admin-icon">📦</span><strong>Service Orders</strong><small>View customer requests, manage order statuses and add admin notes.</small></button>
+
 </div>
 </div>
 <div class="panel hidden" id="panel-announcement-manager">
@@ -573,6 +576,25 @@ action="opportunities">Discover More →</button></div>
 <input id="adminActivitySearch" class="admin-search" type="search" placeholder="Search by member, activity or description...">
 <div id="adminActivityRecords"><p class="empty-state">Loading activity records...</p></div>
 </div>
+
+<div class="panel hidden" id="panel-service-orders">
+  <div class="admin-back-row">
+    <div>
+      <h2>Service Orders Manager</h2>
+      <p class="panel-intro">View and manage customer service requests.</p>
+    </div>
+    <button type="button" class="back-menu" data-admin-back>← Back to Admin Dashboard</button>
+  </div>
+
+  <div class="notice">
+    Review customer requests, contact customers on WhatsApp and update order progress.
+  </div>
+
+  <div id="adminServiceOrders">
+    <p class="empty-state">Loading service orders...</p>
+  </div>
+</div>
+
 </div></div></div>
 </section>
 </main>
@@ -811,11 +833,12 @@ if(pendingPanel){
 
 
 function setActivePanel(name){
- const allowed=['overview','profile','announcements','tools','opportunities','notifications','activity','admin','announcement-manager','opportunity-manager','members','admin-activity','member-extras','reports-manager','analytics'];
+
+const allowed=['overview','profile','announcements','tools','opportunities','notifications','activity','admin','announcement-manager','opportunity-manager','members','admin-activity','member-extras','reports-manager','analytics','service-orders'];
 
  if(!allowed.includes(name))name='overview';
 
- const adminPanels=['admin','announcement-manager','opportunity-manager','members','admin-activity','reports-manager','analytics'];
+const adminPanels=['admin','announcement-manager','opportunity-manager','members','admin-activity','reports-manager','analytics','service-orders'];
 
  if(adminPanels.includes(name)&&!isAdmin)name='overview';
 
@@ -837,7 +860,8 @@ $('dashboardMenu').classList.add('hidden');
  if(name==='opportunity-manager')loadAdminOpportunities();
  if(name==='members')loadAdminMembers();
  if(name==='admin-activity')loadAdminActivityRecords();
- if(name==='overview'){loadOverviewAnnouncements();loadOverviewStats();loadOverviewActivity()}
+ if(name==='service-orders')loadAdminServiceOrders();
+if(name==='overview'){loadOverviewAnnouncements();loadOverviewStats();loadOverviewActivity()}
  if(name==='notifications')loadNotifications();
  if(name==='activity')loadActivityHistory();
  if(name==='opportunities')loadMemberOpportunities();
@@ -1229,6 +1253,121 @@ async function loadAdminActivityRecords(){
  const names=new Map(profiles.map(p=>[p.id,p.full_name||p.username||'FUNFULA Member']));
  adminActivityRecords=records.map(r=>({...r,memberName:names.get(r.user_id)||'Member account'}));renderAdminActivityRecords();
 }
+
+/* ADMIN SERVICE ORDERS */
+async function loadAdminServiceOrders(){
+ if(!currentUser||!isAdmin)return;
+
+ const area=$('adminServiceOrders');
+ area.textContent='Loading customer service orders...';
+
+ const {data,error}=await supabase
+  .from('service_orders')
+  .select('id,customer_name,whatsapp,service_type,description,budget,status,admin_note,created_at')
+  .order('created_at',{ascending:false});
+
+ if(error){
+  area.textContent='Could not load service orders. Check administrator permissions.';
+  console.error('Service orders:',error);
+  return;
+ }
+
+ area.replaceChildren();
+
+ if(!data||!data.length){
+  area.textContent='No customer service orders have been received yet.';
+  return;
+ }
+
+ data.forEach(item=>{
+  const card=document.createElement('div');
+  card.className='dash-card';
+
+  const title=document.createElement('h3');
+  title.textContent=item.service_type;
+
+  const customer=document.createElement('p');
+  customer.textContent='Customer: '+item.customer_name;
+
+  const phone=document.createElement('p');
+  phone.textContent='WhatsApp: '+item.whatsapp;
+
+  const description=document.createElement('p');
+  description.textContent='Request: '+item.description;
+
+  const budget=document.createElement('p');
+  budget.textContent='Budget: '+(item.budget||'Not provided');
+
+  const date=document.createElement('p');
+  date.textContent='Submitted: '+formatDate(item.created_at);
+
+  const statusLabel=document.createElement('label');
+  statusLabel.textContent='Order Status';
+
+  const status=document.createElement('select');
+
+  ['new','reviewing','accepted','completed','cancelled'].forEach(value=>{
+   const option=document.createElement('option');
+   option.value=value;
+   option.textContent=value.charAt(0).toUpperCase()+value.slice(1);
+   status.append(option);
+  });
+
+  status.value=item.status;
+
+  const noteLabel=document.createElement('label');
+  noteLabel.textContent='Administrator Note';
+
+  const note=document.createElement('textarea');
+  note.value=item.admin_note||'';
+  note.placeholder='Add an internal note about this order...';
+  note.maxLength=2000;
+
+  const save=document.createElement('button');
+  save.type='button';
+  save.className='btn small-btn';
+  save.textContent='Save Order Update';
+
+  const message=document.createElement('p');
+  message.setAttribute('role','status');
+
+  save.addEventListener('click',async()=>{
+   save.disabled=true;
+   save.textContent='Saving...';
+   message.textContent='';
+
+   try{
+    const {error}=await supabase
+     .from('service_orders')
+     .update({
+      status:status.value,
+      admin_note:note.value.trim(),
+      updated_at:new Date().toISOString()
+     })
+     .eq('id',item.id);
+
+    if(error)throw error;
+
+    message.textContent='Order updated successfully.';
+    message.style.color='#83e6b4';
+   }catch(err){
+    message.textContent='Update failed: '+err.message;
+    message.style.color='#ff9999';
+   }finally{
+    save.disabled=false;
+    save.textContent='Save Order Update';
+   }
+  });
+
+  card.append(
+   title,customer,phone,description,budget,date,
+   statusLabel,status,noteLabel,note,save,message
+  );
+
+  area.append(card);
+ });
+}
+
 function renderAdminActivityRecords(){
  if(!isAdmin)return;const area=$('adminActivityRecords'),search=($('adminActivitySearch').value||'').trim().toLowerCase();
  const filtered=adminActivityRecords.filter(r=>[r.memberName,r.activity_type,r.description,r.user_id].join(' ').toLowerCase().includes(search));
