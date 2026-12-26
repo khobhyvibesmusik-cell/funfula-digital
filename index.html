@@ -1035,10 +1035,13 @@ const reportsPanel=createExtraPanel(
 const reportsSummary=document.createElement('div');
 reportsSummary.id='adminReportsSummary';
 
+const reportsFilters=document.createElement('div');
+reportsFilters.id='adminReportsFilters';
+
 const reportsArea=document.createElement('div');
 reportsArea.id='adminReportsList';
 
-reportsPanel.append(reportsSummary,reportsArea);
+reportsPanel.append(reportsSummary,reportsFilters,reportsArea);
 
 const analyticsPanel=createExtraPanel(
  'analytics','Platform Analytics',
@@ -1232,6 +1235,7 @@ renderMemberOpportunities=function(){
 };
 
 /* Admin: review reports */
+let activeReportFilter='all';
 async function loadAdminReports(){
  if(!isAdmin)return;
  reportsArea.textContent='Loading reports...';
@@ -1250,6 +1254,29 @@ const counts={
  resolved:data.filter(item=>item.status==='resolved').length,
  dismissed:data.filter(item=>item.status==='dismissed').length
 };
+
+reportsFilters.replaceChildren();
+
+const filterOptions=[
+ ['all','All Reports'],
+ ['new','New'],
+ ['reviewing','Reviewing'],
+ ['resolved','Resolved'],
+ ['dismissed','Dismissed']
+];
+
+filterOptions.forEach(([value,label])=>{
+ const button=document.createElement('button');
+ button.className='btn small-btn';
+ button.textContent=label;
+
+ button.addEventListener('click',()=>{
+  activeReportFilter=value;
+  loadAdminReports();
+ });
+
+ reportsFilters.append(button);
+});
 
 reportsSummary.replaceChildren();
 
@@ -1272,7 +1299,9 @@ if(!data.length){
  return;
 }
 
- data.forEach(item=>{
+ data.filter(item=>
+ activeReportFilter==='all'||item.status===activeReportFilter
+).forEach(item=>{
   const card=document.createElement('div');
   card.className='admin-record-card';
 
