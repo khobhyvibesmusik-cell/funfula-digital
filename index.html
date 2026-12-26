@@ -66,6 +66,111 @@ input:disabled{opacity:.65}
 .message{text-align:center;font-size:13px;margin-top:13px;overflow-wrap:anywhere}
 #dashboard{max-width:1100px;margin:auto}
 
+/* FUNFULA PREMIUM MEMBER WELCOME */
+
+#dashboardContent .content-top{
+ display:none!important;
+}
+
+.premium-welcome{
+ position:relative;
+ overflow:hidden;
+ padding:25px 22px;
+ margin:15px 0 25px;
+ border:1px solid #51447e;
+ border-radius:20px;
+ background:linear-gradient(145deg,#111b33 0%,#202044 55%,#30245a 100%);
+ color:#fff;
+ box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.welcome-top,
+.welcome-footer{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+
+.welcome-top{
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:1.5px;
+ color:#d7c9ff;
+}
+
+.welcome-status{
+ padding:7px 10px;
+ border:1px solid #7462aa;
+ border-radius:30px;
+ font-size:10px;
+ letter-spacing:.5px;
+}
+
+.welcome-content{
+ padding:45px 0 30px;
+}
+
+.welcome-eyebrow{
+ color:#b9a3ff;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+
+.welcome-content h1{
+ margin:12px 0;
+ color:#fff;
+ font-size:clamp(27px,6vw,38px);
+ line-height:1.2;
+}
+
+.welcome-content>p:last-child{
+ max-width:520px;
+ color:#d0cde0;
+ font-size:14px;
+ line-height:1.8;
+}
+
+.welcome-highlight{
+ padding:18px;
+ border:1px solid #51447e;
+ border-radius:13px;
+ background:rgba(255,255,255,.06);
+}
+
+.welcome-highlight strong{
+ color:#d6c5ff;
+ font-size:17px;
+}
+
+.welcome-highlight p{
+ margin:8px 0 0;
+ color:#d0cde0;
+ font-size:13px;
+ line-height:1.6;
+}
+
+.welcome-footer{
+ margin-top:25px;
+ padding-top:17px;
+ border-top:1px solid rgba(255,255,255,.14);
+ color:#c6b9eb;
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:1px;
+}
+
+@media(max-width:480px){
+ .premium-welcome{
+  padding:20px 16px;
+ }
+ .welcome-content{
+  padding:35px 0 25px;
+ }
+}
+
 /* FUNFULA SLIDING MEMBER MENU */
 .member-dashboard-bar{
  display:flex;
@@ -601,29 +706,34 @@ action="opportunities">Discover More →</button></div>
 <div id="dashboardContent" class="hidden">
 <div class="content-top"><button id="backToMenu" class="back-menu" type="button">← Back to Dashboard Menu</button></div>
 <div class="content-area">
+
 <div class="panel hidden" id="panel-overview">
-<div class="overview-hero"><p class="eyebrow">YOUR FUNFULA DIGITAL SPACE</p><h2 id="overviewWelcome">Welcome!</h2><p>Your personal dashboard is ready. Discover tools, updates and useful resources.</p><span class="member-badge" id="overviewBadge">✓ FUNFULA MEMBER</span></div>
-<h2 id="overviewHeading">Member Overview</h2><p class="panel-intro">A quick look at your account.</p>
-<div class="stat-grid">
-<div class="stat"><span>Account status</span><strong>Active</strong></div>
-<div class="stat"><span>Account type</span><strong id="membershipValue">Member</strong></div>
-<div class="stat"><span>Joined FUNFULA</span><strong id="joinedValue">—</strong></div>
-<div class="stat"><span>Published opportunities</span><strong id="overviewOpportunityCount">—</strong></div>
+
+<div class="premium-welcome">
+  <div class="welcome-top">
+    <span>FUNFULA DIGITAL</span>
+    <span class="welcome-status">✓ MEMBER AREA</span>
+  </div>
+
+  <div class="welcome-content">
+    <p class="welcome-eyebrow">YOUR DIGITAL SPACE</p>
+    <h1 id="overviewWelcome">Welcome!</h1>
+    <p>Welcome to your personal space for entertainment, digital services, useful tools and genuine opportunities.</p>
+  </div>
+
+  <div class="welcome-highlight">
+    <strong>✦ Explore. Create. Grow.</strong>
+    <p>Everything you need, thoughtfully brought together.</p>
+  </div>
+
+  <div class="welcome-footer">
+    <span id="overviewBadge">✓ FUNFULA MEMBER</span>
+    <span>DIGITAL GROWTH</span>
+  </div>
 </div>
-<div class="dash-card"><h3>Profile completion</h3><p>Keep your account information up to date.</p><div class="profile-progress"><div class="progress-label"><span id="profileProgressText">Profile completion</span><strong id="profileProgressPercent">0%</strong></div><div class="progress-track"><div class="progress-fill" id="profileProgressBar"></div></div></div><button class="btn small-btn" type="button" data-quick-panel="profile">Complete My Profile →</button></div>
-<div class="section-heading"><h3>Quick Actions</h3></div>
-<div class="quick-grid">
-<button class="quick-action" type="button" data-quick-panel="profile"><span class="quick-icon">👤</span><strong>My Profile</strong><span>Manage your account details →</span></button>
-<button class="quick-action" type="button" data-quick-panel="announcements"><span class="quick-icon">📢</span><strong>Announcements</strong><span>Read platform updates →</span></button>
-<button class="quick-action" type="button" data-quick-panel="tools"><span class="quick-icon">🛠️</span><strong>Digital Tools</strong><span>Use helpful online tools →</span></button>
-<button class="quick-action" type="button" data-quick-panel="opportunities"><span class="quick-icon">💡</span><strong>Opportunities</strong><span>Explore available opportunities →</span></button>
-<button class="quick-action" type="button" data-quick-panel="activity"><span class="quick-icon">📜</span><strong>Activity History</strong><span>Review account activity →</span></button>
+
 </div>
-<div class="section-heading"><h3>Recent Activity</h3><button class="text-link" type="button" data-quick-panel="activity">View All →</button></div>
-<div id="overviewActivity"><p class="empty-state">Loading recent activity...</p></div>
-<div class="section-heading"><h3>Latest Announcements</h3><button class="text-link" type="button" data-quick-panel="announcements">View All →</button></div>
-<div id="overviewAnnouncements"><p class="empty-state">Loading recent updates...</p></div>
-</div>
+
 <div class="panel hidden" id="panel-profile">
 <h2>My Profile</h2><p class="panel-intro">View and update your account information.</p>
 <form class="profile-form" id="profileForm">
