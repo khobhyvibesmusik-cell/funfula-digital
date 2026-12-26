@@ -453,6 +453,9 @@ action="opportunities">Discover More →</button></div>
 <button type="button" data-panel="profile">👤 My Profile</button>
 <button type="button" data-panel="announcements">📢 Announcements</button>
 <button type="button" data-panel="tools">🛠️ Digital Tools</button>
+
+<button type="button" data-panel="services">💼 Digital Services</button>
+
 <button type="button" data-panel="opportunities">💡 Opportunities</button>
 <button type="button" data-panel="notifications">🔔 Notifications <span id="notificationUnreadCount" class="notification-count hidden">0</span></button>
 <button type="button" data-panel="activity">📜 Activity History</button>
@@ -643,7 +646,20 @@ function setMode(value){
 $('switchMode').addEventListener('click',()=>setMode(!signupMode));
 function showDashboardMenu(){$('dashboardMenu').classList.remove('hidden');$('dashboardContent').classList.add('hidden');window.scrollTo({top:0,behavior:'auto'})}
 $('backToMenu').addEventListener('click',showDashboardMenu);
-document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.panel==='admin'&&!isAdmin)return;setActivePanel(b.dataset.panel)}));
+
+document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>{
+ if(b.dataset.panel==='admin'&&!isAdmin)return;
+
+ if(b.dataset.panel==='services'){
+  $('dashboardContent').classList.add('hidden');
+  $('dashboardMenu').classList.remove('hidden');
+  showView('services');
+  return;
+ }
+
+ setActivePanel(b.dataset.panel);
+}));
+
 document.querySelectorAll('[data-quick-panel]').forEach(b=>b.addEventListener('click',()=>setActivePanel(b.dataset.quickPanel)));
 document.querySelectorAll('[data-admin-panel]').forEach(b=>b.addEventListener('click',()=>{if(currentUser&&isAdmin)setActivePanel(b.dataset.adminPanel)}));
 document.querySelectorAll('[data-admin-back]').forEach(b=>b.addEventListener('click',()=>{if(currentUser&&isAdmin)setActivePanel('admin')}));
