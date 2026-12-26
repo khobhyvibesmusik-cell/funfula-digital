@@ -1231,8 +1231,8 @@ async function loadAdminReports(){
  if(!isAdmin)return;
  reportsArea.textContent='Loading reports...';
 
- const {data,error}=await supabase.from('opportunity_reports')
-  .select('id,user_id,opportunity_id,reason,details,status,admin_note,created_at')
+const {data,error}=await supabase.from('opportunity_reports')
+  .select('id,user_id,opportunity_id,reason,details,status,admin_note,created_at,opportunities(title)')
   .order('created_at',{ascending:false});
 
  reportsArea.replaceChildren();
@@ -1243,9 +1243,11 @@ async function loadAdminReports(){
   const card=document.createElement('div');
   card.className='admin-record-card';
 
-  const title=document.createElement('h3');
-  title.textContent='🚩 '+item.reason;
+ const title=document.createElement('h3');
+title.textContent='🚩 '+item.reason;
 
+const opportunity=document.createElement('p');
+opportunity.textContent='Opportunity: '+(item.opportunities?.title||'Unknown opportunity');
   const details=document.createElement('p');
   details.textContent=item.details||'No explanation provided.';
 
@@ -1286,7 +1288,7 @@ async function loadAdminReports(){
    loadAdminReports();
   });
 
-  card.append(title,details,user,date,select,note,save);
+  card.append(title,opportunity,details,user,date,select,note,save);
   reportsArea.append(card);
  });
 }
