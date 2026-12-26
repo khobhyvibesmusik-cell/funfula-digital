@@ -1031,9 +1031,14 @@ const reportsPanel=createExtraPanel(
  'reports-manager','Opportunity Reports Manager',
  'Review and manage reports submitted by members.'
 );
+
+const reportsSummary=document.createElement('div');
+reportsSummary.id='adminReportsSummary';
+
 const reportsArea=document.createElement('div');
 reportsArea.id='adminReportsList';
-reportsPanel.append(reportsArea);
+
+reportsPanel.append(reportsSummary,reportsArea);
 
 const analyticsPanel=createExtraPanel(
  'analytics','Platform Analytics',
@@ -1236,8 +1241,36 @@ const {data,error}=await supabase.from('opportunity_reports')
   .order('created_at',{ascending:false});
 
  reportsArea.replaceChildren();
- if(error){reportsArea.textContent='Reports could not be loaded.';console.error(error);return}
- if(!data.length){reportsArea.textContent='No reports have been submitted.';return}
+
+if(error){reportsArea.textContent='Reports could not be loaded.';console.error(error);return}
+
+const counts={
+ new:data.filter(item=>item.status==='new').length,
+ reviewing:data.filter(item=>item.status==='reviewing').length,
+ resolved:data.filter(item=>item.status==='resolved').length,
+ dismissed:data.filter(item=>item.status==='dismissed').length
+};
+
+reportsSummary.replaceChildren();
+
+Object.entries(counts).forEach(([status,count])=>{
+ const box=document.createElement('div');
+ box.className='admin-record-card';
+
+ const heading=document.createElement('h3');
+ heading.textContent=status.toUpperCase();
+
+ const number=document.createElement('p');
+ number.textContent=count;
+
+ box.append(heading,number);
+ reportsSummary.append(box);
+});
+
+if(!data.length){
+ reportsArea.textContent='No reports have been submitted.';
+ return;
+}
 
  data.forEach(item=>{
   const card=document.createElement('div');
