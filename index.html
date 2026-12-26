@@ -333,49 +333,6 @@ action="opportunities">Discover More →</button></div>
 <div class="step"><strong>03. Grow</strong><p>Learn and discover genuine opportunities.</p></div>
 </div>
 
-<div class="order-form-section">
-  <div class="heading">
-    <h2>Place a Service Order</h2>
-    <p>Tell us what you need. We'll contact you on WhatsApp to discuss your order.</p>
-  </div>
-
-  <form id="serviceOrderForm">
-    <div class="form-group">
-      <label for="serviceCustomerName">Full Name</label>
-      <input type="text" id="serviceCustomerName" required minlength="2" maxlength="100" placeholder="Enter your full name">
-    </div>
-
-    <div class="form-group">
-      <label for="serviceWhatsApp">WhatsApp Number</label>
-      <input type="tel" id="serviceWhatsApp" required minlength="7" maxlength="25" placeholder="e.g. 0241234567">
-    </div>
-
-    <div class="form-group">
-      <label for="serviceType">Choose a Service</label>
-      <select id="serviceType" required>
-        <option value="">Select a service</option>
-        <option value="Flyer & Poster Design">Flyer & Poster Design</option>
-        <option value="CV Preparation">CV Preparation</option>
-        <option value="Document Formatting">Document Formatting</option>
-        <option value="Website Creation">Website Creation</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="serviceDescription">Describe What You Need</label>
-      <textarea id="serviceDescription" required minlength="5" maxlength="2000" rows="5" placeholder="Explain the work you want us to do..."></textarea>
-    </div>
-
-    <div class="form-group">
-      <label for="serviceBudget">Your Budget (Optional)</label>
-      <input type="text" id="serviceBudget" maxlength="100" placeholder="e.g. GH₵50">
-    </div>
-
-    <button class="btn" id="serviceOrderButton" type="submit">Submit Service Request</button>
-    <p id="serviceOrderMessage" role="status"></p>
-  </form>
-</div>
-
 </section>
 
 <section class="feature page-view" id="services">
@@ -411,11 +368,55 @@ action="opportunities">Discover More →</button></div>
 
 <div class="card">
 <div class="emoji">💻</div>
+
 <h3>Website Creation</h3>
 <p>Simple professional websites for individuals, small businesses and brands.</p>
 <strong>Price: Request a quote</strong>
 </div>
 
+</div>
+
+<div class="order-form-section">
+  <div class="heading">
+    <h2>Place a Service Order</h2>
+    <p>Tell us what you need. We'll contact you on WhatsApp.</p>
+  </div>
+
+  <form id="serviceOrderForm">
+    <div class="form-group">
+      <label for="serviceCustomerName">Full Name</label>
+      <input type="text" id="serviceCustomerName" required minlength="2" maxlength="100" placeholder="Enter your full name">
+    </div>
+
+    <div class="form-group">
+      <label for="serviceWhatsApp">WhatsApp Number</label>
+      <input type="tel" id="serviceWhatsApp" required minlength="7" maxlength="25" placeholder="e.g. 0241234567">
+    </div>
+
+    <div class="form-group">
+      <label for="serviceType">Choose a Service</label>
+      <select id="serviceType" required>
+        <option value="">Select a service</option>
+        <option value="Flyer & Poster Design">Flyer & Poster Design</option>
+        <option value="CV Preparation">CV Preparation</option>
+        <option value="Document Formatting">Document Formatting</option>
+        <option value="Website Creation">Website Creation</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="serviceDescription">Describe What You Need</label>
+      <textarea id="serviceDescription" required minlength="5" maxlength="2000" rows="5" placeholder="Explain what you need..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="serviceBudget">Your Budget (Optional)</label>
+      <input type="text" id="serviceBudget" maxlength="100" placeholder="e.g. GH₵50">
+    </div>
+
+    <button class="btn" id="serviceOrderButton" type="submit">Submit Service Request</button>
+    <p id="serviceOrderMessage" role="status"></p>
+  </form>
 </div>
 
 </section>
@@ -596,14 +597,26 @@ function isDeadlineExpired(value){
 function verifiedTimestamp(value){return value?formatDate(value):'Date unavailable'}
 
 function showView(name){
- if(!['home','explore','about','account'].includes(name))name='home';
- if(currentUser&&name!=='account')name='account';
- document.querySelectorAll('.page-view').forEach(v=>v.classList.toggle('active-view',v.id===name));
- $('nav').classList.toggle('hidden',Boolean(currentUser));$('menuBtn').classList.toggle('hidden',Boolean(currentUser));
+ if(!['home','explore','about','services','account'].includes(name))name='home';
+
+if(currentUser&&!['account','services'].includes(name))name='account';
+
+ document.querySelectorAll('.page-view').forEach(v=>
+  v.classList.toggle('active-view',v.id===name)
+ );
+
+ $('nav').classList.toggle('hidden',Boolean(currentUser));
+ $('menuBtn').classList.toggle('hidden',Boolean(currentUser));
  $('nav').classList.remove('open');
- document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('nav-active',a.dataset.view===name));
- window.scrollTo({top:0,behavior:'auto'});history.replaceState(null,'','#'+name);
+
+ document.querySelectorAll('#nav a').forEach(a=>
+  a.classList.toggle('nav-active',a.dataset.view===name)
+ );
+
+ window.scrollTo({top:0,behavior:'auto'});
+ history.replaceState(null,'','#'+name);
 }
+
 document.querySelectorAll('[data-view]').forEach(link=>link.addEventListener('click',e=>{
  e.preventDefault();const dest=link.dataset.view;
  if(dest==='account'&&currentUser){showView('account');showDashboardMenu();return}
@@ -776,13 +789,7 @@ if(pendingPanel){
  pendingPanel=null;
  setActivePanel(dest);
 }else{
- const savedPanel=localStorage.getItem('funfula_last_panel_'+user.id);
-
- if(savedPanel){
-  setActivePanel(savedPanel);
- }else{
-  showDashboardMenu();
- }
+ showDashboardMenu();
 }
 }
 
@@ -801,9 +808,8 @@ function setActivePanel(name){
  const target=$('panel-'+name);
  if(!target)return;
 
- if(currentUser){
-  localStorage.setItem('funfula_last_panel_'+currentUser.id,name);
- }
+target.classList.remove('hidden');
+$('dashboardMenu').classList.add('hidden');
 
  target.classList.remove('hidden');
  $('dashboardMenu').classList.add('hidden');
@@ -871,6 +877,59 @@ $('profileForm').addEventListener('submit',async e=>{
   $('dashGreeting').textContent='Welcome, '+fullName+'!';$('overviewWelcome').textContent='Welcome, '+fullName+'!';updateProfileProgress(fullName,username,currentUser.email);
   await logActivity('profile_update','You updated your profile information.');output.textContent='Your profile has been updated successfully.';output.style.color='#83e6b4';
  }catch(err){output.textContent=err.message;output.style.color='#ff9999'}finally{button.disabled=false;button.textContent='Save Changes'}
+});
+
+/* FUNFULA SERVICE ORDERS */
+$('serviceOrderForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ const button=$('serviceOrderButton');
+ const output=$('serviceOrderMessage');
+
+ const customer_name=$('serviceCustomerName').value.trim();
+ const whatsapp=$('serviceWhatsApp').value.trim();
+ const service_type=$('serviceType').value;
+ const description=$('serviceDescription').value.trim();
+ const budget=$('serviceBudget').value.trim();
+
+ const allowedServices=[
+  'Flyer & Poster Design',
+  'CV Preparation',
+  'Document Formatting',
+  'Website Creation'
+ ];
+
+ if(!allowedServices.includes(service_type)){
+  output.textContent='Please select a valid service.';
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent='Submitting...';
+ output.textContent='';
+
+ try{
+  const {error}=await supabase.from('service_orders').insert({
+   customer_name,
+   whatsapp,
+   service_type,
+   description,
+   budget
+  });
+
+  if(error)throw error;
+
+  output.textContent='Your service request was submitted successfully. We will contact you on WhatsApp.';
+  output.style.color='#83e6b4';
+  $('serviceOrderForm').reset();
+
+ }catch(err){
+  output.textContent='Could not submit your request: '+err.message;
+  output.style.color='#ff9999';
+ }finally{
+  button.disabled=false;
+  button.textContent='Submit Service Request';
+ }
 });
 
 /* MEMBER ANNOUNCEMENTS */
