@@ -315,9 +315,14 @@ footer .logo{margin-bottom:8px}
 <div class="cards">
 <div class="card"><div class="emoji">🎬</div><h3>Entertainment</h3><p>Discover interesting content, videos and digital entertainment.</p><button class="btn small-btn" type="button" data-member-action="tools">Explore Content →</button></div>
 <div class="card"><div class="emoji">🛠️</div><h3>Digital Tools</h3><p>Explore useful online tools for everyday tasks.</p><button class="btn small-btn" type="button" data-member-action="tools">Open Digital Tools →</button></div>
-<div class="card"><div class="emoji">🌍</div><h3>Discover</h3><p>Find interesting websites, services and new ideas.</p><button class="btn small-btn" type="button" data-member-action="opportunities">Discover More →</button></div>
+<div class="card"><div class="emoji">🌍</div><h3>Discover</h3><p>Find interesting websites, services and new ideas.</p><button class="btn small-btn" type="button" data-member-
+action="opportunities">Discover More →</button></div>
 <div class="card"><div class="emoji">💡</div><h3>Opportunities</h3><p>Explore genuine opportunities and useful resources.</p><button class="btn small-btn" type="button" data-member-action="opportunities">View Opportunities →</button></div>
+
+<div class="card"><div class="emoji">💼</div><h3>Digital Services</h3><p>Get help with flyer designs, CV preparation, document formatting and website creation.</p><p><strong>Professional digital solutions in one place.</strong></p><button class="btn small-btn" type="button" data-view="services">Explore Services →</button></div>
+
 </div>
+
 </section>
 <section class="feature page-view" id="about">
 <a href="#home" class="back-home" data-view="home">← Back to Home</a>
@@ -327,7 +332,94 @@ footer .logo{margin-bottom:8px}
 <div class="step"><strong>02. Explore</strong><p>Find things that interest you.</p></div>
 <div class="step"><strong>03. Grow</strong><p>Learn and discover genuine opportunities.</p></div>
 </div>
+
+<div class="order-form-section">
+  <div class="heading">
+    <h2>Place a Service Order</h2>
+    <p>Tell us what you need. We'll contact you on WhatsApp to discuss your order.</p>
+  </div>
+
+  <form id="serviceOrderForm">
+    <div class="form-group">
+      <label for="serviceCustomerName">Full Name</label>
+      <input type="text" id="serviceCustomerName" required minlength="2" maxlength="100" placeholder="Enter your full name">
+    </div>
+
+    <div class="form-group">
+      <label for="serviceWhatsApp">WhatsApp Number</label>
+      <input type="tel" id="serviceWhatsApp" required minlength="7" maxlength="25" placeholder="e.g. 0241234567">
+    </div>
+
+    <div class="form-group">
+      <label for="serviceType">Choose a Service</label>
+      <select id="serviceType" required>
+        <option value="">Select a service</option>
+        <option value="Flyer & Poster Design">Flyer & Poster Design</option>
+        <option value="CV Preparation">CV Preparation</option>
+        <option value="Document Formatting">Document Formatting</option>
+        <option value="Website Creation">Website Creation</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="serviceDescription">Describe What You Need</label>
+      <textarea id="serviceDescription" required minlength="5" maxlength="2000" rows="5" placeholder="Explain the work you want us to do..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="serviceBudget">Your Budget (Optional)</label>
+      <input type="text" id="serviceBudget" maxlength="100" placeholder="e.g. GH₵50">
+    </div>
+
+    <button class="btn" id="serviceOrderButton" type="submit">Submit Service Request</button>
+    <p id="serviceOrderMessage" role="status"></p>
+  </form>
+</div>
+
 </section>
+
+<section class="feature page-view" id="services">
+<a href="#home" class="back-home" data-view="home">← Back to Home</a>
+
+<div class="heading">
+<h2>FUNFULA DIGITAL Services</h2>
+<p>Professional digital solutions to help individuals and businesses grow.</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="emoji">🎨</div>
+<h3>Flyer & Poster Design</h3>
+<p>Professional promotional flyers for businesses, events and social media.</p>
+<strong>Price: From GH₵30</strong>
+</div>
+
+<div class="card">
+<div class="emoji">📄</div>
+<h3>CV Preparation</h3>
+<p>Professional CV formatting and preparation to help present your experience clearly.</p>
+<strong>Price: From GH₵30</strong>
+</div>
+
+<div class="card">
+<div class="emoji">📝</div>
+<h3>Document Formatting</h3>
+<p>Clean and professional formatting for documents and other written materials.</p>
+<strong>Price: From GH₵20</strong>
+</div>
+
+<div class="card">
+<div class="emoji">💻</div>
+<h3>Website Creation</h3>
+<p>Simple professional websites for individuals, small businesses and brands.</p>
+<strong>Price: Request a quote</strong>
+</div>
+
+</div>
+
+</section>
+
 <section class="account-section page-view" id="account">
 <div id="authForms">
 <div class="heading"><h2>Join FUNFULA</h2><p>Create an account or sign in to access member features.</p></div>
