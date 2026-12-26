@@ -1387,11 +1387,25 @@ loadNotifications=async function(){
 };
 
 /* Admin: send a notification to all registered members */
+
 async function broadcastOpportunityNotification(title,message){
- if(!currentUser||!isAdmin)return;
+ if(!currentUser||!isAdmin){
+  alert('Notification stopped: Admin session not detected.');
+  return;
+ }
+
  const {data,error}=await supabase.from('profiles').select('id');
- if(error){console.error('Could not retrieve members for notifications:',error);return}
- if(!data?.length)return;
+
+ if(error){
+  alert('Could not retrieve members: '+error.message);
+  console.error(error);
+  return;
+ }
+
+ if(!data?.length){
+  alert('No registered member profiles were found.');
+  return;
+ }
 
  const rows=data.map(member=>({
   user_id:member.id,
@@ -1399,8 +1413,18 @@ async function broadcastOpportunityNotification(title,message){
   message,
   notification_type:'opportunity'
  }));
- const {error:insertError}=await supabase.from('member_notifications').insert(rows);
- if(insertError)console.error('Notification broadcast failed:',insertError);
+
+ const {error:insertError}=await supabase
+  .from('member_notifications')
+  .insert(rows);
+
+ if(insertError){
+  alert('Notification database error: '+insertError.message);
+  console.error(insertError);
+  return;
+ }
+
+ alert('SUCCESS! Notifications saved for '+rows.length+' member(s).');
 }
 
 /* Refresh saved items and notifications when opening their panels */
