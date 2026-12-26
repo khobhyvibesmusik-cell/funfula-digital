@@ -184,6 +184,108 @@ footer .logo{margin-bottom:8px}
  .opportunity-toolbar{grid-template-columns:1fr}.admin-section-grid{grid-template-columns:1fr}
 }
 @media(max-width:380px){.quick-grid{grid-template-columns:1fr}}
+
+/* PROFESSIONAL REPORTS MANAGER */
+
+#adminReportsSummary{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:12px;
+ margin:20px 0;
+}
+
+#adminReportsSummary .admin-record-card{
+ margin:0;
+ padding:16px;
+ border-radius:12px;
+ background:var(--surface2);
+}
+
+#adminReportsSummary h3{
+ font-size:13px;
+ margin-bottom:8px;
+ color:#b39aff;
+}
+
+#adminReportsSummary p{
+ font-size:25px;
+ font-weight:700;
+ color:#fff;
+ margin:0;
+}
+
+#adminReportsFilters{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ flex-wrap:nowrap;
+ padding:5px 0 14px;
+ margin-bottom:12px;
+}
+
+#adminReportsFilters button{
+ flex:0 0 auto;
+ padding:10px 16px;
+ border-radius:9px;
+ font-size:13px;
+}
+
+#adminReportsList .admin-record-card{
+ margin:14px 0;
+ padding:20px;
+ border-radius:14px;
+ background:var(--surface2);
+ border:1px solid #344768;
+}
+
+#adminReportsList h3{
+ font-size:17px;
+ margin-bottom:12px;
+}
+
+#adminReportsList p{
+ font-size:14px;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+
+#adminReportsList select,
+#adminReportsList textarea{
+ width:100%;
+ display:block;
+ margin:14px 0;
+ border-radius:10px;
+}
+
+#adminReportsList textarea{
+ min-height:100px;
+ resize:vertical;
+}
+
+#adminReportsList .btn{
+ margin-top:8px;
+ min-width:145px;
+}
+
+@media(max-width:600px){
+ #adminReportsSummary{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+ }
+
+ #adminReportsSummary .admin-record-card{
+  padding:13px;
+ }
+
+ #adminReportsSummary p{
+  font-size:22px;
+ }
+
+ #adminReportsList .admin-record-card{
+  padding:16px;
+ }
+}
+
 </style>
 </head>
 <body>
