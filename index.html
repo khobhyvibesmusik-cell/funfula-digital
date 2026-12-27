@@ -688,7 +688,7 @@ action="opportunities">Discover More →</button></div>
 
 <div class="order-form-section">
   <div class="heading">
-    <h2>Place a Service Order</h2>
+    <h2 id="serviceOrderHeading">Place a Service Order</h2>
     <p>Tell us what you need. We'll contact you on WhatsApp.</p>
   </div>
 
@@ -1612,6 +1612,9 @@ document.querySelectorAll('.service-choice').forEach(card => {
   const serviceSelect = $('serviceType');
 
   if(!selectedService || !serviceSelect)return;
+
+$('serviceOrderHeading').textContent =
+ 'Placing an order for: ' + selectedService;
 
   Array.from(serviceSelect.options).forEach(option => {
    option.hidden = option.value !== '' &&
