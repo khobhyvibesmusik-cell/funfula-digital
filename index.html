@@ -881,7 +881,7 @@ document.getElementById('publicClear').addEventListener('click',()=>{
 
 })();
 
-/* FUNFULA PASSWORD GENERATOR */
+/* FUNFULA PRIVATE PASSWORD GENERATOR */
 
 (function(){
 
@@ -890,6 +890,18 @@ document.getElementById('publicClear').addEventListener('click',()=>{
   const output = document.getElementById('publicPasswordOutput');
 
   if(!lengthInput || !button || !output) return;
+
+  function clearPassword(){
+    output.textContent = 'Your generated password will appear here.';
+  }
+
+  // Clear whenever the page loads or is restored.
+  clearPassword();
+
+  window.addEventListener('pageshow', clearPassword);
+
+  // Clear when the user leaves the website.
+  window.addEventListener('pagehide', clearPassword);
 
   button.addEventListener('click',()=>{
 
