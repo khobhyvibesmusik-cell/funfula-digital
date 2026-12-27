@@ -2780,6 +2780,21 @@ function selectDataNetwork(network) {
   document.getElementById('dataNetworkHeading').textContent =
     network + ' Data Packages';
 
+  document.getElementById('dataPackage').value = '';
+  document.getElementById('dataRecipient').value = '';
+  document.getElementById('dataOrderPreview').textContent = '';
+
+  document.getElementById('dataShopArea').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+}
+
+  selectedDataNetwork = network;
+
+  document.getElementById('dataNetworkHeading').textContent =
+    network + ' Data Packages';
+
   document.getElementById('dataOrderPreview').textContent = '';
 
   document.getElementById('dataShopArea').scrollIntoView({
