@@ -652,32 +652,36 @@ action="opportunities">Discover More →</button></div>
 
 <div class="cards">
 
-<div class="card">
+<div class="card service-choice" data-service="flyer" role="button" tabindex="0">
 <div class="emoji">🎨</div>
 <h3>Flyer & Poster Design</h3>
 <p>Professional promotional flyers for businesses, events and social media.</p>
 <strong>Price: From GH₵50</strong>
+<p>Click to order →</p>
 </div>
 
-<div class="card">
+<div class="card service-choice" data-service="cv" role="button" tabindex="0">
 <div class="emoji">📄</div>
 <h3>CV Preparation</h3>
 <p>Professional CV formatting and preparation to help present your experience clearly.</p>
 <strong>Price: From GH₵40</strong>
+<p>Click to order →</p>
 </div>
 
-<div class="card">
+<div class="card service-choice" data-service="document" role="button" tabindex="0">
 <div class="emoji">📝</div>
 <h3>Document Formatting</h3>
 <p>Clean and professional formatting for documents and other written materials.</p>
 <strong>Price: Request a quote</strong>
+<p>Click to order →</p>
 </div>
 
-<div class="card">
+<div class="card service-choice" data-service="website" role="button" tabindex="0">
 <div class="emoji">💻</div>
 <h3>Website Creation</h3>
 <p>Simple professional websites for individuals, small businesses and brands.</p>
 <strong>Price: From GH₵300</strong>
+<p>Click to order →</p>
 </div>
 
 </div>
@@ -1590,6 +1594,51 @@ $('profileForm').addEventListener('submit',async e=>{
 });
 
 /* FUNFULA SERVICE ORDERS */
+
+/* SERVICE CARD CLICK AND PACKAGE FILTER */
+
+const servicePackages = {
+ flyer: 'Flyer & Poster Design',
+ cv: 'CV ',
+ document: 'Document Formatting',
+ website: 'Website Creation'
+};
+
+document.querySelectorAll('.service-choice').forEach(card => {
+
+ function chooseService(){
+
+  const selectedService = servicePackages[card.dataset.service];
+  const serviceSelect = $('serviceType');
+
+  if(!selectedService || !serviceSelect)return;
+
+  Array.from(serviceSelect.options).forEach(option => {
+   option.hidden = option.value !== '' &&
+    !option.value.startsWith(selectedService);
+  });
+
+  serviceSelect.value = '';
+
+  $('serviceOrderForm').scrollIntoView({
+   behavior:'smooth',
+   block:'start'
+  });
+
+  serviceSelect.focus({preventScroll:true});
+ }
+
+ card.addEventListener('click',chooseService);
+
+ card.addEventListener('keydown',e=>{
+  if(e.key === 'Enter' || e.key === ' '){
+   e.preventDefault();
+   chooseService();
+  }
+ });
+
+});
+
 $('serviceOrderForm').addEventListener('submit',async e=>{
  e.preventDefault();
 
