@@ -881,6 +881,43 @@ document.getElementById('publicClear').addEventListener('click',()=>{
 
 })();
 
+/* FUNFULA PASSWORD GENERATOR */
+
+(function(){
+
+  const lengthInput = document.getElementById('publicPasswordLength');
+  const button = document.getElementById('publicGeneratePassword');
+  const output = document.getElementById('publicPasswordOutput');
+
+  if(!lengthInput || !button || !output) return;
+
+  button.addEventListener('click',()=>{
+
+    const length = Number(lengthInput.value);
+
+    if(!Number.isInteger(length) || length < 8 || length > 32){
+      output.textContent = 'Choose a length between 8 and 32.';
+      return;
+    }
+
+    const characters =
+      'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+
+    const randomValues = new Uint32Array(length);
+    crypto.getRandomValues(randomValues);
+
+    let password = '';
+
+    for(let i = 0; i < length; i++){
+      password += characters[randomValues[i] % characters.length];
+    }
+
+    output.textContent = password;
+
+  });
+
+})();
+
 /* FUNFULA TEXT CLEANER */
 
 (function(){
