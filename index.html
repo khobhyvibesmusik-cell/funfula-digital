@@ -1603,12 +1603,17 @@ $('serviceOrderForm').addEventListener('submit',async e=>{
  const description=$('serviceDescription').value.trim();
  const budget=$('serviceBudget').value.trim();
 
- const allowedServices=[
-  'Flyer & Poster Design',
-  'CV Preparation',
-  'Document Formatting',
-  'Website Creation'
- ];
+const allowedServices=[
+  'Flyer & Poster Design - Standard (GH₵50)',
+  'Flyer & Poster Design - Premium (GH₵70)',
+  'CV Preparation - Basic (GH₵40)',
+  'CV Preparation - Professional (GH₵60)',
+  'CV Writing & Design (GH₵80)',
+  'Document Formatting - Custom Quote',
+  'Website Creation - Basic (GH₵300)',
+  'Website Creation - Standard (GH₵600)',
+  'Website Creation - Professional (GH₵1000+)'
+];
 
  if(!allowedServices.includes(service_type)){
   output.textContent='Please select a valid service.';
