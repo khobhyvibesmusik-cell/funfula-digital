@@ -1257,12 +1257,34 @@ document.querySelectorAll('[data-view]').forEach(link=>link.addEventListener('cl
 $('brandLink').addEventListener('click',e=>{e.preventDefault();if(currentUser){showView('account');showDashboardMenu()}else showView('home')});
 $('menuBtn').addEventListener('click',()=>$('nav').classList.toggle('open'));
 
-document.querySelectorAll('[data-member-action]').forEach(button=>button.addEventListener('click',()=>{
- const dest=button.dataset.memberAction;
- if(!['tools','opportunities'].includes(dest))return;
- if(currentUser){showView('account');setActivePanel(dest);return}
- pendingPanel=dest;showView('account');$('accessMessage').textContent='Create a free account or sign in to use this member feature.';$('accessMessage').style.color='#c5adff';setMode(true);
-}));
+/* FUNFULA PUBLIC EXPLORE NAVIGATION */
+
+document.querySelectorAll('[data-member-action]').forEach(button => {
+
+ button.addEventListener('click', () => {
+
+  const dest = button.dataset.memberAction;
+
+  if(!['tools','opportunities'].includes(dest)) return;
+
+  if(currentUser){
+   showView('account');
+   setActivePanel(dest);
+   return;
+  }
+
+  showView('account');
+
+  $('accessMessage').textContent =
+   'Create a free account or sign in to use this member feature.';
+
+  $('accessMessage').style.color = '#c5adff';
+
+  setMode(true);
+
+ });
+
+});
 
 function showMessage(text,error=false){$('message').textContent=text;$('message').style.color=error?'#ff9999':'#83e6b4'}
 function showAdminMessage(text,error=false){$('adminMessage').textContent=text;$('adminMessage').style.color=error?'#ff9999':'#83e6b4'}
