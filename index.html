@@ -1734,12 +1734,21 @@ $('profileForm').addEventListener('submit',async e=>{
 
 /* SERVICE CARD CLICK AND PACKAGE FILTER */
 
+/* FUNFULA SERVICE SELECTION AND PACKAGE FILTER */
+
 const servicePackages = {
  flyer: 'Flyer & Poster Design',
  cv: 'CV Preparation',
  document: 'Document Formatting',
  website: 'Website Creation'
 };
+
+const allServiceOptions = Array.from(
+ $('serviceType').options
+).map(option => ({
+ value: option.value,
+ text: option.textContent
+}));
 
 document.querySelectorAll('.service-choice').forEach(card => {
 
@@ -1753,9 +1762,19 @@ document.querySelectorAll('.service-choice').forEach(card => {
   $('serviceOrderHeading').textContent =
    'Placing an order for: ' + selectedService;
 
-  Array.from(serviceSelect.options).forEach(option => {
-   option.hidden = option.value !== '' &&
-    !option.value.startsWith(selectedService);
+  serviceSelect.replaceChildren();
+
+  allServiceOptions.forEach(item => {
+
+   if(item.value === '' || item.value.startsWith(selectedService)){
+
+    const option = document.createElement('option');
+    option.value = item.value;
+    option.textContent = item.text;
+
+    serviceSelect.appendChild(option);
+   }
+
   });
 
   serviceSelect.value = '';
@@ -1764,8 +1783,6 @@ document.querySelectorAll('.service-choice').forEach(card => {
   $('serviceOrderMessage').style.color = '';
 
   showView('service-order');
-
- 
  }
 
  card.addEventListener('click',chooseService);
