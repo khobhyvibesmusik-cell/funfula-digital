@@ -1322,22 +1322,6 @@ function showView(name){
  history.replaceState(null,'','#'+name);
 }
 
- document.querySelectorAll('.page-view').forEach(v=>
-  v.classList.toggle('active-view',v.id===name)
- );
-
- $('nav').classList.toggle('hidden',Boolean(currentUser));
- $('menuBtn').classList.toggle('hidden',Boolean(currentUser));
- $('nav').classList.remove('open');
-
- document.querySelectorAll('#nav a').forEach(a=>
-  a.classList.toggle('nav-active',a.dataset.view===name)
- );
-
- window.scrollTo({top:0,behavior:'auto'});
- history.replaceState(null,'','#'+name);
-}
-
 document.querySelectorAll('[data-view]').forEach(link=>link.addEventListener('click',e=>{
  e.preventDefault();const dest=link.dataset.view;
  if(dest==='account'&&currentUser){showView('account');showDashboardMenu();return}
