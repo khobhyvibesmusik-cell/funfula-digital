@@ -685,7 +685,9 @@ footer .logo{margin-bottom:8px}
 
 </section>
 
+<!-- FUNFULA DIGITAL SERVICES GALLERY -->
 <section class="feature page-view" id="services">
+
 <a href="#home" class="back-home" data-view="home">← Back to Home</a>
 
 <div class="heading">
@@ -728,28 +730,37 @@ footer .logo{margin-bottom:8px}
 </div>
 
 </div>
+</section>
+
+
+<!-- FUNFULA DIGITAL SERVICE ORDER PAGE -->
+<section class="feature page-view" id="service-order">
+
+<a href="#services" class="back-home" data-view="services">← Back to Services</a>
 
 <div class="order-form-section">
-  <div class="heading">
-    <h2 id="serviceOrderHeading">Place a Service Order</h2>
-    <p>Tell us what you need. We'll contact you on WhatsApp.</p>
-  </div>
 
-  <form id="serviceOrderForm">
-    <div class="form-group">
-      <label for="serviceCustomerName">Full Name</label>
-      <input type="text" id="serviceCustomerName" required minlength="2" maxlength="100" placeholder="Enter your full name">
-    </div>
+<div class="heading">
+<h2 id="serviceOrderHeading">Place a Service Order</h2>
+<p>Tell us what you need. We'll contact you on WhatsApp.</p>
+</div>
 
-    <div class="form-group">
-      <label for="serviceWhatsApp">WhatsApp Number</label>
-      <input type="tel" id="serviceWhatsApp" required minlength="7" maxlength="25" placeholder="e.g. 0241234567">
-    </div>
+<form id="serviceOrderForm">
 
-    <div class="form-group">
-      <label for="serviceType">Choose a Service</label>
-      <select id="serviceType" required>
-      <option value="">Select a service package</option>
+<div class="form-group">
+<label for="serviceCustomerName">Full Name</label>
+<input type="text" id="serviceCustomerName" required minlength="2" maxlength="100" placeholder="Enter your full name">
+</div>
+
+<div class="form-group">
+<label for="serviceWhatsApp">WhatsApp Number</label>
+<input type="tel" id="serviceWhatsApp" required minlength="7" maxlength="25" placeholder="e.g. 0241234567">
+</div>
+
+<div class="form-group">
+<label for="serviceType">Choose a Service</label>
+<select id="serviceType" required>
+<option value="">Select a service package</option>
 
 <option value="Flyer & Poster Design - Standard (GH₵50)">Flyer Design - Standard — GH₵50</option>
 <option value="Flyer & Poster Design - Premium (GH₵70)">Flyer Design - Premium — GH₵70</option>
@@ -763,24 +774,26 @@ footer .logo{margin-bottom:8px}
 <option value="Website Creation - Basic (GH₵300)">Basic Website — GH₵300</option>
 <option value="Website Creation - Standard (GH₵600)">Standard Website — GH₵600</option>
 <option value="Website Creation - Professional (GH₵1000+)">Professional Website — GH₵1,000+</option>
-      </select>
-    </div>
 
-    <div class="form-group">
-      <label for="serviceDescription">Describe What You Need</label>
-      <textarea id="serviceDescription" required minlength="5" maxlength="2000" rows="5" placeholder="Explain what you need..."></textarea>
-    </div>
-
-    <div class="form-group">
-      <label for="serviceBudget">Your Budget (Optional)</label>
-      <input type="text" id="serviceBudget" maxlength="100" placeholder="e.g. GH₵50">
-    </div>
-
-    <button class="btn" id="serviceOrderButton" type="submit">Submit Service Request</button>
-    <p id="serviceOrderMessage" role="status"></p>
-  </form>
+</select>
 </div>
 
+<div class="form-group">
+<label for="serviceDescription">Describe What You Need</label>
+<textarea id="serviceDescription" required minlength="5" maxlength="2000" rows="5" placeholder="Explain what you need..."></textarea>
+</div>
+
+<div class="form-group">
+<label for="serviceBudget">Your Budget (Optional)</label>
+<input type="text" id="serviceBudget" maxlength="100" placeholder="e.g. GH₵50">
+</div>
+
+<button class="btn" id="serviceOrderButton" type="submit">Submit Service Request</button>
+
+<p id="serviceOrderMessage" role="status"></p>
+
+</form>
+</div>
 </section>
 
 <!-- FUNFULA DATA SHOP -->
@@ -1199,7 +1212,7 @@ function verifiedTimestamp(value){return value?formatDate(value):'Date unavailab
 
 function showView(name){
 
- if(!['home','explore','shop','about','services','account','discover'].includes(name)){
+ if(!['home','explore','shop','about','services','service-order','account','discover'].includes(name)){
   name='home';
  }
 
@@ -1719,9 +1732,11 @@ $('profileForm').addEventListener('submit',async e=>{
 
 /* SERVICE CARD CLICK AND PACKAGE FILTER */
 
+/* SERVICE CARD CLICK AND PACKAGE FILTER */
+
 const servicePackages = {
  flyer: 'Flyer & Poster Design',
- cv: 'CV ',
+ cv: 'CV Preparation',
  document: 'Document Formatting',
  website: 'Website Creation'
 };
@@ -1735,8 +1750,8 @@ document.querySelectorAll('.service-choice').forEach(card => {
 
   if(!selectedService || !serviceSelect)return;
 
-$('serviceOrderHeading').textContent =
- 'Placing an order for: ' + selectedService;
+  $('serviceOrderHeading').textContent =
+   'Placing an order for: ' + selectedService;
 
   Array.from(serviceSelect.options).forEach(option => {
    option.hidden = option.value !== '' &&
@@ -1745,10 +1760,10 @@ $('serviceOrderHeading').textContent =
 
   serviceSelect.value = '';
 
-  $('serviceOrderForm').scrollIntoView({
-   behavior:'smooth',
-   block:'start'
-  });
+  $('serviceOrderMessage').textContent = '';
+  $('serviceOrderMessage').style.color = '';
+
+  showView('service-order');
 
   serviceSelect.focus({preventScroll:true});
  }
