@@ -877,6 +877,9 @@ Review Sample Order
   <button type="button" data-slide-panel="announcements">📢 Announcements</button>
   <button type="button" data-slide-panel="tools">🛠️ Digital Tools</button>
   <button type="button" data-slide-panel="services">💼 Digital Services</button>
+
+<button type="button" data-slide-panel="shop">📶 Data Shop</button>
+
   <button type="button" data-slide-panel="opportunities">💡 Opportunities</button>
   <button type="button" data-slide-panel="notifications">🔔 Notifications</button>
   <button type="button" data-slide-panel="activity">📜 Activity History</button>
@@ -1595,6 +1598,14 @@ document.querySelectorAll('[data-slide-panel]').forEach(button=>{
   if(name==='admin'&&!isAdmin)return;
 
   closeMemberMenu();
+
+if(name==='shop'){
+   saveDashboardLocation('shop');
+   $('dashboardContent').classList.add('hidden');
+   $('dashboardMenu').classList.add('hidden');
+   showView('shop');
+   return;
+  }
 
   if(name==='services'){
    saveDashboardLocation('services');
