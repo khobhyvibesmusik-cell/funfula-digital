@@ -819,6 +819,35 @@ document.getElementById('publicClear').addEventListener('click',()=>{
   updatePublicText();
 });
 
+/* FUNFULA WORD COUNTER */
+
+(function(){
+
+  const countText = document.getElementById('publicCountText');
+  const countOutput = document.getElementById('publicCountOutput');
+
+  if(!countText || !countOutput) return;
+
+  function countWords(){
+
+    const text = countText.value.trim();
+
+    const words = text ? text.split(/\s+/).length : 0;
+    const characters = countText.value.length;
+    const paragraphs = text ? text.split(/\n\s*\n/).length : 0;
+
+    countOutput.textContent =
+      'Words: ' + words +
+      ' | Characters: ' + characters +
+      ' | Paragraphs: ' + paragraphs;
+  }
+
+  countText.addEventListener('input', countWords);
+
+  countWords();
+
+})();
+
 /* FUNFULA TEXT CLEANER */
 
 (function(){
