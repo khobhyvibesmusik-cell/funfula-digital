@@ -1158,9 +1158,9 @@ function isDeadlineExpired(value){
 function verifiedTimestamp(value){return value?formatDate(value):'Date unavailable'}
 
 function showView(name){
- if(!['home','explore','about','services','account'].includes(name))name='home';
+ if(!['home','explore','shop','about','services','account'].includes(name))name='home';
 
-if(currentUser&&!['account','services'].includes(name))name='account';
+ if(currentUser&&!['account','services','shop'].includes(name))name='account';
 
  document.querySelectorAll('.page-view').forEach(v=>
   v.classList.toggle('active-view',v.id===name)
