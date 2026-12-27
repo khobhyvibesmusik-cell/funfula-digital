@@ -768,98 +768,56 @@ footer .logo{margin-bottom:8px}
 <script>
 /* FUNFULA TEXT CONVERTER */
 
-(function(){
+const publicText = document.getElementById('publicText');
+const publicTextOutput = document.getElementById('publicTextOutput');
+const publicWordCount = document.getElementById('publicWordCount');
 
- const publicText = document.getElementById('publicText');
- const publicTextOutput = document.getElementById('publicTextOutput');
- const publicWordCount = document.getElementById('publicWordCount');
+function updatePublicText(){
+  const text = publicText.value;
+  const words = text.trim()
+    ? text.trim().split(/\s+/).length
+    : 0;
 
- if(!publicText || !publicTextOutput || !publicWordCount){
-   console.error('FUNFULA Text Converter: required elements missing.');
-   return;
- }
-
- function updatePublicText(){
-   const text = publicText.value;
-   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-
-   publicWordCount.textContent =
-     'Words: ' + words + ' | Characters: ' + text.length;
- }
-
- publicText.addEventListener('input', updatePublicText);
-
- const upper = document.getElementById('publicUpper');
- const lower = document.getElementById('publicLower');
- const title = document.getElementById('publicTitle');
- const copy = document.getElementById('publicCopy');
- const clear = document.getElementById('publicClear');
-
- if(upper) upper.addEventListener('click',()=>{
-   publicText.value = publicText.value.toUpperCase();
-   publicTextOutput.textContent = publicText.value;
-   updatePublicText();
- });
-
- if(lower) lower.addEventListener('click',()=>{
-   publicText.value = publicText.value.toLowerCase();
-   publicTextOutput.textContent = publicText.value;
-   updatePublicText();
- });
-
- if(title) title.addEventListener('click',()=>{
-   publicText.value = publicText.value.toLowerCase()
-     .replace(/\b\w/g, letter => letter.toUpperCase());
-   publicTextOutput.textContent = publicText.value;
-   updatePublicText();
- });
-
- if(copy) copy.addEventListener('click',async()=>{
-   try{
-     await navigator.clipboard.writeText(publicText.value);
-     publicTextOutput.textContent = 'Text copied successfully!';
-   }catch(error){
-     publicTextOutput.textContent =
-       'Copy unavailable. Please copy manually.';
-   }
- });
-
- if(clear) clear.addEventListener('click',()=>{
-   publicText.value = '';
-   publicTextOutput.textContent = 'Your result will appear here.';
-   updatePublicText();
- });
-
-})();
-
-/* FUNFULA WORD COUNTER */
-
-const countText = document.getElementById('publicCountText');
-const countOutput = document.getElementById('publicCountOutput');
-
-if(countText && countOutput){
-
-  countText.addEventListener('input',()=>{
-
-    const text = countText.value;
-
-    const words = text.trim()
-      ? text.trim().split(/\s+/).length
-      : 0;
-
-    const paragraphs = text.trim()
-      ? text.trim().split(/\n\s*\n/).length
-      : 0;
-
-    countOutput.textContent =
-      'Words: ' + words +
-      ' | Characters: ' + text.length +
-      ' | Paragraphs: ' + paragraphs;
-
-  });
-
+  publicWordCount.textContent =
+    'Words: ' + words + ' | Characters: ' + text.length;
 }
 
+publicText.addEventListener('input', updatePublicText);
+
+document.getElementById('publicUpper').addEventListener('click',()=>{
+  publicText.value = publicText.value.toUpperCase();
+  publicTextOutput.textContent = publicText.value;
+  updatePublicText();
+});
+
+document.getElementById('publicLower').addEventListener('click',()=>{
+  publicText.value = publicText.value.toLowerCase();
+  publicTextOutput.textContent = publicText.value;
+  updatePublicText();
+});
+
+document.getElementById('publicTitle').addEventListener('click',()=>{
+  publicText.value = publicText.value.toLowerCase()
+    .replace(/\b\w/g, letter => letter.toUpperCase());
+  publicTextOutput.textContent = publicText.value;
+  updatePublicText();
+});
+
+document.getElementById('publicCopy').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(publicText.value);
+    publicTextOutput.textContent = 'Text copied successfully!';
+  }catch(error){
+    publicTextOutput.textContent =
+      'Copy unavailable. Please copy the text manually.';
+  }
+});
+
+document.getElementById('publicClear').addEventListener('click',()=>{
+  publicText.value = '';
+  publicTextOutput.textContent = 'Your result will appear here.';
+  updatePublicText();
+});
 </script>
 
 <!-- FUNFULA DIGITAL SERVICES GALLERY -->
