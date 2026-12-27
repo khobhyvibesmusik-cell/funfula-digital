@@ -2790,19 +2790,6 @@ function selectDataNetwork(network) {
   });
 }
 
-  selectedDataNetwork = network;
-
-  document.getElementById('dataNetworkHeading').textContent =
-    network + ' Data Packages';
-
-  document.getElementById('dataOrderPreview').textContent = '';
-
-  document.getElementById('dataShopArea').scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
-  });
-}
-
 function previewDataOrder() {
   const packageSize = document.getElementById('dataPackage').value;
   const recipient = document.getElementById('dataRecipient').value.trim();
