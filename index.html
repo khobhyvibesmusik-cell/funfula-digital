@@ -848,6 +848,39 @@ document.getElementById('publicClear').addEventListener('click',()=>{
 
 })();
 
+/* FUNFULA PERCENTAGE CALCULATOR */
+
+(function(){
+
+  const percent = document.getElementById('publicPercent');
+  const number = document.getElementById('publicNumber');
+  const button = document.getElementById('publicCalculate');
+  const output = document.getElementById('publicPercentOutput');
+
+  if(!percent || !number || !button || !output) return;
+
+  button.addEventListener('click',()=>{
+
+    const p = Number(percent.value);
+    const n = Number(number.value);
+
+    if(percent.value === '' || number.value === ''){
+      output.textContent = 'Please enter both values.';
+      return;
+    }
+
+    const result = (p / 100) * n;
+
+    output.textContent =
+      p + '% of ' + n + ' = ' +
+      result.toLocaleString(undefined,{
+        maximumFractionDigits: 2
+      });
+
+  });
+
+})();
+
 /* FUNFULA TEXT CLEANER */
 
 (function(){
