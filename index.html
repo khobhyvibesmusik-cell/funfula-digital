@@ -596,16 +596,21 @@ footer .logo{margin-bottom:8px}
 </style>
 </head>
 <body>
+
 <header>
-<a href="#account" class="logo" id="brandLink">FUNFULA DIGITAL</a>
-<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-<nav id="nav">
-<a href="#home" data-view="home">Home</a>
-<a href="#explore" data-view="explore">Explore</a>
-<a href="#about" data-view="about">About</a>
-<a href="#account" data-view="account">Account</a>
-</nav>
+  <a href="#account" class="logo" id="brandLink">FUNFULA DIGITAL</a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+  <nav id="nav">
+    <a href="#home" data-view="home">Home</a>
+    <a href="#explore" data-view="explore">Explore</a>
+    <a href="#shop" data-view="shop">Data Shop</a>
+    <a href="#about" data-view="about">About</a>
+    <a href="#account" data-view="account">Account</a>
+  </nav>
 </header>
+
 <main>
 <section class="hero page-view active-view" id="home">
 <span class="hero-label">WELCOME TO FUNFULA DIGITAL</span>
@@ -739,6 +744,74 @@ action="opportunities">Discover More →</button></div>
 </div>
 
 </section>
+
+<!-- FUNFULA DATA SHOP -->
+<section class="feature page-view" id="shop">
+
+<a href="#home" class="back-home" data-view="home">← Back to Home</a>
+
+<div class="heading">
+<h2>FUNFULA DATA SHOP</h2>
+<p>Choose your network and explore available data packages.</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="emoji">📶</div>
+<h3>MTN Data</h3>
+<p>Browse data packages for MTN customers.</p>
+<button class="btn" type="button" onclick="selectDataNetwork('MTN')">Explore MTN</button>
+</div>
+
+<div class="card">
+<div class="emoji">📡</div>
+<h3>Telecel Data</h3>
+<p>Browse data packages for Telecel customers.</p>
+<button class="btn" type="button" onclick="selectDataNetwork('Telecel')">Explore Telecel</button>
+</div>
+
+<div class="card">
+<div class="emoji">🌐</div>
+<h3>AT Data</h3>
+<p>Browse data packages for AT customers.</p>
+<button class="btn" type="button" onclick="selectDataNetwork('AT')">Explore AT</button>
+</div>
+
+</div>
+
+<div class="order-form-section" id="dataShopArea">
+
+<div class="heading">
+<h2 id="dataNetworkHeading">Select a Network</h2>
+<p>This is a demonstration catalogue. No real data purchases are available yet.</p>
+</div>
+
+<div class="form-group">
+<label for="dataPackage">Choose a Sample Data Package</label>
+<select id="dataPackage">
+<option value="">Select a package</option>
+<option value="1GB">1GB — Sample package</option>
+<option value="2GB">2GB — Sample package</option>
+<option value="5GB">5GB — Sample package</option>
+<option value="10GB">10GB — Sample package</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="dataRecipient">Recipient Phone Number</label>
+<input type="tel" id="dataRecipient" placeholder="Enter recipient number" maxlength="15">
+</div>
+
+<button class="btn" type="button" onclick="previewDataOrder()">
+Review Sample Order
+</button>
+
+<div id="dataOrderPreview" role="status"></div>
+
+</div>
+</section>
+<!-- END FUNFULA DATA SHOP -->
 
 <section class="account-section page-view" id="account">
 <div id="authForms">
@@ -2682,5 +2755,53 @@ sessionStorage.removeItem('funfula_fresh_login'); if(notificationRefreshTimer)cl
 const {data:initialSession}=await supabase.auth.getSession();
 if(initialSession.session?.user)await loadAccount(initialSession.session.user);else showView('home');
 </script>
+
+<script>
+/* FUNFULA DATA SHOP - DEMONSTRATION */
+
+let selectedDataNetwork = '';
+
+function selectDataNetwork(network) {
+  selectedDataNetwork = network;
+
+  document.getElementById('dataNetworkHeading').textContent =
+    network + ' Data Packages';
+
+  document.getElementById('dataOrderPreview').textContent = '';
+
+  document.getElementById('dataShopArea').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+}
+
+function previewDataOrder() {
+  const packageSize = document.getElementById('dataPackage').value;
+  const recipient = document.getElementById('dataRecipient').value.trim();
+  const preview = document.getElementById('dataOrderPreview');
+
+  if (!selectedDataNetwork) {
+    preview.textContent = 'Please select a network first.';
+    return;
+  }
+
+  if (!packageSize) {
+    preview.textContent = 'Please select a sample data package.';
+    return;
+  }
+
+  if (!/^[0-9+\s-]{7,15}$/.test(recipient)) {
+    preview.textContent = 'Please enter a valid-looking phone number.';
+    return;
+  }
+
+  preview.textContent =
+    'SAMPLE ORDER PREVIEW — Network: ' + selectedDataNetwork +
+    ' | Package: ' + packageSize +
+    ' | Recipient: ' + recipient +
+    '. This is a demonstration only. No payment or data delivery has occurred.';
+}
+</script>
+
 </body>
 </html>
