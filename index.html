@@ -831,6 +831,35 @@ footer .logo{margin-bottom:8px}
  });
 
 })();
+
+/* FUNFULA WORD COUNTER */
+
+const countText = document.getElementById('publicCountText');
+const countOutput = document.getElementById('publicCountOutput');
+
+if(countText && countOutput){
+
+  countText.addEventListener('input',()=>{
+
+    const text = countText.value;
+
+    const words = text.trim()
+      ? text.trim().split(/\s+/).length
+      : 0;
+
+    const paragraphs = text.trim()
+      ? text.trim().split(/\n\s*\n/).length
+      : 0;
+
+    countOutput.textContent =
+      'Words: ' + words +
+      ' | Characters: ' + text.length +
+      ' | Paragraphs: ' + paragraphs;
+
+  });
+
+}
+
 </script>
 
 <!-- FUNFULA DIGITAL SERVICES GALLERY -->
