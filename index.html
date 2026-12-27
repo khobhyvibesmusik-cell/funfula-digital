@@ -818,6 +818,36 @@ document.getElementById('publicClear').addEventListener('click',()=>{
   publicTextOutput.textContent = 'Your result will appear here.';
   updatePublicText();
 });
+
+/* FUNFULA TEXT CLEANER */
+
+(function(){
+
+  const cleanText = document.getElementById('publicCleanText');
+  const cleanButton = document.getElementById('publicCleanBtn');
+  const cleanOutput = document.getElementById('publicCleanOutput');
+
+  if(!cleanText || !cleanButton || !cleanOutput) return;
+
+  cleanButton.addEventListener('click',()=>{
+
+    const cleaned = cleanText.value
+      .replace(/\r\n/g,'\n')
+      .split('\n')
+      .map(line => line.replace(/[ \t]+/g,' ').trim())
+      .join('\n')
+      .replace(/\n{3,}/g,'\n\n')
+      .trim();
+
+    cleanText.value = cleaned;
+
+    cleanOutput.textContent =
+      cleaned || 'There is no text to clean.';
+
+  });
+
+})();
+
 </script>
 
 <!-- FUNFULA DIGITAL SERVICES GALLERY -->
