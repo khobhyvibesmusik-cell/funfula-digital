@@ -645,7 +645,7 @@ footer .logo{margin-bottom:8px}
 <div class="heading"><h2>Explore Our World</h2><p>Discover something useful, interesting or inspiring. You can browse these sections without creating an account.</p></div>
 <div class="cards">
 <div class="card"><div class="emoji">🎬</div><h3>Entertainment</h3><p>Discover interesting content, videos and digital entertainment.</p><button class="btn small-btn" type="button" data-member-action="tools">Explore Content →</button></div>
-<div class="card"><div class="emoji">🛠️</div><h3>Digital Tools</h3><p>Explore useful online tools for everyday tasks.</p><button class="btn small-btn" type="button" data-member-action="tools">Open Digital Tools →</button></div>
+<div class="card"><div class="emoji">🛠️</div><h3>Digital Tools</h3><p>Explore useful online tools for everyday tasks.</p><button class="btn small-btn" type="button" data-view="public-tools">Open Digital Tools →</button></div>
 <div class="card"><div class="emoji">🌍</div> <h3>Discover</h3>
 <p>Find interesting websites, services and new ideas.</p>
 <button class="btn small-btn" type="button" data-view="discover">Discover More →</button>
@@ -701,6 +701,220 @@ footer .logo{margin-bottom:8px}
 </div>
 
 </section>
+
+<!-- FUNFULA PUBLIC DIGITAL TOOLS -->
+<section class="feature page-view" id="public-tools">
+
+<a href="#explore" class="back-home" data-view="explore">← Back to Explore</a>
+
+<div class="heading">
+<h2>FUNFULA Digital Tools</h2>
+<p>Free, useful online tools for your everyday digital tasks. No registration required.</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>📝 Text Converter</h3>
+<p>Change text between uppercase, lowercase and title case.</p>
+<textarea id="publicText" placeholder="Type or paste your text here..."></textarea>
+<div class="tool-actions">
+<button class="btn small-btn" id="publicUpper" type="button">UPPERCASE</button>
+<button class="btn small-btn" id="publicLower" type="button">lowercase</button>
+<button class="btn small-btn" id="publicTitle" type="button">Title Case</button>
+<button class="btn small-btn" id="publicCopy" type="button">Copy</button>
+<button class="btn small-btn" id="publicClear" type="button">Clear</button>
+</div>
+<div class="tool-output" id="publicTextOutput">Your result will appear here.</div>
+<p class="muted" id="publicWordCount">Words: 0 | Characters: 0</p>
+</div>
+
+<div class="card">
+<h3>🔢 Word Counter</h3>
+<p>Count words, characters and paragraphs in your writing.</p>
+<textarea id="publicCountText" placeholder="Enter your text here..."></textarea>
+<div class="tool-output" id="publicCountOutput">Words: 0 | Characters: 0 | Paragraphs: 0</div>
+</div>
+
+<div class="card">
+<h3>🧹 Text Cleaner</h3>
+<p>Remove extra spaces and tidy up copied text.</p>
+<textarea id="publicCleanText" placeholder="Paste text to clean..."></textarea>
+<button class="btn small-btn" id="publicCleanBtn" type="button">Clean Text</button>
+<div class="tool-output" id="publicCleanOutput">Your cleaned text will appear here.</div>
+</div>
+
+<div class="card">
+<h3>📊 Percentage Calculator</h3>
+<p>Calculate a percentage of any number.</p>
+<input type="number" id="publicPercent" placeholder="Enter percentage">
+<input type="number" id="publicNumber" placeholder="Enter amount">
+<button class="btn small-btn" id="publicCalculate" type="button">Calculate</button>
+<div class="tool-output" id="publicPercentOutput">Your result will appear here.</div>
+</div>
+
+<div class="card">
+<h3>🔐 Password Generator</h3>
+<p>Generate a random password for an account you own.</p>
+<input type="number" id="publicPasswordLength" min="8" max="32" value="16" placeholder="Password length">
+<button class="btn small-btn" id="publicGeneratePassword" type="button">Generate Password</button>
+<div class="tool-output" id="publicPasswordOutput">Your generated password will appear here.</div>
+</div>
+
+</div>
+</section>
+<!-- END FUNFULA PUBLIC DIGITAL TOOLS -->
+
+<script>
+/* FUNFULA PUBLIC DIGITAL TOOLS */
+
+const publicText = document.getElementById('publicText');
+const publicTextOutput = document.getElementById('publicTextOutput');
+const publicWordCount = document.getElementById('publicWordCount');
+
+function updatePublicText(){
+  const text = publicText.value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+
+  publicWordCount.textContent =
+    'Words: ' + words + ' | Characters: ' + text.length;
+}
+
+publicText.addEventListener('input', updatePublicText);
+
+document.getElementById('publicUpper').addEventListener('click',()=>{
+  publicText.value = publicText.value.toUpperCase();
+  publicTextOutput.textContent = publicText.value;
+  updatePublicText();
+});
+
+document.getElementById('publicLower').addEventListener('click',()=>{
+  publicText.value = publicText.value.toLowerCase();
+  publicTextOutput.textContent = publicText.value;
+  updatePublicText();
+});
+
+document.getElementById('publicTitle').addEventListener('click',()=>{
+  publicText.value = publicText.value.toLowerCase()
+    .replace(/\b\w/g, letter => letter.toUpperCase());
+  publicTextOutput.textContent = publicText.value;
+  updatePublicText();
+});
+
+document.getElementById('publicCopy').addEventListener('click',async()=>{
+  const text = publicTextOutput.textContent;
+
+  if(!text || text === 'Your result will appear here.'){
+    publicTextOutput.textContent = 'Enter and convert some text first.';
+    return;
+  }
+
+  try{
+    await navigator.clipboard.writeText(text);
+    publicTextOutput.textContent = 'Copied successfully: ' + text;
+  }catch(error){
+    publicTextOutput.textContent =
+      'Copy unavailable. Please select and copy the text manually.';
+  }
+});
+
+document.getElementById('publicClear').addEventListener('click',()=>{
+  publicText.value = '';
+  publicTextOutput.textContent = 'Your result will appear here.';
+  updatePublicText();
+});
+
+
+/* WORD COUNTER */
+
+const countText = document.getElementById('publicCountText');
+const countOutput = document.getElementById('publicCountOutput');
+
+countText.addEventListener('input',()=>{
+  const text = countText.value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const paragraphs = text.trim()
+    ? text.trim().split(/\n\s*\n/).length
+    : 0;
+
+  countOutput.textContent =
+    'Words: ' + words +
+    ' | Characters: ' + text.length +
+    ' | Paragraphs: ' + paragraphs;
+});
+
+
+/* TEXT CLEANER */
+
+document.getElementById('publicCleanBtn').addEventListener('click',()=>{
+  const input = document.getElementById('publicCleanText');
+  const output = document.getElementById('publicCleanOutput');
+
+  const cleaned = input.value
+    .replace(/\r\n/g,'\n')
+    .split('\n')
+    .map(line => line.replace(/[ \t]+/g,' ').trim())
+    .join('\n')
+    .replace(/\n{3,}/g,'\n\n')
+    .trim();
+
+  input.value = cleaned;
+  output.textContent = cleaned || 'There is no text to clean.';
+});
+
+
+/* PERCENTAGE CALCULATOR */
+
+document.getElementById('publicCalculate').addEventListener('click',()=>{
+  const percentage = document.getElementById('publicPercent').value;
+  const amount = document.getElementById('publicNumber').value;
+  const output = document.getElementById('publicPercentOutput');
+
+  if(percentage === '' || amount === ''){
+    output.textContent = 'Please enter both numbers.';
+    return;
+  }
+
+  const result = (Number(percentage) / 100) * Number(amount);
+
+  if(!Number.isFinite(result)){
+    output.textContent = 'Please enter valid numbers.';
+    return;
+  }
+
+  output.textContent = percentage + '% of ' + amount + ' = ' + result;
+});
+
+
+/* PASSWORD GENERATOR */
+
+document.getElementById('publicGeneratePassword').addEventListener('click',()=>{
+  const lengthInput = document.getElementById('publicPasswordLength');
+  const output = document.getElementById('publicPasswordOutput');
+
+  const length = Number(lengthInput.value);
+
+  if(!Number.isInteger(length) || length < 8 || length > 32){
+    output.textContent = 'Choose a password length between 8 and 32.';
+    return;
+  }
+
+  const characters =
+    'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?';
+
+  const randomValues = new Uint32Array(length);
+  crypto.getRandomValues(randomValues);
+
+  let password = '';
+
+  for(let i = 0; i < length; i++){
+    password += characters[randomValues[i] % characters.length];
+  }
+
+  output.textContent = password;
+});
+
+</script>
 
 <!-- FUNFULA DIGITAL SERVICES GALLERY -->
 <section class="feature page-view" id="services">
@@ -1229,9 +1443,35 @@ function verifiedTimestamp(value){return value?formatDate(value):'Date unavailab
 
 function showView(name){
 
- if(!['home','explore','shop','about','services','service-order','account','discover'].includes(name)){
+ if(![
+  'home',
+  'explore',
+  'shop',
+  'about',
+  'services',
+  'service-order',
+  'account',
+  'discover',
+  'public-tools'
+ ].includes(name)){
   name='home';
  }
+
+ document.querySelectorAll('.page-view').forEach(v=>
+  v.classList.toggle('active-view',v.id===name)
+ );
+
+ $('nav').classList.toggle('hidden',Boolean(currentUser));
+ $('menuBtn').classList.toggle('hidden',Boolean(currentUser));
+ $('nav').classList.remove('open');
+
+ document.querySelectorAll('#nav a').forEach(a=>
+  a.classList.toggle('nav-active',a.dataset.view===name)
+ );
+
+ window.scrollTo({top:0,behavior:'auto'});
+ history.replaceState(null,'','#'+name);
+}
 
  document.querySelectorAll('.page-view').forEach(v=>
   v.classList.toggle('active-view',v.id===name)
