@@ -765,6 +765,61 @@ footer .logo{margin-bottom:8px}
 </section>
 <!-- END FUNFULA PUBLIC DIGITAL TOOLS -->
 
+<script>
+/* FUNFULA TEXT CONVERTER */
+
+const publicText = document.getElementById('publicText');
+const publicTextOutput = document.getElementById('publicTextOutput');
+const publicWordCount = document.getElementById('publicWordCount');
+
+function updatePublicText(){
+  const text = publicText.value;
+  const words = text.trim()
+    ? text.trim().split(/\s+/).length
+    : 0;
+
+  publicWordCount.textContent =
+    'Words: ' + words + ' | Characters: ' + text.length;
+}
+
+publicText.addEventListener('input', updatePublicText);
+
+document.getElementById('publicUpper').addEventListener('click',()=>{
+  publicText.value = publicText.value.toUpperCase();
+  publicTextOutput.textContent = publicText.value;
+  updatePublicText();
+});
+
+document.getElementById('publicLower').addEventListener('click',()=>{
+  publicText.value = publicText.value.toLowerCase();
+  publicTextOutput.textContent = publicText.value;
+  updatePublicText();
+});
+
+document.getElementById('publicTitle').addEventListener('click',()=>{
+  publicText.value = publicText.value.toLowerCase()
+    .replace(/\b\w/g, letter => letter.toUpperCase());
+  publicTextOutput.textContent = publicText.value;
+  updatePublicText();
+});
+
+document.getElementById('publicCopy').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(publicText.value);
+    publicTextOutput.textContent = 'Text copied successfully!';
+  }catch(error){
+    publicTextOutput.textContent =
+      'Copy unavailable. Please copy the text manually.';
+  }
+});
+
+document.getElementById('publicClear').addEventListener('click',()=>{
+  publicText.value = '';
+  publicTextOutput.textContent = 'Your result will appear here.';
+  updatePublicText();
+});
+</script>
+
 <!-- FUNFULA DIGITAL SERVICES GALLERY -->
 <section class="feature page-view" id="services">
 
