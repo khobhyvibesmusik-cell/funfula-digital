@@ -4090,90 +4090,175 @@ const countOutput = document.getElementById('memberCountOutput');
       skills: formatText(skills)
     };
 
+   
     const headingColor = selectedTemplate === 'modern'
       ? '#315b9b'
       : selectedTemplate === 'executive'
       ? '#7652a5'
       : '#243b53';
 
+    const modernLayout = selectedTemplate === 'modern';
+
     return `
       <div class="funfula-cv ${selectedTemplate}">
+
         <header>
           <h1>${data.name}</h1>
           <p>${[data.email,data.phone,data.location].filter(Boolean).join(' | ')}</p>
         </header>
 
-        ${summary ? `
-          <section>
-            <h2>PROFESSIONAL SUMMARY</h2>
-            <p>${data.summary}</p>
-          </section>` : ''}
+        <div class="cv-layout">
 
-        ${education ? `
-          <section>
-            <h2>EDUCATION</h2>
-            <p>${data.education}</p>
-          </section>` : ''}
+          ${modernLayout ? `
+            <aside class="cv-sidebar">
+              ${skills ? `
+                <section>
+                  <h2>CORE SKILLS</h2>
+                  <p>${data.skills}</p>
+                </section>` : ''}
+            </aside>
+          ` : ''}
 
-        ${experience ? `
-          <section>
-            <h2>WORK EXPERIENCE</h2>
-            <p>${data.experience}</p>
-          </section>` : ''}
+          <main class="cv-main">
 
-        ${skills ? `
-          <section>
-            <h2>SKILLS</h2>
-            <p>${data.skills}</p>
-          </section>` : ''}
+            ${summary ? `
+              <section>
+                <h2>PROFESSIONAL SUMMARY</h2>
+                <p>${data.summary}</p>
+              </section>` : ''}
+
+            ${experience ? `
+              <section>
+                <h2>WORK EXPERIENCE</h2>
+                <p>${data.experience}</p>
+              </section>` : ''}
+
+            ${education ? `
+              <section>
+                <h2>EDUCATION</h2>
+                <p>${data.education}</p>
+              </section>` : ''}
+
+            ${skills && !modernLayout ? `
+              <section>
+                <h2>SKILLS</h2>
+                <p>${data.skills}</p>
+              </section>` : ''}
+
+          </main>
+        </div>
       </div>
 
       <style>
         .funfula-cv{
           font-family:Arial,sans-serif;
-          color:#222;
+          color:#252b35;
           line-height:1.65;
           overflow-wrap:anywhere;
+          background:#fff;
+          padding:18px;
         }
+
         .funfula-cv header{
           border-bottom:3px solid ${headingColor};
-          padding-bottom:15px;
-          margin-bottom:22px;
+          padding:20px 0;
+          margin-bottom:20px;
         }
+
         .funfula-cv h1{
           color:${headingColor};
-          font-size:27px;
+          font-size:29px;
           margin:0 0 8px;
           overflow-wrap:anywhere;
         }
+
         .funfula-cv header p{
           font-size:12px;
           color:#555;
         }
+
         .funfula-cv h2{
           color:${headingColor};
-          font-size:14px;
+          font-size:13px;
           letter-spacing:1px;
           border-bottom:1px solid #ddd;
-          padding-bottom:6px;
+          padding-bottom:7px;
           margin-top:22px;
         }
+
         .funfula-cv section p{
-          white-space:normal;
           font-size:13px;
+          white-space:normal;
         }
+
+        /* MODERN PROFESSIONAL */
+
         .funfula-cv.modern{
-          border-left:6px solid ${headingColor};
-          padding-left:18px;
+          border:1px solid #dce4ef;
         }
+
+        .funfula-cv.modern header{
+          background:#edf3fb;
+          padding:22px;
+          border-bottom:4px solid #315b9b;
+        }
+
+        .funfula-cv.modern .cv-layout{
+          display:grid;
+          grid-template-columns:30% 1fr;
+          gap:20px;
+        }
+
+        .funfula-cv.modern .cv-sidebar{
+          background:#edf3fb;
+          padding:12px;
+          border-radius:6px;
+        }
+
+        .funfula-cv.modern .cv-sidebar h2{
+          color:#315b9b;
+        }
+
+        /* EXECUTIVE PROFESSIONAL */
+
+        .funfula-cv.executive{
+          border:1px solid #e1d9eb;
+          padding:25px;
+        }
+
         .funfula-cv.executive header{
           text-align:center;
-          padding:25px 10px;
           background:#f5f1fa;
+          border-top:5px solid #7652a5;
+          border-bottom:2px solid #d9cbe8;
+          padding:30px 15px;
+        }
+
+        .funfula-cv.executive h1{
+          font-size:31px;
+          letter-spacing:1px;
+        }
+
+        .funfula-cv.executive h2{
+          color:#7652a5;
+          border-bottom:2px solid #d9cbe8;
+        }
+
+        @media(max-width:480px){
+          .funfula-cv.modern .cv-layout{
+            grid-template-columns:1fr;
+          }
+        }
+
+        @media print{
+          .funfula-cv.modern .cv-layout{
+            grid-template-columns:30% 1fr;
+          }
         }
       </style>
     `;
   }
+
 
  
 function updateCVPreview(){
