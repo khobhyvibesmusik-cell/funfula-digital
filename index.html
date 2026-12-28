@@ -1060,9 +1060,11 @@ footer .logo{margin-bottom:8px}
   <h3>⭐ FUNFULA Premium</h3>
   <p>This professional CV design is part of our Premium collection.</p>
   <p>Upgrade to unlock Modern and Executive CV designs.</p>
-  <button type="button" class="btn" id="cvUpgradeBtn">
-    Explore Premium →
-  </button>
+
+<button type="button" class="btn" id="cvUpgradeBtn" data-view="cv-premium">
+  Explore Premium →
+</button>
+
 </div>
 
     <button type="button" class="btn" id="cvPreviewBtn">
@@ -4217,16 +4219,6 @@ document.querySelectorAll('#cv-builder .cv-template')
     });
 
   });
-
-const cvUpgradeBtn = document.getElementById('cvUpgradeBtn');
-
-if(cvUpgradeBtn){
-  cvUpgradeBtn.addEventListener('click',()=>{
-
-    showView('cv-premium');
-
-  });
-}
 
   printBtn.addEventListener('click',()=>{
 
