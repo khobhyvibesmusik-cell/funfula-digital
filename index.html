@@ -966,9 +966,15 @@ document.getElementById('publicClear').addEventListener('click',()=>{
   // WORD COUNTER
   const countText = document.getElementById('memberCountText');
 
-console.log('FUNFULA MEMBER TOOLS:', !!countText, !!document.getElementById('memberCleanText'), !!document.getElementById('memberPercent'), !!document.getElementById('memberPasswordLength'));
+alert(
+  'Member tools detected:\n' +
+  'Word Counter: ' + !!countText + '\n' +
+  'Text Cleaner: ' + !!document.getElementById('memberCleanText') + '\n' +
+  'Percentage Calculator: ' + !!document.getElementById('memberPercent') + '\n' +
+  'Password Generator: ' + !!document.getElementById('memberPasswordLength')
+);
 
-  const countOutput = document.getElementById('memberCountOutput');
+const countOutput = document.getElementById('memberCountOutput');
 
   if(countText && countOutput){
     countText.addEventListener('input',()=>{
