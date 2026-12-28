@@ -437,10 +437,98 @@ input:disabled{opacity:.65}
 .profile-form{max-width:500px}
 .profile-form label,.admin-form label{font-size:13px;color:#cbd3e5;display:block;margin-top:12px}
 .profile-form .btn{margin-top:15px}
-.tool-area textarea{min-height:130px}
-.tool-actions{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
-.tool-actions button{font-size:12px}
-.tool-output{background:#0b142b;border:1px solid #354568;padding:14px;border-radius:10px;min-height:55px;overflow-wrap:anywhere;color:#d8dfff;margin-top:12px}
+
+/* FUNFULA DIGITAL TOOLS — PREMIUM DESIGN */
+
+#panel-tools .panel-intro{
+  color:#aebbd5;
+  line-height:1.7;
+  margin-bottom:22px;
+}
+
+#panel-tools .dash-card{
+  background:linear-gradient(145deg,#172442,#101a32);
+  border:1px solid #354568;
+  border-radius:18px;
+  padding:20px;
+  margin:16px 0;
+  box-shadow:0 10px 28px rgba(0,0,0,.18);
+}
+
+#panel-tools .dash-card h3{
+  color:#eee9ff;
+  font-size:18px;
+  margin:0 0 9px;
+}
+
+#panel-tools .dash-card p{
+  color:#aebbd5;
+  line-height:1.6;
+  font-size:13px;
+}
+
+#panel-tools textarea,
+#panel-tools input{
+  width:100%;
+  box-sizing:border-box;
+  background:#0b142b;
+  color:#fff;
+  border:1px solid #405276;
+  border-radius:11px;
+  padding:13px;
+  margin:9px 0;
+  font-size:14px;
+  outline:none;
+}
+
+#panel-tools textarea{
+  min-height:115px;
+  resize:vertical;
+}
+
+#panel-tools textarea:focus,
+#panel-tools input:focus{
+  border-color:#a78bfa;
+  box-shadow:0 0 0 3px rgba(167,139,250,.13);
+}
+
+#panel-tools .tool-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:13px 0;
+}
+
+#panel-tools .tool-actions button,
+#panel-tools .dash-card button{
+  background:linear-gradient(135deg,#8060d9,#a78bfa);
+  color:#fff;
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+#panel-tools .tool-output{
+  background:#0b142b;
+  border:1px solid #354568;
+  padding:14px;
+  border-radius:11px;
+  min-height:48px;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  color:#e1dcff;
+  margin-top:12px;
+  line-height:1.6;
+}
+
+#panel-tools .muted{
+  color:#aebbd5;
+  font-size:12px;
+}
+
 .notice{background:#29234f;border:1px solid #6656a6;border-radius:11px;padding:14px;color:#dcd4ff;font-size:13px;margin:15px 0}
 .admin-form{max-width:650px}
 .admin-form .btn{margin-top:12px}
