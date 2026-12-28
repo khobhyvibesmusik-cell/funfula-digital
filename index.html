@@ -3362,6 +3362,77 @@ sessionStorage.removeItem('funfula_fresh_login'); if(notificationRefreshTimer)cl
  }
 });
 const {data:initialSession}=await supabase.auth.getSession();
+
+/* FUNFULA — 15 MINUTE INACTIVITY LOGOUT */
+
+(function(){
+
+  const LIMIT = 15 * 60 * 1000;
+  const STORAGE_KEY = 'funfula_last_activity';
+  let timer;
+
+  function getLastActivity(){
+    return Number(localStorage.getItem(STORAGE_KEY)) || Date.now();
+  }
+
+  function signOutInactive(){
+    clearTimeout(timer);
+
+    (async()=>{
+      const {data} = await supabase.auth.getSession();
+
+      if(data.session){
+        await supabase.auth.signOut();
+        localStorage.removeItem(STORAGE_KEY);
+        showView('home');
+
+        alert('Your session ended because of 15 minutes of inactivity. Please log in again.');
+      }
+    })();
+  }
+
+  function checkInactivity(){
+    const elapsed = Date.now() - getLastActivity();
+
+    if(elapsed >= LIMIT){
+      signOutInactive();
+      return;
+    }
+
+    clearTimeout(timer);
+    timer = setTimeout(checkInactivity, LIMIT - elapsed);
+  }
+
+  function recordActivity(){
+    if(Date.now() - getLastActivity() >= LIMIT){
+      signOutInactive();
+      return;
+    }
+
+    localStorage.setItem(STORAGE_KEY, Date.now());
+    checkInactivity();
+  }
+
+  [
+    'click',
+    'keydown',
+    'scroll',
+    'touchstart',
+    'input',
+    'mousemove'
+  ].forEach(event=>{
+    document.addEventListener(event,recordActivity,{passive:true});
+  });
+
+  window.addEventListener('focus',checkInactivity);
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden) checkInactivity();
+  });
+
+  checkInactivity();
+
+})();
+
 if(initialSession.session?.user)await loadAccount(initialSession.session.user);else showView('home');
 </script>
 
