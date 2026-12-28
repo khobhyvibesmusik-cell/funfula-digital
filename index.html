@@ -4218,12 +4218,15 @@ document.querySelectorAll('#cv-builder .cv-template')
 
   });
 
-document.getElementById('cvUpgradeBtn')
-  .addEventListener('click',()=>{
+const cvUpgradeBtn = document.getElementById('cvUpgradeBtn');
+
+if(cvUpgradeBtn){
+  cvUpgradeBtn.addEventListener('click',()=>{
 
     showView('cv-premium');
 
   });
+}
 
   printBtn.addEventListener('click',()=>{
 
