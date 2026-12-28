@@ -932,7 +932,7 @@ footer .logo{margin-bottom:8px}
 </div>
 
 <div class="card">
-<h3>🔐 Password Generator</h3>
+<h3>🔐 Private Password Generator</h3>
 <p>Generate a random password for an account you own.</p>
 <input type="number" id="publicPasswordLength" min="8" max="32" value="16" placeholder="Password length">
 <button class="btn small-btn" id="publicGeneratePassword" type="button">Generate Password</button>
@@ -1545,7 +1545,7 @@ Review Sample Order
 <div class="panel hidden" id="panel-tools">
 <h2>Digital Tools</h2><p class="panel-intro">Simple tools to help with everyday writing tasks.</p>
 <div class="dash-card tool-area"><h3>Text Converter</h3><p>Enter text below and choose what you want to do.</p><textarea id="toolText" placeholder="Type or paste your text here..."></textarea>
-<div class="tool-actions"><button class="btn" id="upperBtn" type="button">UPPERCASE</button><button class="btn" id="lowerBtn" type="button">lowercase</button><button class="btn" id="copyBtn" type="button">Copy Text</button><button class="btn" id="clearBtn" type="button">Clear</button></div>
+<div class="tool-actions"><button class="btn" id="upperBtn" type="button">UPPERCASE</button><button class="btn" id="lowerBtn" type="button">lowercase</button> <button class="btn" id="titleBtn" type="button">Title Case</button><button class="btn" id="copyBtn" type="button">Copy Text</button><button class="btn" id="clearBtn" type="button">Clear</button></div>
 <div class="tool-output" id="toolOutput">Your converted text will appear here.</div><p id="wordCount" class="muted">Words: 0 | Characters: 0</p></div>
 
 <!-- WORD COUNTER -->
@@ -2817,6 +2817,12 @@ function updateToolOutput(value){
 toolText.addEventListener('input',()=>updateToolOutput(toolText.value));
 $('upperBtn').addEventListener('click',()=>{toolText.value=toolText.value.toUpperCase();updateToolOutput(toolText.value)});
 $('lowerBtn').addEventListener('click',()=>{toolText.value=toolText.value.toLowerCase();updateToolOutput(toolText.value)});
+
+$('titleBtn').addEventListener('click',()=>{
+  toolText.value=toolText.value.toLowerCase().replace(/\b\w/g,char=>char.toUpperCase());
+  updateToolOutput(toolText.value);
+});
+
 $('clearBtn').addEventListener('click',()=>{toolText.value='';updateToolOutput('')});
 $('copyBtn').addEventListener('click',async()=>{
  if(!toolText.value){toolOutput.textContent='Enter some text first.';return}
