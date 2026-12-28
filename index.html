@@ -1034,6 +1034,25 @@ footer .logo{margin-bottom:8px}
     <h3>5. Skills</h3>
     <textarea id="cvSkills" placeholder="Enter your skills, separated by commas..."></textarea>
 
+    <h3>7. Additional CV Information</h3>
+
+    <label for="cvCertifications">Certifications & Training</label>
+    <textarea id="cvCertifications"
+      placeholder="Enter certificates, professional training and qualifications..."></textarea>
+
+    <label for="cvLanguages">Languages</label>
+    <textarea id="cvLanguages"
+      placeholder="Example: English, Twi, Ga, Ewe..."></textarea>
+
+    <label for="cvProjects">Projects</label>
+    <textarea id="cvProjects"
+      placeholder="Describe your academic, personal or professional projects..."></textarea>
+
+    <label for="cvReferences">References</label>
+    <textarea id="cvReferences"
+      placeholder="Enter referee names and professional contact details, if appropriate..."></textarea>
+
+
     <h3>6. Choose Your CV Design</h3>
 
  
@@ -4071,7 +4090,12 @@ const countOutput = document.getElementById('memberCountOutput');
     const summary = getValue('cvSummary');
     const education = getValue('cvEducation');
     const experience = getValue('cvExperience');
+   
     const skills = getValue('cvSkills');
+    const certifications = getValue('cvCertifications');
+    const languages = getValue('cvLanguages');
+    const projects = getValue('cvProjects');
+    const references = getValue('cvReferences');
 
     if(!name){
       alert('Please enter your full name first.');
@@ -4079,6 +4103,7 @@ const countOutput = document.getElementById('memberCountOutput');
       return null;
     }
 
+   
     const data = {
       name: escapeHTML(name),
       email: escapeHTML(email),
@@ -4087,8 +4112,13 @@ const countOutput = document.getElementById('memberCountOutput');
       summary: formatText(summary),
       education: formatText(education),
       experience: formatText(experience),
-      skills: formatText(skills)
+      skills: formatText(skills),
+      certifications: formatText(certifications),
+      languages: formatText(languages),
+      projects: formatText(projects),
+      references: formatText(references)
     };
+
 
    
     const headingColor = selectedTemplate === 'modern'
@@ -4139,11 +4169,37 @@ const countOutput = document.getElementById('memberCountOutput');
                 <p>${data.education}</p>
               </section>` : ''}
 
+        
             ${skills && !modernLayout ? `
               <section>
                 <h2>SKILLS</h2>
                 <p>${data.skills}</p>
               </section>` : ''}
+
+            ${certifications ? `
+              <section>
+                <h2>CERTIFICATIONS & TRAINING</h2>
+                <p>${data.certifications}</p>
+              </section>` : ''}
+
+            ${languages ? `
+              <section>
+                <h2>LANGUAGES</h2>
+                <p>${data.languages}</p>
+              </section>` : ''}
+
+            ${projects ? `
+              <section>
+                <h2>PROJECTS</h2>
+                <p>${data.projects}</p>
+              </section>` : ''}
+
+            ${references ? `
+              <section>
+                <h2>REFERENCES</h2>
+                <p>${data.references}</p>
+              </section>` : ''}
+
 
           </main>
         </div>
@@ -4294,6 +4350,7 @@ previewBtn.addEventListener('click',()=>{
 });
 
 // Live preview while typing
+
 [
   'cvName',
   'cvEmail',
@@ -4302,7 +4359,11 @@ previewBtn.addEventListener('click',()=>{
   'cvSummary',
   'cvEducation',
   'cvExperience',
-  'cvSkills'
+  'cvSkills',
+  'cvCertifications',
+  'cvLanguages',
+  'cvProjects',
+  'cvReferences'
 ].forEach(id=>{
 
   const field = document.getElementById(id);
