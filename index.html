@@ -728,6 +728,45 @@ input:disabled{opacity:.65}
 }
 
 
+/* FUNFULA PREMIUM CV TEMPLATES */
+
+#cv-builder .premium-template{
+  border:1px solid #a78bfa;
+  position:relative;
+}
+
+#cv-builder .premium-template small{
+  display:block;
+  color:#c4a7ff;
+  font-size:11px;
+  margin-top:7px;
+  letter-spacing:1px;
+}
+
+#cv-builder .cv-premium-notice{
+  background:linear-gradient(135deg,#30265f,#172442);
+  border:1px solid #a78bfa;
+  border-radius:15px;
+  padding:20px;
+  margin:18px 0;
+  color:#fff;
+}
+
+#cv-builder .cv-premium-notice h3{
+  margin-top:0;
+  color:#e4d5ff;
+}
+
+#cv-builder .cv-premium-notice p{
+  color:#d4d0e8;
+  line-height:1.6;
+}
+
+#cv-builder .premium-template:hover{
+  background:#30265f;
+  border-color:#c4a7ff;
+}
+
 .notice{background:#29234f;border:1px solid #6656a6;border-radius:11px;padding:14px;color:#dcd4ff;font-size:13px;margin:15px 0}
 .admin-form{max-width:650px}
 .admin-form .btn{margin-top:12px}
@@ -997,21 +1036,34 @@ footer .logo{margin-bottom:8px}
 
     <h3>6. Choose Your CV Design</h3>
 
-    <div class="cv-template-options">
+ 
+<div class="cv-template-options">
 
-      <button type="button" class="cv-template active" data-template="classic">
-        📄 Classic Professional
-      </button>
+  <button type="button" class="cv-template active" data-template="classic">
+    📄 Classic Professional
+    <small>FREE</small>
+  </button>
 
-      <button type="button" class="cv-template" data-template="modern">
-        💼 Modern Professional
-      </button>
+  <button type="button" class="cv-template premium-template" data-template="modern">
+    💼 Modern Professional
+    <small>⭐ PREMIUM</small>
+  </button>
 
-      <button type="button" class="cv-template" data-template="executive">
-        ⭐ Executive Professional
-      </button>
+  <button type="button" class="cv-template premium-template" data-template="executive">
+    ⭐ Executive Professional
+    <small>⭐ PREMIUM</small>
+  </button>
 
-    </div>
+</div>
+
+<div id="cvPremiumNotice" class="cv-premium-notice" style="display:none;">
+  <h3>⭐ FUNFULA Premium</h3>
+  <p>This professional CV design is part of our Premium collection.</p>
+  <p>Upgrade to unlock Modern and Executive CV designs.</p>
+  <button type="button" class="btn" id="cvUpgradeBtn">
+    Explore Premium →
+  </button>
+</div>
 
     <button type="button" class="btn" id="cvPreviewBtn">
       Preview My CV →
@@ -4076,21 +4128,45 @@ const countOutput = document.getElementById('memberCountOutput');
 
   });
 
-  document.querySelectorAll('#cv-builder .cv-template')
-    .forEach(button=>{
+ 
+document.querySelectorAll('#cv-builder .cv-template')
+  .forEach(button=>{
 
-      button.addEventListener('click',()=>{
+    button.addEventListener('click',()=>{
 
-        selectedTemplate = button.dataset.template;
+      const template = button.dataset.template;
+      const premiumNotice = document.getElementById('cvPremiumNotice');
 
-        document.querySelectorAll('#cv-builder .cv-template')
-          .forEach(item=>item.classList.remove('active'));
+      if(template === 'modern' || template === 'executive'){
 
-        button.classList.add('active');
+        premiumNotice.style.display = 'block';
 
-      });
+        document.getElementById('cv-preview-area')
+          .scrollIntoView({behavior:'smooth',block:'start'});
+
+        return;
+      }
+
+      selectedTemplate = 'classic';
+
+      premiumNotice.style.display = 'none';
+
+      document.querySelectorAll('#cv-builder .cv-template')
+        .forEach(item=>item.classList.remove('active'));
+
+      button.classList.add('active');
 
     });
+
+  });
+
+document.getElementById('cvUpgradeBtn')
+  .addEventListener('click',()=>{
+
+    alert('FUNFULA Premium is coming soon. Payment and premium access are not yet active.');
+
+  });
+
 
   printBtn.addEventListener('click',()=>{
 
