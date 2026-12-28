@@ -959,120 +959,6 @@ document.getElementById('publicClear').addEventListener('click',()=>{
 
 })();
 
-/* FUNFULA MEMBER DIGITAL TOOLS */
-
-(function(){
-
-  // WORD COUNTER
-  const countText = document.getElementById('memberCountText');
-
-alert(
-  'Member tools detected:\n' +
-  'Word Counter: ' + !!countText + '\n' +
-  'Text Cleaner: ' + !!document.getElementById('memberCleanText') + '\n' +
-  'Percentage Calculator: ' + !!document.getElementById('memberPercent') + '\n' +
-  'Password Generator: ' + !!document.getElementById('memberPasswordLength')
-);
-
-const countOutput = document.getElementById('memberCountOutput');
-
-  if(countText && countOutput){
-    countText.addEventListener('input',()=>{
-      const text = countText.value.trim();
-      const words = text ? text.split(/\s+/).length : 0;
-      const paragraphs = text ? text.split(/\n\s*\n/).length : 0;
-
-      countOutput.textContent =
-        'Words: ' + words +
-        ' | Characters: ' + countText.value.length +
-        ' | Paragraphs: ' + paragraphs;
-    });
-  }
-
-  // TEXT CLEANER
-  const cleanText = document.getElementById('memberCleanText');
-  const cleanBtn = document.getElementById('memberCleanBtn');
-  const cleanOutput = document.getElementById('memberCleanOutput');
-
-  if(cleanText && cleanBtn && cleanOutput){
-    cleanBtn.addEventListener('click',()=>{
-      const cleaned = cleanText.value
-        .replace(/\r\n/g,'\n')
-        .split('\n')
-        .map(line => line.replace(/[ \t]+/g,' ').trim())
-        .join('\n')
-        .replace(/\n{3,}/g,'\n\n')
-        .trim();
-
-      cleanText.value = cleaned;
-      cleanOutput.textContent = cleaned || 'There is no text to clean.';
-    });
-  }
-
-  // PERCENTAGE CALCULATOR
-  const percent = document.getElementById('memberPercent');
-  const number = document.getElementById('memberNumber');
-  const calculate = document.getElementById('memberCalculate');
-  const percentOutput = document.getElementById('memberPercentOutput');
-
-  if(percent && number && calculate && percentOutput){
-    calculate.addEventListener('click',()=>{
-      if(percent.value === '' || number.value === ''){
-        percentOutput.textContent = 'Please enter both values.';
-        return;
-      }
-
-      const p = Number(percent.value);
-      const n = Number(number.value);
-      const result = (p / 100) * n;
-
-      percentOutput.textContent =
-        p + '% of ' + n + ' = ' +
-        result.toLocaleString(undefined,{maximumFractionDigits:2});
-    });
-  }
-
-  // PRIVATE PASSWORD GENERATOR
-  const lengthInput = document.getElementById('memberPasswordLength');
-  const generateBtn = document.getElementById('memberGeneratePassword');
-  const passwordOutput = document.getElementById('memberPasswordOutput');
-
-  if(lengthInput && generateBtn && passwordOutput){
-
-    function clearMemberPassword(){
-      passwordOutput.textContent = 'Your generated password will appear here.';
-    }
-
-    clearMemberPassword();
-    window.addEventListener('pageshow',clearMemberPassword);
-    window.addEventListener('pagehide',clearMemberPassword);
-
-    generateBtn.addEventListener('click',()=>{
-      const length = Number(lengthInput.value);
-
-      if(!Number.isInteger(length) || length < 8 || length > 32){
-        passwordOutput.textContent = 'Choose a length between 8 and 32.';
-        return;
-      }
-
-      const characters =
-        'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
-
-      const randomValues = new Uint32Array(length);
-      crypto.getRandomValues(randomValues);
-
-      let password = '';
-
-      for(let i = 0; i < length; i++){
-        password += characters[randomValues[i] % characters.length];
-      }
-
-      passwordOutput.textContent = password;
-    });
-  }
-
-})();
-
 </script>
 
 <!-- FUNFULA DIGITAL SERVICES GALLERY -->
@@ -3454,6 +3340,124 @@ document.getElementById('dataPackage').addEventListener(
   'change',
   updateDataPackagePrice
 );
+
+</script>
+
+<script>
+
+/* FUNFULA MEMBER DIGITAL TOOLS */
+
+(function(){
+
+  // WORD COUNTER
+  const countText = document.getElementById('memberCountText');
+
+alert(
+  'Member tools detected:\n' +
+  'Word Counter: ' + !!countText + '\n' +
+  'Text Cleaner: ' + !!document.getElementById('memberCleanText') + '\n' +
+  'Percentage Calculator: ' + !!document.getElementById('memberPercent') + '\n' +
+  'Password Generator: ' + !!document.getElementById('memberPasswordLength')
+);
+
+const countOutput = document.getElementById('memberCountOutput');
+
+  if(countText && countOutput){
+    countText.addEventListener('input',()=>{
+      const text = countText.value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const paragraphs = text ? text.split(/\n\s*\n/).length : 0;
+
+      countOutput.textContent =
+        'Words: ' + words +
+        ' | Characters: ' + countText.value.length +
+        ' | Paragraphs: ' + paragraphs;
+    });
+  }
+
+  // TEXT CLEANER
+  const cleanText = document.getElementById('memberCleanText');
+  const cleanBtn = document.getElementById('memberCleanBtn');
+  const cleanOutput = document.getElementById('memberCleanOutput');
+
+  if(cleanText && cleanBtn && cleanOutput){
+    cleanBtn.addEventListener('click',()=>{
+      const cleaned = cleanText.value
+        .replace(/\r\n/g,'\n')
+        .split('\n')
+        .map(line => line.replace(/[ \t]+/g,' ').trim())
+        .join('\n')
+        .replace(/\n{3,}/g,'\n\n')
+        .trim();
+
+      cleanText.value = cleaned;
+      cleanOutput.textContent = cleaned || 'There is no text to clean.';
+    });
+  }
+
+  // PERCENTAGE CALCULATOR
+  const percent = document.getElementById('memberPercent');
+  const number = document.getElementById('memberNumber');
+  const calculate = document.getElementById('memberCalculate');
+  const percentOutput = document.getElementById('memberPercentOutput');
+
+  if(percent && number && calculate && percentOutput){
+    calculate.addEventListener('click',()=>{
+      if(percent.value === '' || number.value === ''){
+        percentOutput.textContent = 'Please enter both values.';
+        return;
+      }
+
+      const p = Number(percent.value);
+      const n = Number(number.value);
+      const result = (p / 100) * n;
+
+      percentOutput.textContent =
+        p + '% of ' + n + ' = ' +
+        result.toLocaleString(undefined,{maximumFractionDigits:2});
+    });
+  }
+
+  // PRIVATE PASSWORD GENERATOR
+  const lengthInput = document.getElementById('memberPasswordLength');
+  const generateBtn = document.getElementById('memberGeneratePassword');
+  const passwordOutput = document.getElementById('memberPasswordOutput');
+
+  if(lengthInput && generateBtn && passwordOutput){
+
+    function clearMemberPassword(){
+      passwordOutput.textContent = 'Your generated password will appear here.';
+    }
+
+    clearMemberPassword();
+    window.addEventListener('pageshow',clearMemberPassword);
+    window.addEventListener('pagehide',clearMemberPassword);
+
+    generateBtn.addEventListener('click',()=>{
+      const length = Number(lengthInput.value);
+
+      if(!Number.isInteger(length) || length < 8 || length > 32){
+        passwordOutput.textContent = 'Choose a length between 8 and 32.';
+        return;
+      }
+
+      const characters =
+        'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+
+      const randomValues = new Uint32Array(length);
+      crypto.getRandomValues(randomValues);
+
+      let password = '';
+
+      for(let i = 0; i < length; i++){
+        password += characters[randomValues[i] % characters.length];
+      }
+
+      passwordOutput.textContent = password;
+    });
+  }
+
+})();
 
 </script>
 
