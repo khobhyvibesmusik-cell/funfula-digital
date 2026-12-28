@@ -619,6 +619,115 @@ input:disabled{opacity:.65}
   font-size:12px;
 }
 
+
+/* FUNFULA CV BUILDER DESIGN */
+
+#cv-builder .dash-card{
+  background:linear-gradient(145deg,#172442,#101a32);
+  border:1px solid #354568;
+  border-radius:18px;
+  padding:20px;
+  margin:18px 0;
+  box-shadow:0 10px 28px rgba(0,0,0,.18);
+}
+
+#cv-builder .dash-card h3{
+  color:#eee9ff;
+  font-size:17px;
+  margin:22px 0 12px;
+}
+
+#cv-builder .dash-card h3:first-child{
+  margin-top:0;
+}
+
+#cv-builder label{
+  display:block;
+  color:#c9c4e8;
+  font-size:13px;
+  margin-top:12px;
+}
+
+#cv-builder input,
+#cv-builder textarea{
+  width:100%;
+  box-sizing:border-box;
+  background:#0b142b;
+  color:#fff;
+  border:1px solid #405276;
+  border-radius:11px;
+  padding:13px;
+  margin:7px 0;
+  font-size:14px;
+  outline:none;
+}
+
+#cv-builder textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+#cv-builder input:focus,
+#cv-builder textarea:focus{
+  border-color:#a78bfa;
+  box-shadow:0 0 0 3px rgba(167,139,250,.13);
+}
+
+#cv-builder .cv-template-options{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin:15px 0 20px;
+}
+
+#cv-builder .cv-template{
+  background:#0b142b;
+  color:#dcd5ff;
+  border:1px solid #405276;
+  border-radius:12px;
+  padding:15px;
+  text-align:left;
+  font-weight:700;
+  cursor:pointer;
+}
+
+#cv-builder .cv-template.active{
+  background:#30265f;
+  border:2px solid #a78bfa;
+  color:#fff;
+}
+
+#cv-builder .btn{
+  margin-top:12px;
+}
+
+#cv-builder #cvPreview{
+  background:#fff;
+  color:#202020;
+  border-radius:8px;
+  padding:22px;
+  min-height:250px;
+  overflow-wrap:anywhere;
+}
+
+#cv-builder #cvPreview p{
+  color:#444;
+  line-height:1.6;
+}
+
+#cv-builder .muted{
+  color:#aebbd5;
+  font-size:12px;
+  line-height:1.6;
+}
+
+@media(min-width:650px){
+  #cv-builder .cv-template-options{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+
 .notice{background:#29234f;border:1px solid #6656a6;border-radius:11px;padding:14px;color:#dcd4ff;font-size:13px;margin:15px 0}
 .admin-form{max-width:650px}
 .admin-form .btn{margin-top:12px}
@@ -824,6 +933,17 @@ footer .logo{margin-bottom:8px}
 <div class="cards">
 <div class="card"><div class="emoji">🎬</div><h3>Entertainment</h3><p>Discover interesting content, videos and digital entertainment.</p><button class="btn small-btn" type="button" data-member-action="tools">Explore Content →</button></div>
 <div class="card"><div class="emoji">🛠️</div><h3>Digital Tools</h3><p>Explore useful online tools for everyday tasks.</p><button class="btn small-btn" type="button" data-view="public-tools">Open Digital Tools →</button></div>
+
+<!-- FUNFULA CV BUILDER -->
+<div class="card">
+  <div class="emoji">📄</div>
+  <h3>Professional CV Builder</h3>
+  <p>Create a professional CV using three beautifully designed templates. Preview your CV before downloading.</p>
+  <button class="btn small-btn" type="button" data-view="cv-builder">
+    Build Your CV →
+  </button>
+</div>
+
 <div class="card"><div class="emoji">🌍</div> <h3>Discover</h3>
 <p>Find interesting websites, services and new ideas.</p>
 <button class="btn small-btn" type="button" data-view="discover">Discover More →</button>
@@ -835,6 +955,91 @@ footer .logo{margin-bottom:8px}
 </div>
 
 </section>
+
+
+<!-- FUNFULA PROFESSIONAL CV BUILDER -->
+<section id="cv-builder" class="page-view">
+
+  <a href="#explore" class="back-home" data-view="explore">← Back to Explore</a>
+
+  <div class="heading">
+    <h2>📄 FUNFULA CV Builder</h2>
+    <p>Create a professional CV with three beautiful templates. Fill in your details and preview your CV before downloading.</p>
+  </div>
+
+  <div class="dash-card" id="cv-builder-form">
+
+    <h3>1. Personal Information</h3>
+
+    <label>Full Name</label>
+    <input type="text" id="cvName" placeholder="Enter your full name">
+
+    <label>Email Address</label>
+    <input type="email" id="cvEmail" placeholder="Enter your email">
+
+    <label>Phone Number</label>
+    <input type="tel" id="cvPhone" placeholder="Enter your phone number">
+
+    <label>Location</label>
+    <input type="text" id="cvLocation" placeholder="e.g. Accra, Ghana">
+
+    <h3>2. Professional Summary</h3>
+    <textarea id="cvSummary" placeholder="Write a short introduction about yourself and your career goals..."></textarea>
+
+    <h3>3. Education</h3>
+    <textarea id="cvEducation" placeholder="School name, qualification, course and dates..."></textarea>
+
+    <h3>4. Work Experience</h3>
+    <textarea id="cvExperience" placeholder="Previous jobs, responsibilities and achievements..."></textarea>
+
+    <h3>5. Skills</h3>
+    <textarea id="cvSkills" placeholder="Enter your skills, separated by commas..."></textarea>
+
+    <h3>6. Choose Your CV Design</h3>
+
+    <div class="cv-template-options">
+
+      <button type="button" class="cv-template active" data-template="classic">
+        📄 Classic Professional
+      </button>
+
+      <button type="button" class="cv-template" data-template="modern">
+        💼 Modern Professional
+      </button>
+
+      <button type="button" class="cv-template" data-template="executive">
+        ⭐ Executive Professional
+      </button>
+
+    </div>
+
+    <button type="button" class="btn" id="cvPreviewBtn">
+      Preview My CV →
+    </button>
+
+  </div>
+
+  <div class="dash-card" id="cv-preview-area">
+
+    <h3>CV Preview</h3>
+    <p>Your completed CV will appear below.</p>
+
+    <div id="cvPreview">
+      <p>Complete your information and select Preview My CV.</p>
+    </div>
+
+    <button type="button" class="btn" id="cvPrintBtn">
+      Download / Print CV
+    </button>
+
+    <p class="muted">
+      Your CV details will initially be processed in your browser and will not be saved to a FUNFULA account.
+    </p>
+
+  </div>
+
+</section>
+<!-- END FUNFULA CV BUILDER -->
 
 <section class="feature page-view" id="discover">
 
@@ -3706,6 +3911,232 @@ const countOutput = document.getElementById('memberCountOutput');
 
 })();
 
+</script>
+
+<script>
+/* FUNFULA CV BUILDER */
+
+(function(){
+
+  const preview = document.getElementById('cvPreview');
+  const previewBtn = document.getElementById('cvPreviewBtn');
+  const printBtn = document.getElementById('cvPrintBtn');
+
+  if(!preview || !previewBtn || !printBtn) return;
+
+  let selectedTemplate = 'classic';
+
+  function getValue(id){
+    return document.getElementById(id).value.trim();
+  }
+
+  function escapeHTML(value){
+    return value.replace(/[&<>"']/g, char => ({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    })[char]);
+  }
+
+  function formatText(value){
+    return escapeHTML(value)
+      .split('\n')
+      .map(line => line || '&nbsp;')
+      .join('<br>');
+  }
+
+  function createCV(){
+
+    const name = getValue('cvName');
+    const email = getValue('cvEmail');
+    const phone = getValue('cvPhone');
+    const location = getValue('cvLocation');
+    const summary = getValue('cvSummary');
+    const education = getValue('cvEducation');
+    const experience = getValue('cvExperience');
+    const skills = getValue('cvSkills');
+
+    if(!name){
+      alert('Please enter your full name first.');
+      document.getElementById('cvName').focus();
+      return null;
+    }
+
+    const data = {
+      name: escapeHTML(name),
+      email: escapeHTML(email),
+      phone: escapeHTML(phone),
+      location: escapeHTML(location),
+      summary: formatText(summary),
+      education: formatText(education),
+      experience: formatText(experience),
+      skills: formatText(skills)
+    };
+
+    const headingColor = selectedTemplate === 'modern'
+      ? '#315b9b'
+      : selectedTemplate === 'executive'
+      ? '#7652a5'
+      : '#243b53';
+
+    return `
+      <div class="funfula-cv ${selectedTemplate}">
+        <header>
+          <h1>${data.name}</h1>
+          <p>${[data.email,data.phone,data.location].filter(Boolean).join(' | ')}</p>
+        </header>
+
+        ${summary ? `
+          <section>
+            <h2>PROFESSIONAL SUMMARY</h2>
+            <p>${data.summary}</p>
+          </section>` : ''}
+
+        ${education ? `
+          <section>
+            <h2>EDUCATION</h2>
+            <p>${data.education}</p>
+          </section>` : ''}
+
+        ${experience ? `
+          <section>
+            <h2>WORK EXPERIENCE</h2>
+            <p>${data.experience}</p>
+          </section>` : ''}
+
+        ${skills ? `
+          <section>
+            <h2>SKILLS</h2>
+            <p>${data.skills}</p>
+          </section>` : ''}
+      </div>
+
+      <style>
+        .funfula-cv{
+          font-family:Arial,sans-serif;
+          color:#222;
+          line-height:1.65;
+          overflow-wrap:anywhere;
+        }
+        .funfula-cv header{
+          border-bottom:3px solid ${headingColor};
+          padding-bottom:15px;
+          margin-bottom:22px;
+        }
+        .funfula-cv h1{
+          color:${headingColor};
+          font-size:27px;
+          margin:0 0 8px;
+          overflow-wrap:anywhere;
+        }
+        .funfula-cv header p{
+          font-size:12px;
+          color:#555;
+        }
+        .funfula-cv h2{
+          color:${headingColor};
+          font-size:14px;
+          letter-spacing:1px;
+          border-bottom:1px solid #ddd;
+          padding-bottom:6px;
+          margin-top:22px;
+        }
+        .funfula-cv section p{
+          white-space:normal;
+          font-size:13px;
+        }
+        .funfula-cv.modern{
+          border-left:6px solid ${headingColor};
+          padding-left:18px;
+        }
+        .funfula-cv.executive header{
+          text-align:center;
+          padding:25px 10px;
+          background:#f5f1fa;
+        }
+      </style>
+    `;
+  }
+
+  previewBtn.addEventListener('click',()=>{
+
+    const cv = createCV();
+
+    if(!cv) return;
+
+    preview.innerHTML = cv;
+
+    document.getElementById('cv-preview-area')
+      .scrollIntoView({behavior:'smooth',block:'start'});
+
+  });
+
+  document.querySelectorAll('#cv-builder .cv-template')
+    .forEach(button=>{
+
+      button.addEventListener('click',()=>{
+
+        selectedTemplate = button.dataset.template;
+
+        document.querySelectorAll('#cv-builder .cv-template')
+          .forEach(item=>item.classList.remove('active'));
+
+        button.classList.add('active');
+
+      });
+
+    });
+
+  printBtn.addEventListener('click',()=>{
+
+    const cv = createCV();
+
+    if(!cv) return;
+
+    const printWindow = window.open('','_blank');
+
+    if(!printWindow){
+      alert('Please allow pop-ups for FUNFULA to print your CV.');
+      return;
+    }
+
+    printWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>FUNFULA Professional CV</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+          body{
+            font-family:Arial,sans-serif;
+            padding:35px;
+            max-width:800px;
+            margin:auto;
+          }
+          @page{size:A4;margin:18mm}
+          @media print{
+            body{padding:0}
+          }
+        </style>
+      </head>
+      <body>
+        ${cv}
+        <script>
+          window.onload=function(){
+            setTimeout(function(){window.print()},500);
+          };
+        <\/script>
+      </body>
+      </html>
+    `);
+
+    printWindow.document.close();
+
+  });
+
+})();
 </script>
 
 </body>
