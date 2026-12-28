@@ -4175,18 +4175,47 @@ const countOutput = document.getElementById('memberCountOutput');
     `;
   }
 
-  previewBtn.addEventListener('click',()=>{
+ 
+function updateCVPreview(){
 
-    const cv = createCV();
+  const cv = createCV();
 
-    if(!cv) return;
+  if(!cv) return;
 
-    preview.innerHTML = cv;
+  preview.innerHTML = cv;
 
-    document.getElementById('cv-preview-area')
-      .scrollIntoView({behavior:'smooth',block:'start'});
+}
 
-  });
+// Existing Preview button
+previewBtn.addEventListener('click',()=>{
+
+  updateCVPreview();
+
+  document.getElementById('cv-preview-area')
+    .scrollIntoView({behavior:'smooth',block:'start'});
+
+});
+
+// Live preview while typing
+[
+  'cvName',
+  'cvEmail',
+  'cvPhone',
+  'cvLocation',
+  'cvSummary',
+  'cvEducation',
+  'cvExperience',
+  'cvSkills'
+].forEach(id=>{
+
+  const field = document.getElementById(id);
+
+  if(field){
+    field.addEventListener('input',updateCVPreview);
+  }
+
+});
+
 
  
 document.querySelectorAll('#cv-builder .cv-template')
