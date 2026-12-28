@@ -1093,6 +1093,63 @@ footer .logo{margin-bottom:8px}
 </section>
 <!-- END FUNFULA CV BUILDER -->
 
+<!-- FUNFULA PREMIUM UPGRADE PAGE -->
+<section id="cv-premium" class="page-view">
+
+  <a href="#cv-builder" class="back-home" data-view="cv-builder">
+    ← Back to CV Builder
+  </a>
+
+  <div class="heading">
+    <h2>⭐ FUNFULA Premium</h2>
+    <p>Take your CV to the next level with our professional designs.</p>
+  </div>
+
+  <div class="dash-card">
+
+    <div style="text-align:center;padding:20px 10px;">
+
+      <div style="font-size:48px;">👑</div>
+
+      <h2>Premium CV Collection</h2>
+
+      <p>Unlock more professional CV designs for your career journey.</p>
+
+      <h1 style="font-size:38px;color:#c4a7ff;">
+        GH₵15
+      </h1>
+
+      <p>One-time payment · Planned price</p>
+
+      <span style="background:#30265f;padding:7px 13px;border-radius:20px;color:#e4d5ff;">
+        COMING SOON
+      </span>
+
+    </div>
+
+    <hr>
+
+    <h3>What you'll get</h3>
+
+    <p>💼 Modern Professional CV template</p>
+    <p>⭐ Executive Professional CV template</p>
+    <p>🎨 Premium professional styling</p>
+    <p>📄 Premium CV downloads</p>
+
+    <button type="button" class="btn" id="premiumComingSoonBtn">
+      Premium Access Coming Soon
+    </button>
+
+    <p class="muted">
+      Premium payment and access are not yet active.
+      No payment is currently being collected.
+    </p>
+
+  </div>
+
+</section>
+<!-- END FUNFULA PREMIUM UPGRADE PAGE -->
+
 <section class="feature page-view" id="discover">
 
 <a href="#home" class="back-home" data-view="home">← Back to Home</a>
@@ -1969,8 +2026,9 @@ function showView(name){
   'account',
 
   'discover',
-  'public-tools',
-  'cv-builder'
+'public-tools',
+  'cv-builder',
+  'cv-premium'
 
  ].includes(name)){
   name='home';
@@ -3981,9 +4039,9 @@ const countOutput = document.getElementById('memberCountOutput');
 
   let selectedTemplate = 'classic';
 
-  function getValue(id){
-    return document.getElementById(id).value.trim();
-  }
+ function getValue(id){
+  return document.getElementById(id).value.trim();
+}
 
   function escapeHTML(value){
     return value.replace(/[&<>"']/g, char => ({
@@ -4163,10 +4221,9 @@ document.querySelectorAll('#cv-builder .cv-template')
 document.getElementById('cvUpgradeBtn')
   .addEventListener('click',()=>{
 
-    alert('FUNFULA Premium is coming soon. Payment and premium access are not yet active.');
+    showView('cv-premium');
 
   });
-
 
   printBtn.addEventListener('click',()=>{
 
@@ -4211,12 +4268,29 @@ document.getElementById('cvUpgradeBtn')
       </html>
     `);
 
+   
     printWindow.document.close();
 
   });
 
+  // FUNFULA PREMIUM BUTTON
+
+  const premiumComingSoonBtn =
+    document.getElementById('premiumComingSoonBtn');
+
+  if(premiumComingSoonBtn){
+
+    premiumComingSoonBtn.addEventListener('click',()=>{
+
+      alert('Thank you for your interest in FUNFULA Premium! Paid access will be available soon.');
+
+    });
+
+  }
+
 })();
 </script>
+
 
 </body>
 </html>
