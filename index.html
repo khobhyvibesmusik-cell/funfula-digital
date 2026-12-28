@@ -529,6 +529,96 @@ input:disabled{opacity:.65}
   font-size:12px;
 }
 
+/* FUNFULA PUBLIC DIGITAL TOOLS — MATCH MEMBER DESIGN */
+
+#public-tools .cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:16px;
+}
+
+#public-tools .card{
+  background:linear-gradient(145deg,#172442,#101a32);
+  border:1px solid #354568;
+  border-radius:18px;
+  padding:20px;
+  margin:0;
+  box-shadow:0 10px 28px rgba(0,0,0,.18);
+}
+
+#public-tools .card h3{
+  color:#eee9ff;
+  font-size:18px;
+  margin:0 0 9px;
+}
+
+#public-tools .card p{
+  color:#aebbd5;
+  line-height:1.6;
+  font-size:13px;
+}
+
+#public-tools textarea,
+#public-tools input{
+  width:100%;
+  box-sizing:border-box;
+  background:#0b142b;
+  color:#fff;
+  border:1px solid #405276;
+  border-radius:11px;
+  padding:13px;
+  margin:9px 0;
+  font-size:14px;
+  outline:none;
+}
+
+#public-tools textarea{
+  min-height:115px;
+  resize:vertical;
+}
+
+#public-tools textarea:focus,
+#public-tools input:focus{
+  border-color:#a78bfa;
+  box-shadow:0 0 0 3px rgba(167,139,250,.13);
+}
+
+#public-tools .tool-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:13px 0;
+}
+
+#public-tools .tool-actions button,
+#public-tools .card button{
+  background:linear-gradient(135deg,#8060d9,#a78bfa);
+  color:#fff;
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  font-size:12px;
+  font-weight:700;
+}
+
+#public-tools .tool-output{
+  background:#0b142b;
+  border:1px solid #354568;
+  padding:14px;
+  border-radius:11px;
+  min-height:48px;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  color:#e1dcff;
+  margin-top:12px;
+  line-height:1.6;
+}
+
+#public-tools .muted{
+  color:#aebbd5;
+  font-size:12px;
+}
+
 .notice{background:#29234f;border:1px solid #6656a6;border-radius:11px;padding:14px;color:#dcd4ff;font-size:13px;margin:15px 0}
 .admin-form{max-width:650px}
 .admin-form .btn{margin-top:12px}
