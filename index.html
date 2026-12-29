@@ -4206,23 +4206,16 @@ const countOutput = document.getElementById('memberCountOutput');
       </div>
 
       <style>
-             /* FUNFULA CLASSIC FREE CV DESIGN */
-
-        .funfula-cv,
-        .funfula-cv *{
-          box-sizing:border-box;
-        }
+     
+        /* FUNFULA CLASSIC FREE CV DESIGN */
 
         .funfula-cv{
-          width:100%;
-          max-width:100%;
-          margin:0 auto;
-          padding:22px;
-          background:#fff;
-          color:#303846;
           font-family:Arial,sans-serif;
+          color:#303846;
           line-height:1.6;
           overflow-wrap:anywhere;
+          background:#fff;
+          padding:22px;
           border:1px solid #e5e9ef;
         }
 
@@ -4230,8 +4223,6 @@ const countOutput = document.getElementById('memberCountOutput');
           border-bottom:2px solid ${headingColor};
           padding:16px 0 18px;
           margin-bottom:24px;
-          break-inside:avoid;
-          page-break-inside:avoid;
         }
 
         .funfula-cv h1{
@@ -4240,8 +4231,6 @@ const countOutput = document.getElementById('memberCountOutput');
           font-weight:700;
           margin:0 0 10px;
           overflow-wrap:anywhere;
-          break-after:avoid;
-          page-break-after:avoid;
         }
 
         .funfula-cv header p{
@@ -4259,8 +4248,6 @@ const countOutput = document.getElementById('memberCountOutput');
           padding-bottom:7px;
           margin-top:24px;
           margin-bottom:10px;
-          break-after:avoid;
-          page-break-after:avoid;
         }
 
         .funfula-cv section p{
@@ -4269,10 +4256,8 @@ const countOutput = document.getElementById('memberCountOutput');
           white-space:normal;
           color:#3d4654;
           margin-top:0;
-          overflow-wrap:anywhere;
-          orphans:3;
-          widows:3;
         }
+
 
         /* MODERN PROFESSIONAL */
 
@@ -4288,16 +4273,14 @@ const countOutput = document.getElementById('memberCountOutput');
 
         .funfula-cv.modern .cv-layout{
           display:grid;
-          grid-template-columns:30% minmax(0,1fr);
+          grid-template-columns:30% 1fr;
           gap:20px;
-          align-items:start;
         }
 
         .funfula-cv.modern .cv-sidebar{
           background:#edf3fb;
           padding:12px;
           border-radius:6px;
-          overflow-wrap:anywhere;
         }
 
         .funfula-cv.modern .cv-sidebar h2{
@@ -4329,57 +4312,123 @@ const countOutput = document.getElementById('memberCountOutput');
           border-bottom:2px solid #d9cbe8;
         }
 
-        /* MOBILE PREVIEW */
-
         @media(max-width:480px){
-
-          .funfula-cv{
-            padding:15px;
-          }
-
           .funfula-cv.modern .cv-layout{
             grid-template-columns:1fr;
           }
-
         }
-
-        /* A4 PRINT FORMATTING */
 
         @media print{
-
-          .funfula-cv{
-            width:100%;
-            max-width:100%;
-            margin:0;
-            background:#fff;
-            -webkit-print-color-adjust:exact;
-            print-color-adjust:exact;
-          }
-
           .funfula-cv.modern .cv-layout{
-            grid-template-columns:30% minmax(0,1fr);
-            gap:16px;
+            grid-template-columns:30% 1fr;
           }
-
-          .funfula-cv header,
-          .funfula-cv h1,
-          .funfula-cv h2{
-            break-inside:avoid;
-            page-break-inside:avoid;
-          }
-
-          .funfula-cv section{
-            break-inside:auto;
-            page-break-inside:auto;
-          }
-
-          .funfula-cv p{
-            orphans:3;
-            widows:3;
-          }
-
         }
-           <style>
+      </style>
+    `;
+  }
+
+
+ 
+function updateCVPreview(){
+
+  const cv = createCV();
+
+  if(!cv) return;
+
+  preview.innerHTML = cv;
+
+}
+
+// Existing Preview button
+previewBtn.addEventListener('click',()=>{
+
+  updateCVPreview();
+
+  document.getElementById('cv-preview-area')
+    .scrollIntoView({behavior:'smooth',block:'start'});
+
+});
+
+// Live preview while typing
+
+[
+  'cvName',
+  'cvEmail',
+  'cvPhone',
+  'cvLocation',
+  'cvSummary',
+  'cvEducation',
+  'cvExperience',
+  'cvSkills',
+  'cvCertifications',
+  'cvLanguages',
+  'cvProjects',
+  'cvReferences'
+].forEach(id=>{
+
+  const field = document.getElementById(id);
+
+  if(field){
+    field.addEventListener('input',updateCVPreview);
+  }
+
+});
+
+
+ 
+document.querySelectorAll('#cv-builder .cv-template')
+  .forEach(button=>{
+
+    button.addEventListener('click',()=>{
+
+      const template = button.dataset.template;
+      const premiumNotice = document.getElementById('cvPremiumNotice');
+
+      if(template === 'modern' || template === 'executive'){
+
+        premiumNotice.style.display = 'block';
+
+        document.getElementById('cv-preview-area')
+          .scrollIntoView({behavior:'smooth',block:'start'});
+
+        return;
+      }
+
+      selectedTemplate = 'classic';
+
+      premiumNotice.style.display = 'none';
+
+      document.querySelectorAll('#cv-builder .cv-template')
+        .forEach(item=>item.classList.remove('active'));
+
+      button.classList.add('active');
+
+    });
+
+  });
+
+ printBtn.addEventListener('click',()=>{
+
+  const cv = createCV();
+
+  if(!cv) return;
+
+  const printWindow = window.open('','_blank');
+
+  if(!printWindow){
+    alert('Please allow pop-ups for FUNFULA to print your CV.');
+    return;
+  }
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>FUNFULA Professional CV</title>
+
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+
+      <style>
 
         *{
           box-sizing:border-box;
